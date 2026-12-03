@@ -1,0 +1,213 @@
+\chapter{Teorema dell'arco sicuro}
+
+\section{Taglio}
+
+\subsection{Definizione}
+\begin{itemize}
+    \item Sia $G = (V,E)$ un grafo non orientato e connesso
+    \item Sia $w:E \to R^+$ la funzione peso
+\end{itemize}
+
+Un taglio $(V', V \backslash V') \quad V' \subseteq V \quad \{V', \backslash V\}$ è una partizione
+
+\begin{itemize}
+    \item $(u,v) \in E$ attraversa il taglio se $u \in V' \land v\in V \backslash V'$ o viceversa
+    \item $(u,v) \in E$ che attraversa il taglio è detto leggero se $(u,v)$ ha peso minimo tra tutti gli archi che attraversano il taglio
+    \item Un taglio rispetta $S \subseteq E$ se $\not \exists e \in S$ che attraversa il taglio
+\end{itemize}
+
+\subsection{Esempio}
+\noindent
+\begin{minipage}[c]{0.52\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.95, yscale=0.9]
+    % Stili grafici coerenti con gli appunti
+    \tikzset{
+        vnode/.style={circle, draw=black, very thick, minimum size=6.5mm, inner sep=0pt, font=\bfseries\normalsize},
+        vnode_part/.style={circle, draw=black, very thick, fill=purple!20, minimum size=6.5mm, inner sep=0pt, font=\bfseries\normalsize},
+        kbase/.style={thick, black!80},
+        kchosen/.style={yellow!80!orange, line width=4.5pt, line cap=round},
+        kcut_edge/.style={magenta!50, line width=4.5pt, line cap=round},
+        klbl/.style={draw=none, fill=white, inner sep=0.8pt, font=\scriptsize}
+    }
+
+    % Posizionamento nodi
+    \node[vnode_part] (a) at (0, 1)   {a};
+    \node[vnode_part] (b) at (1.2, 2) {b};
+    \node[vnode]      (c) at (2.8, 2) {c};
+    \node[vnode_part] (d) at (4.4, 2) {d};
+    \node[vnode_part] (e) at (5.6, 1) {e};
+    \node[vnode]      (f) at (4.4, 0) {f};
+    \node[vnode]      (g) at (2.8, 0) {g};
+    \node[vnode]      (h) at (1.2, 0) {h};
+    \node[vnode]      (i) at (2, 1)   {i};
+
+    % Archi che attraversano il taglio (evidenziati in rosa)
+    \draw[kcut_edge] (a) -- (h);
+    \draw[kcut_edge] (b) -- (h);
+    \draw[kcut_edge] (b) -- (c);
+    \draw[kcut_edge] (c) -- (d);
+    \draw[kcut_edge] (d) -- (f);
+    \draw[kcut_edge] (e) -- (f);
+
+    % Linea curva del taglio (in fucsia/magenta)
+    \draw[magenta!80!black, thick] (-0.3, 0.4) 
+        to[out=-20, in=230] (1.1, 0.6) 
+        to[out=50, in=200] (2.2, 2.7) 
+        to[out=20, in=120] (3.6, 1.8) 
+        to[out=300, in=160] (4.5, 0.2) 
+        to[out=-20, in=210] (5.9, 0.8)
+        node[above right=-2pt, magenta!85!black, font=\bfseries\small] {$V'$}
+        node[below right=-2pt, magenta!85!black, font=\bfseries\small] {$V \setminus V'$};
+
+    % Disegno archi standard con pesi
+    \draw[kbase] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[kbase] (c) -- node[klbl] {7} (d);
+    \draw[kbase] (c) -- node[klbl] {4} (f);
+    \draw[kbase] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[kbase] (f) -- node[klbl] {2} (g);
+    \draw[kbase] (g) -- node[klbl] {6} (i);
+    \draw[kbase] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\begin{flushleft}
+    $S = \{(a, b), \, (d, e)\} \quad S \text{ rispetta il taglio}$ \\[1.2ex]
+    $\text{archi che attraversano il taglio} :$ \\
+    \textcolor{magenta!90!black}{\textbf{\big(}}$(a, h), (b, h), (b, c), (c, d), (d, f), (e, f)$\textcolor{magenta!90!black}{\textbf{\big)}} \\[1.4ex]
+    \colorbox{magenta!30}{\strut$(c, d) \text{ \`e leggero}$}
+\end{flushleft}
+\end{minipage}
+
+\newpage
+\section{Enunciato}
+\noindent
+Sia $(V,E)$ un grafo non orientato con una funzione di peso $w: E \to \mathbb{R}$ \ (peso)
+
+\[
+\left.
+\begin{aligned}
+    &\bullet \text{Sia } (V,T) \text{ un MST \ e sia } A \subseteq T \\[0.8ex]
+    &\bullet \text{Sia } (V', V \setminus V') \text{ un taglio \ che rispetta } A \\[0.8ex]
+    &\bullet \text{Sia } (u,v) \in E \text{ \ un arco leggero \ che lo attraversa}
+\end{aligned}
+\right]
+\implies (u,v) \text{ \`e \textsc{sicuro} per } A
+\]
+
+\section{Dimostrazione}
+Bisogna far vedere che $A \cup \{(u,v) \subseteq T'[(V,T') \text{MST}]\}$.
+
+Assumiamo che $(u,v) \not \in T$
+
+\noindent
+\begin{minipage}[c]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    % Stili dei nodi e dei tratti
+    \tikzset{
+        node_black/.style={circle, draw=black, very thick, fill=black, text=white, minimum size=6.5mm, inner sep=0pt, font=\normalsize\bfseries},
+        node_white/.style={circle, draw=black, very thick, fill=white, text=black, minimum size=6.5mm, inner sep=0pt, font=\normalsize\bfseries},
+        edge_tree/.style={thick, black},
+        edge_A/.style={magenta!40, line width=4.5pt, line cap=round},
+        edge_light/.style={thick, dashed, black},
+        cut_line/.style={blue!55, thick}
+    }
+
+    % Coordinate dei vertici
+    % Vertici in V' (neri)
+    \node[node_black] (n1) at (0.8, 2.5) {};
+    \node[node_black] (u)  at (0, 1.2)   {u};
+    \node[node_black] (x)  at (1.8, 2.3) {x};
+    \node[node_black] (n2) at (3.0, 2.8) {};
+    
+    % Vertici in V \ V' (bianchi)
+    \node[node_white] (w1) at (0, 3.2)   {};
+    \node[node_white] (y)  at (2.3, 1.2) {y};
+    \node[node_white] (v)  at (0.8, -0.6){v};
+    \node[node_white] (w2) at (1.6, 0.2) {};
+    \node[node_white] (w3) at (2.5, -0.7){};
+
+    % Evidenziazione archi in A (tratto rosa spesso)
+    \draw[edge_A] (n1) -- (x);
+    \draw[edge_A] (x)  -- (n2);
+    \draw[edge_A] (v)  -- (w2);
+    \draw[edge_A] (w2) -- (w3);
+    \draw[edge_A] (y)  -- (w2);
+
+    % Linea di taglio (curva blu che avvolge V')
+    \draw[cut_line] (0.7, 3.5) 
+        to[out=130, in=90] (-0.9, 0.7)
+        to[out=270, in=190] (0.4, 0.7)
+        to[out=10, in=210] (2.7, 2.4)
+        node[above=1pt, font=\scriptsize\bfseries] {$V' \quad \text{taglio}$}
+        node[below=2pt, font=\scriptsize\bfseries] {$V \setminus V'$}
+        to[out=30, in=20] (3.3, 3.1);
+
+    % Archi dell'albero MST T (tratti continui neri)
+    \draw[edge_tree] (w1) -- (n1);
+    \draw[edge_tree] (n1) -- (u);
+    \draw[edge_tree] (n1) -- (x);
+    \draw[edge_tree] (x)  -- (n2);
+    \draw[edge_tree] (x)  -- (y);
+    \draw[edge_tree] (y)  -- (w2);
+    \draw[edge_tree] (w2) -- (v);
+    \draw[edge_tree] (w2) -- (w3);
+
+    % Arco leggero (u,v) che attraversa il taglio (tratteggiato)
+    \draw[edge_light] (u) -- (v);
+
+    % Cammino semplice p (freccia curva che va da u verso v passando per x e y)
+    \draw[-{Stealth[length=2.5mm]}, thick] (0.3, 1.3) 
+        to[out=40, in=160] (1.6, 1.8)
+        node[below=3pt, font=\small\itshape] {$p$}
+        to[out=-20, in=40] (1.9, 0.9)
+        to[out=220, in=40] (0.9, -0.2);
+
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.50\textwidth}
+    \begin{flushleft}
+        \begin{itemize}[leftmargin=*, labelsep=5pt, itemsep=0.3ex]
+            \item[\Large $\bullet$] I vertici in $V'$ sono neri
+            \item[\Large $\circ$] I vertici in $V \setminus V'$ sono bianchi
+        \end{itemize}
+
+        \vspace{0.2cm}
+        Sono rappresentati gli archi del $\text{MST } T$ \\
+        {\small (gli archi del grafo $G$ non sono rappresentati)}
+
+        \vspace{0.25cm}
+        Gli archi $\in A \longrightarrow$ \tikz[baseline=-0.6ex]{\draw[magenta!40, line width=4.5pt, line cap=round] (0,0) -- (0.8,0); \draw[thick, black] (0,0) -- (0.8,0);}
+
+        \vspace{0.35cm}
+        $(u, v)$ \`e un arco leggero che attraversa il taglio $(V', V \setminus V')$ \\[1.2ex]
+        $(x, y)$ \`e un arco nell'unico cammino semplice $p$ che va da $u$ a $v$ in $T$
+    \end{flushleft}
+\end{minipage}
+
+\begin{enumerate}
+    \item In $T$ c'è un cammino $p$ semplice da $u$ a $v$
+    \item Si forma un ciclo aggiungendo $(u,v) \in T$
+    \item $u \in V' \quad v \in V \backslash V' \implies \exists (x,y) \in T$ con $(x,y) \in p$ attraversa il taglio
+    \item $(x,y) \not \in A$ perchè il taglio rispetta $A$
+    \item Eliminando $(x,y)$ da $T$, $T$ si spezza in 2 componenti e aggiungendo $(u,v)$ si ricompongono formando un nuovo albero di connessione $T' = T \backslash \{(x,y)\} \cup \{(u,v)\}$
+    \item Facciamo vedere che $(V,T')$ è MST
+    $$
+    w(T') = w(T) - w(x,y) + w(u,v) \leq w(T)
+    $$
+
+    \item Ma $w(T) \leq w(T')$ essendo $(V,T)$ MST. QUindi anche $T'$ è MST
+    \item Resta da dimostrare che $A \cup \{(u,v)\} \in T'$
+    \item $A \subseteq T'$ poichè $A \subseteq T$ e $(x,y) \not \in A$
+    \item Pertanto $A \cup \{(u,v)\} \subseteq T'$
+\end{enumerate}

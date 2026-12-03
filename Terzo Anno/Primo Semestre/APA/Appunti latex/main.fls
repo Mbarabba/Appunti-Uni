@@ -389,6 +389,27 @@ INPUT Capitoli/Teoria/Tecnica Greedy/Greedy-Min/Greedy-min.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.aux
 INPUT Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
+INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
+INPUT Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
+INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
+INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
+INPUT Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
 INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
 INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
 INPUT Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
@@ -690,6 +711,51 @@ OUTPUT Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.tex
 INPUT ./Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.tex
 INPUT Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.tex
+OUTPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.tex
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmcsc10.tfm
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.tex
+OUTPUT Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.tex
+INPUT Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.tex
+OUTPUT Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.tex
+INPUT Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx5.tfm
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+OUTPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
+OUTPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
+INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
+INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
+OUTPUT Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
+INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
+INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
+INPUT Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
+INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
+INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
+OUTPUT Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
+INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
+INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
+INPUT Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
 INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.tex
 OUTPUT Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
 INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.tex
@@ -706,8 +772,6 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib7.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy7.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx8.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx6.tfm
 INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.tex
 OUTPUT Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.aux
 INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.tex
@@ -769,6 +833,27 @@ INPUT Capitoli/Teoria/Tecnica Greedy/Greedy-Min/Greedy-min.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.aux
 INPUT Capitoli/Teoria/Tecnica Greedy/MST - Minimum Spanning Tree/MST.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Kruskal/Alogritmo di Kruskal.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
+INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
+INPUT Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
+INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
+INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
+INPUT Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
 INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
 INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
 INPUT Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
@@ -804,6 +889,7 @@ INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy6.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy7.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt10.pfb

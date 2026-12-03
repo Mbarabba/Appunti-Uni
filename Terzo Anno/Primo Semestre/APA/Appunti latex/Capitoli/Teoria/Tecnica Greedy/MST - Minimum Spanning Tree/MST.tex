@@ -154,7 +154,55 @@ Basta ricordare che $(V,A)$ è un albero (cioè è connesso e aciclico) se e sol
 
 \subsection{Procedimento}
 \begin{itemize}
-    \item 
+    \item Sia $G = (V,E)$ un grafo non orientato e connesso
+    \item Sia $w : E \to R^+$ una funzione peso
 \end{itemize}
 
+Occorre calcolare un albero $(V,T)$ con $T \subseteq E$ tale che 
+$$
+ w(T) = \min_{\substack{A \subseteq E  \\(V,A) \text{ albero}}}\{w(A)\}
+$$
+
+ossia $(V,T)$ con $T \subseteq E$, $T$ aciclico e massimale tale che
+$$
+w(T) = \min_{\substack{A \subseteq E \\ A \text{ aciclico e massimale}}}\{w(A)\}
+$$
+
+ossia, ricordando il matroide grafico $\langle E,F \rangle$ dive $F = \{A \subseteq E : (V,A) \text{ è aciclico}\}$, occorre calcolare
+
+$$
+T \in F \text{ massimale tale che } w(T) = \min_{\substack{A \in F \\ A \text{ massimale}}}\{w(A)\}
+$$
+
+ossia occorre calcolare una soluzione al problema di minimo associato a $\langle E,F \rangle$ (matroide grafico) e $w$.
+
+Siccome $\langle E,F \rangle$ è un matroide siamo certi che Greedy-Min($E,F,w$) calcola un MST.
+
 \subsection{Pseudocodice}
+
+\begin{algorithmic}
+  \Procedure{Greedy-Min}{$E,F,w$}
+    \State $S = \emptyset$
+    \State $Q = E$
+    \State $Q = $ \Call{Sort}{$Q$} \Comment{Per peso $w$ crescente}
+
+    \For{each $v \in V$}
+      \State \Call{Make-Set}{$v$}
+    \EndFor
+
+    \For{each $(u,v) \in F$} 
+      \If{$S \cup \{(u,v) \in F\}$}
+        \State \Call{Union}{($u,v$)} 
+        \State $S = S \cup \{(u,v)\}$
+      \EndIf 
+    \EndFor
+
+    \State \Return $S$
+  \EndProcedure
+\end{algorithmic}
+
+\begin{itemize}
+  \item Fa "crescere" $S \subseteq E$ in modo che $(V,S)$ è una foresta
+  \item $S \subseteq T$ (al termine si avrà $S = T$)
+  \item L'arco $(u,v)$ che si aggiunge collega i vertici $u$ e $v$ che si trovano in 2 componenti connesse
+\end{itemize}

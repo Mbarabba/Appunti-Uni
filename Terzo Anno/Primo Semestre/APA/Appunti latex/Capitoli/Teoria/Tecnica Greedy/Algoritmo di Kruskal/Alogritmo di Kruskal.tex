@@ -1,0 +1,669 @@
+\usetikzlibrary{positioning}
+
+\chapter{Algoritmo di Kruskal}
+
+\section{Algoritmo}
+Kruskal è un algoritmo usato per calcolare un MST attraverso una modifica di Greedy-Min
+
+\subsection{Pseudocodice}
+
+\begin{algorithmic}
+    \Procedure{Kruskal-MST}{$V,E,w$}
+        \State $S = \emptyset$
+        \State $Q = E$ \Comment{array $Q$ che contiene gli archi}
+        \State $Q =$ \Call{Sort}{$Q$} \Comment{Ordinamento per peso crescente rispetto a $w$}
+
+        \For{each $v \in V$}
+            \State \Call{Make-Set}{$v$} 
+        \EndFor
+
+        \For{each $(u,v) \in Q$} \Comment{Preso rispetto all'ordine}
+            \If{\Call{Find-Set}{$u$} $\not =$ \Call{Find-Set}{$v$}}
+                \State \Call{Union}{$(u,v)$}
+                \State $S = S \cup \{(u,v)\}$
+            \EndIf
+        \EndFor
+
+        \State \Return $S$
+    \EndProcedure
+\end{algorithmic}
+
+\section{Costo in tempo}
+
+\subsection{Procedura}
+Il tempo di esecuzione di Kruskal dipende dall'implementazione della struttura dati per gli insiemi disgiuni, utilizzeremo l'implementazione della foresta di insiemi disgiunti con le euristiche al unione per rango e della compressione dei cammini
+
+\begin{enumerate}
+    \item Inizializzazione dell'insieme $A: O(1)$
+    \item Ordinamento degli archi: $O(E \log (E))$
+    \item Ciclo for esegue $O(E)$ operazioni Find-Set e Union
+    \item Con anche le operazioni Make-Set si ottiene tempo totale pari a: $O((V+E) \alpha(V))$ poichè supponiamo che $G$ sia un grafo connesso abbiamo $|E| \geq |V| - 1$ quindi le operazioni con gli insiemi disgiunti richiedono un tempo $O(|E| \alpha(|V|))$ inoltre poichè $\alpha(|V|) = O(\log(|E|)) \implies O(|E|\log(|E|))$ osservando che $|E| < {|V|}^2$ si ha $\log(|E|) = O(\log(|V|))$
+\end{enumerate}
+
+\vspace{0.25cm}
+
+\begin{center}
+    \textbf{Quindi il tempo di esecuzione dell'algoritmo di Kruskal è \uline{$\mathbf{O(|E| \log(|V|))}$}}
+\end{center}
+
+\newpage
+\subsection{Spiegazione $\mathbf{O(|E| \log(|E|))}$}
+Operazioni Make-Set, Find-Set, Union vengono eseguite su una rappresentazione mediante foresta di insiemi disgiunti e implmentazione con unione per rango + compressione dei cammini
+
+\[
+O(m \cdot \alpha(n)) \quad \text{con :} \quad
+\begin{aligned}[t]
+    \bullet \enspace n &= |V| \quad (n^\circ \text{ delle } \textsc{make-set}) \\[0.5ex]
+    \bullet \enspace m &= |V| + n^\circ \ \textsc{find-set} \text{ e } \textsc{union} \\
+                       &= |V| + O(|E|)
+\end{aligned}
+\]
+
+Quindi essendo $\alpha(n) \leq 4$ con $n < $ MEGANUMERO dove MEGANUMERO $>> 10^{80}$ quindi $\alpha(n)$ rimane $< 4$ per input concepibili
+
+\[
+\text{Si ottiene } O(m) \text{ ossia } O(\underbrace{|V| + O(|E|)}_{m}) = O(|V| + |E|)
+\]
+
+Siccome $G$ è connesso $|E| \geq |V| - 1 \implies |E| \leq |E| + 1$ e quindi il tempo di esecuzione totale dell'algoritmo di kruskal diventa $O(|E| \log(|V|))$
+
+\subsubsection{Note}
+\begin{itemize}
+    \item Fa "crescere" $S \subseteq E$ in modo che $(V,S)$ è una foresta
+    \item $S \subseteq T$ (al termine si avrà $S = T$)
+    \item L'arco $(u,v)$ che si aggiunge ai vertici $u$ e $v$ si trovano in 2 componenti connesse diverse
+\end{itemize}
+
+\section{Simulazioni}
+
+\subsection{Esempio 1}
+
+Consideriamo il grafo non orientato e pesato $G = (V, E, w)$ con insieme dei vertici $V = \{a, b, c, d\}$ ed archi ordinati per peso crescente in $Q$:
+\[
+Q = \langle (a,b): 1, \, (a,c): 3, \, (b,c): 3, \, (b,d): 5, \, (c,d): 7 \rangle
+\]
+
+\tikzset{
+    kruskal_node/.style={circle, draw=black, very thick, minimum size=7mm, inner sep=0pt, font=\large\bfseries},
+    kruskal_base/.style={thick, gray!60},
+    kruskal_chosen/.style={yellow!85!orange, line width=5pt, line cap=round},
+    kruskal_discard/.style={red!80!black, very thick, dashed},
+    kruskal_lbl/.style={draw=none, fill=white, inner sep=1pt, font=\small}
+}
+
+% ------------------ PASSO 0 & PASSO 1 ------------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 0: Inizializzazione} \\
+{\small $S = \emptyset$, insiemi: $\{a\}, \{b\}, \{c\}, \{d\}$}
+
+\vspace{0.3cm}
+\begin{tikzpicture}[scale=1.2]
+    \node[kruskal_node] (a) at (0, 1.4) {a};
+    \node[kruskal_node] (b) at (2, 1.4) {b};
+    \node[kruskal_node] (c) at (0, 0)   {c};
+    \node[kruskal_node] (d) at (2, 0)   {d};
+
+    \draw[kruskal_base] (a) -- node[kruskal_lbl] {1} (b);
+    \draw[kruskal_base] (a) -- node[kruskal_lbl] {3} (c);
+    \draw[kruskal_base] (c) -- node[kruskal_lbl, pos=0.4] {3} (b);
+    \draw[kruskal_base] (b) -- node[kruskal_lbl] {5} (d);
+    \draw[kruskal_base] (c) -- node[kruskal_lbl] {7} (d);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 1: Arco $(a,b)$ con $w=1$} \\
+{\small $\textsc{Find}(a) \neq \textsc{Find}(b) \implies$ \textbf{Scelto}}
+
+\vspace{0.3cm}
+\begin{tikzpicture}[scale=1.2]
+    \node[kruskal_node] (a) at (0, 1.4) {a};
+    \node[kruskal_node] (b) at (2, 1.4) {b};
+    \node[kruskal_node] (c) at (0, 0)   {c};
+    \node[kruskal_node] (d) at (2, 0)   {d};
+
+    \draw[kruskal_chosen] (a) -- (b);
+
+    \draw[thick] (a) -- node[kruskal_lbl] {1} (b);
+    \draw[kruskal_base] (a) -- node[kruskal_lbl] {3} (c);
+    \draw[kruskal_base] (c) -- node[kruskal_lbl, pos=0.4] {3} (b);
+    \draw[kruskal_base] (b) -- node[kruskal_lbl] {5} (d);
+    \draw[kruskal_base] (c) -- node[kruskal_lbl] {7} (d);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.8cm}
+
+% ------------------ PASSO 2 & PASSO 3 ------------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 2: Arco $(a,c)$ con $w=3$} \\
+{\small $\textsc{Find}(a) \neq \textsc{Find}(c) \implies$ \textbf{Scelto}}
+
+\vspace{0.3cm}
+\begin{tikzpicture}[scale=1.2]
+    \node[kruskal_node] (a) at (0, 1.4) {a};
+    \node[kruskal_node] (b) at (2, 1.4) {b};
+    \node[kruskal_node] (c) at (0, 0)   {c};
+    \node[kruskal_node] (d) at (2, 0)   {d};
+
+    \draw[kruskal_chosen] (a) -- (b);
+    \draw[kruskal_chosen] (a) -- (c);
+
+    \draw[thick] (a) -- node[kruskal_lbl] {1} (b);
+    \draw[thick] (a) -- node[kruskal_lbl] {3} (c);
+    \draw[kruskal_base] (c) -- node[kruskal_lbl, pos=0.4] {3} (b);
+    \draw[kruskal_base] (b) -- node[kruskal_lbl] {5} (d);
+    \draw[kruskal_base] (c) -- node[kruskal_lbl] {7} (d);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 3: Arco $(b,c)$ con $w=3$} \\
+{\small $\textsc{Find}(b) = \textsc{Find}(c) \implies$ \textcolor{red!80!black}{\textbf{Scartato}} (ciclo)}
+
+\vspace{0.3cm}
+\begin{tikzpicture}[scale=1.2]
+    \node[kruskal_node] (a) at (0, 1.4) {a};
+    \node[kruskal_node] (b) at (2, 1.4) {b};
+    \node[kruskal_node] (c) at (0, 0)   {c};
+    \node[kruskal_node] (d) at (2, 0)   {d};
+
+    \draw[kruskal_chosen] (a) -- (b);
+    \draw[kruskal_chosen] (a) -- (c);
+
+    \draw[thick] (a) -- node[kruskal_lbl] {1} (b);
+    \draw[thick] (a) -- node[kruskal_lbl] {3} (c);
+    \draw[kruskal_discard] (c) -- node[kruskal_lbl, pos=0.4, text=red!80!black] {3} (b);
+    \draw[kruskal_base] (b) -- node[kruskal_lbl] {5} (d);
+    \draw[kruskal_base] (c) -- node[kruskal_lbl] {7} (d);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.8cm}
+
+% ------------------ PASSO 4 & PASSO 5 ------------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 4: Arco $(b,d)$ con $w=5$} \\
+{\small $\textsc{Find}(b) \neq \textsc{Find}(d) \implies$ \textbf{Scelto}}
+
+\vspace{0.3cm}
+\begin{tikzpicture}[scale=1.2]
+    \node[kruskal_node] (a) at (0, 1.4) {a};
+    \node[kruskal_node] (b) at (2, 1.4) {b};
+    \node[kruskal_node] (c) at (0, 0)   {c};
+    \node[kruskal_node] (d) at (2, 0)   {d};
+
+    \draw[kruskal_chosen] (a) -- (b);
+    \draw[kruskal_chosen] (a) -- (c);
+    \draw[kruskal_chosen] (b) -- (d);
+
+    \draw[thick] (a) -- node[kruskal_lbl] {1} (b);
+    \draw[thick] (a) -- node[kruskal_lbl] {3} (c);
+    \draw[kruskal_discard] (c) -- node[kruskal_lbl, pos=0.4, text=red!80!black] {3} (b);
+    \draw[thick] (b) -- node[kruskal_lbl] {5} (d);
+    \draw[kruskal_base] (c) -- node[kruskal_lbl] {7} (d);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 5: Conclusione / MST Finale} \\
+{\small $|S| = |V|-1 = 3 \implies$ arco $(c,d)$ scartato}
+
+\vspace{0.3cm}
+\begin{tikzpicture}[scale=1.2]
+    \node[kruskal_node] (a) at (0, 1.4) {a};
+    \node[kruskal_node] (b) at (2, 1.4) {b};
+    \node[kruskal_node] (c) at (0, 0)   {c};
+    \node[kruskal_node] (d) at (2, 0)   {d};
+
+    \draw[kruskal_chosen] (a) -- (b);
+    \draw[kruskal_chosen] (a) -- (c);
+    \draw[kruskal_chosen] (b) -- (d);
+
+    \draw[thick] (a) -- node[kruskal_lbl] {1} (b);
+    \draw[thick] (a) -- node[kruskal_lbl] {3} (c);
+    \draw[kruskal_discard] (c) -- node[kruskal_lbl, pos=0.4, text=red!80!black] {3} (b);
+    \draw[thick] (b) -- node[kruskal_lbl] {5} (d);
+    \draw[kruskal_discard] (c) -- node[kruskal_lbl, text=red!80!black] {7} (d);
+\end{tikzpicture}
+\end{minipage}
+
+\subsection{Esempio 2}
+
+Consideriamo il grafo non orientato e pesato $G = (V, E, w)$ con $V = \{a, b, c, d, e, f, g, h, i\}$ ($|V| = 9$) e l'insieme dei 14 archi ordinati per peso crescente in $Q$:
+\[
+\begin{aligned}
+Q = \langle &(h,g):1, \, (c,i):2, \, (g,f):2, \, (a,b):4, \, (c,f):4, \, (i,g):6, \, (c,d):7, \\
+            &(i,h):7, \, (a,h):8, \, (b,c):8, \, (d,e):9, \, (e,f):10, \, (b,h):11, \, (d,f):14 \rangle
+\end{aligned}
+\]
+
+Un Minimum Spanning Tree (MST) per questo grafo contiene esattamente $|V| - 1 = 8$ archi.
+
+\tikzset{
+    knode/.style={circle, draw=black, very thick, minimum size=6.5mm, inner sep=0pt, font=\bfseries\normalsize},
+    kbase/.style={thick, gray!50},
+    kchosen/.style={yellow!85!orange, line width=4.5pt, line cap=round},
+    kdiscard/.style={red!80!black, very thick, dashed},
+    klbl/.style={draw=none, fill=white, inner sep=0.8pt, font=\scriptsize}
+}
+
+% ------------------ PASSO 0 & PASSO 1 ------------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 0: Inizializzazione} \\
+{\small $S = \emptyset$, 9 insiemi disgiunti singoletti}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kbase] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[kbase] (c) -- node[klbl] {7} (d);
+    \draw[kbase] (c) -- node[klbl] {4} (f);
+    \draw[kbase] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[kbase] (f) -- node[klbl] {2} (g);
+    \draw[kbase] (g) -- node[klbl] {6} (i);
+    \draw[kbase] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 1: Arco $(h,g)$ con $w=1$} \\
+{\small $\textsc{Find}(h) \neq \textsc{Find}(g) \implies$ \textbf{Scelto} ($|S|=1$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kchosen] (h) -- (g);
+
+    \draw[kbase] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[kbase] (c) -- node[klbl] {7} (d);
+    \draw[kbase] (c) -- node[klbl] {4} (f);
+    \draw[kbase] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[kbase] (f) -- node[klbl] {2} (g);
+    \draw[kbase] (g) -- node[klbl] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.6cm}
+
+% ------------------ PASSO 2 & PASSO 3 ------------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 2: Arco $(c,i)$ con $w=2$} \\
+{\small $\textsc{Find}(c) \neq \textsc{Find}(i) \implies$ \textbf{Scelto} ($|S|=2$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kchosen] (h) -- (g);
+    \draw[kchosen] (c) -- (i);
+
+    \draw[kbase] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[kbase] (c) -- node[klbl] {7} (d);
+    \draw[kbase] (c) -- node[klbl] {4} (f);
+    \draw[thick] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[kbase] (f) -- node[klbl] {2} (g);
+    \draw[kbase] (g) -- node[klbl] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 3: Arco $(g,f)$ con $w=2$} \\
+{\small $\textsc{Find}(g) \neq \textsc{Find}(f) \implies$ \textbf{Scelto} ($|S|=3$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kchosen] (h) -- (g);
+    \draw[kchosen] (c) -- (i);
+    \draw[kchosen] (g) -- (f);
+
+    \draw[kbase] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[kbase] (c) -- node[klbl] {7} (d);
+    \draw[kbase] (c) -- node[klbl] {4} (f);
+    \draw[thick] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[thick] (f) -- node[klbl] {2} (g);
+    \draw[kbase] (g) -- node[klbl] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.6cm}
+
+% ------------------ PASSO 4 & PASSO 5 ------------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 4: Arco $(a,b)$ con $w=4$} \\
+{\small $\textsc{Find}(a) \neq \textsc{Find}(b) \implies$ \textbf{Scelto} ($|S|=4$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kchosen] (h) -- (g);
+    \draw[kchosen] (c) -- (i);
+    \draw[kchosen] (g) -- (f);
+    \draw[kchosen] (a) -- (b);
+
+    \draw[thick] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[kbase] (c) -- node[klbl] {7} (d);
+    \draw[kbase] (c) -- node[klbl] {4} (f);
+    \draw[thick] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[thick] (f) -- node[klbl] {2} (g);
+    \draw[kbase] (g) -- node[klbl] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 5: Arco $(c,f)$ con $w=4$} \\
+{\small $\textsc{Find}(c) \neq \textsc{Find}(f) \implies$ \textbf{Scelto} ($|S|=5$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kchosen] (h) -- (g);
+    \draw[kchosen] (c) -- (i);
+    \draw[kchosen] (g) -- (f);
+    \draw[kchosen] (a) -- (b);
+    \draw[kchosen] (c) -- (f);
+
+    \draw[thick] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[kbase] (c) -- node[klbl] {7} (d);
+    \draw[thick] (c) -- node[klbl] {4} (f);
+    \draw[thick] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[thick] (f) -- node[klbl] {2} (g);
+    \draw[kbase] (g) -- node[klbl] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.6cm}
+
+% ------------------ PASSO 6 & PASSO 7 ------------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 6: Arco $(i,g)$ con $w=6$} \\
+{\small $\textsc{Find}(i) = \textsc{Find}(g) \implies$ \textcolor{red!80!black}{\textbf{Scartato}} (ciclo $c\text{-}f\text{-}g\text{-}c$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kchosen] (h) -- (g);
+    \draw[kchosen] (c) -- (i);
+    \draw[kchosen] (g) -- (f);
+    \draw[kchosen] (a) -- (b);
+    \draw[kchosen] (c) -- (f);
+
+    \draw[thick] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[kbase] (c) -- node[klbl] {7} (d);
+    \draw[thick] (c) -- node[klbl] {4} (f);
+    \draw[thick] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[thick] (f) -- node[klbl] {2} (g);
+    \draw[kdiscard] (g) -- node[klbl, text=red!80!black] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 7: Arco $(c,d)$ con $w=7$} \\
+{\small $\textsc{Find}(c) \neq \textsc{Find}(d) \implies$ \textbf{Scelto} ($|S|=6$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kchosen] (h) -- (g);
+    \draw[kchosen] (c) -- (i);
+    \draw[kchosen] (g) -- (f);
+    \draw[kchosen] (a) -- (b);
+    \draw[kchosen] (c) -- (f);
+    \draw[kchosen] (c) -- (d);
+
+    \draw[thick] (a) -- node[klbl] {4} (b);
+    \draw[kbase] (a) -- node[klbl] {8} (h);
+    \draw[kbase] (b) -- node[klbl] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[thick] (c) -- node[klbl] {7} (d);
+    \draw[thick] (c) -- node[klbl] {4} (f);
+    \draw[thick] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[thick] (f) -- node[klbl] {2} (g);
+    \draw[kdiscard] (g) -- node[klbl, text=red!80!black] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kbase] (h) -- node[klbl] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.6cm}
+
+% ------------------ PASSO 8, 9 & 10 ------------------
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passi 8--10: $(i,h)$, $(a,h)$ e $(b,c)$} \\
+{\small $(i,h)$ e $(b,c)$ scartati (cicli). $(a,h)$ con $w=8$ \textbf{Scelto} ($|S|=7$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    \draw[kchosen] (h) -- (g);
+    \draw[kchosen] (c) -- (i);
+    \draw[kchosen] (g) -- (f);
+    \draw[kchosen] (a) -- (b);
+    \draw[kchosen] (c) -- (f);
+    \draw[kchosen] (c) -- (d);
+    \draw[kchosen] (a) -- (h);
+
+    \draw[thick] (a) -- node[klbl] {4} (b);
+    \draw[thick] (a) -- node[klbl] {8} (h);
+    \draw[kdiscard] (b) -- node[klbl, text=red!80!black] {8} (c);
+    \draw[kbase] (b) -- node[klbl] {11} (h);
+    \draw[thick] (c) -- node[klbl] {7} (d);
+    \draw[thick] (c) -- node[klbl] {4} (f);
+    \draw[thick] (c) -- node[klbl] {2} (i);
+    \draw[kbase] (d) -- node[klbl] {9} (e);
+    \draw[kbase] (d) -- node[klbl] {14} (f);
+    \draw[kbase] (e) -- node[klbl] {10} (f);
+    \draw[thick] (f) -- node[klbl] {2} (g);
+    \draw[kdiscard] (g) -- node[klbl, text=red!80!black] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kdiscard] (h) -- node[klbl, text=red!80!black] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Passo 11: Arco $(d,e)$ con $w=9$ $\implies$ Fine} \\
+{\small $\textsc{Find}(d) \neq \textsc{Find}(e) \implies$ \textbf{Scelto} ($|S|=8=|V|-1$)}
+
+\vspace{0.2cm}
+\begin{tikzpicture}[xscale=0.9, yscale=0.85]
+    \node[knode] (a) at (0, 1)   {a};
+    \node[knode] (b) at (1.2, 2) {b};
+    \node[knode] (c) at (2.8, 2) {c};
+    \node[knode] (d) at (4.4, 2) {d};
+    \node[knode] (e) at (5.6, 1) {e};
+    \node[knode] (f) at (4.4, 0) {f};
+    \node[knode] (g) at (2.8, 0) {g};
+    \node[knode] (h) at (1.2, 0) {h};
+    \node[knode] (i) at (2, 1)   {i};
+
+    % Archi MST evidenziati
+    \draw[kchosen] (h) -- (g);
+    \draw[kchosen] (c) -- (i);
+    \draw[kchosen] (g) -- (f);
+    \draw[kchosen] (a) -- (b);
+    \draw[kchosen] (c) -- (f);
+    \draw[kchosen] (c) -- (d);
+    \draw[kchosen] (a) -- (h);
+    \draw[kchosen] (d) -- (e);
+
+    \draw[thick] (a) -- node[klbl] {4} (b);
+    \draw[thick] (a) -- node[klbl] {8} (h);
+    \draw[kdiscard] (b) -- node[klbl, text=red!80!black] {8} (c);
+    \draw[kdiscard] (b) -- node[klbl, text=red!80!black] {11} (h);
+    \draw[thick] (c) -- node[klbl] {7} (d);
+    \draw[thick] (c) -- node[klbl] {4} (f);
+    \draw[thick] (c) -- node[klbl] {2} (i);
+    \draw[thick] (d) -- node[klbl] {9} (e);
+    \draw[kdiscard] (d) -- node[klbl, text=red!80!black] {14} (f);
+    \draw[kdiscard] (e) -- node[klbl, text=red!80!black] {10} (f);
+    \draw[thick] (f) -- node[klbl] {2} (g);
+    \draw[kdiscard] (g) -- node[klbl, text=red!80!black] {6} (i);
+    \draw[thick] (g) -- node[klbl] {1} (h);
+    \draw[kdiscard] (h) -- node[klbl, text=red!80!black] {7} (i);
+\end{tikzpicture}
+\end{minipage}
+
+

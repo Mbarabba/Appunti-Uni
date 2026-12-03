@@ -1,0 +1,30 @@
+\chapter{Generic MST}
+
+\section{Definizione Arco Sicuro}
+\begin{itemize}
+    \item Sia $(V,E)$ un grafo non orientato
+    \item Sia $w : E \to R$
+    \item Sia $S \subseteq T$ dove $(V,T)$ è un MST ($(V,S)$ è una foresta)
+\end{itemize}
+
+Un arco $(u,v) \in E$ è sicuro per $S$ se $S \cup \{u,v\} \subseteq T'$ con $(V,T')$ MST
+
+\section{Pseudocodice}
+\begin{algorithmic}
+    \Procedure{Generic-MST}{$G,w$}
+        \State $S = \emptyset$
+        
+        \While{$S[(V,S)]$ non forma un albero di copertura}
+            \State Trova un arco sicuro $(u,v)$ per $S$
+            \State $S = S \cup \{(u,v)\}$
+        \EndWhile
+
+        \State \Return $S$
+    \EndProcedure
+\end{algorithmic}
+
+Il punto è rimanere in un sottoinsieme di MST.
+
+L'algoritmo di Kruskal si può vedere come specializzazione di Generic-MST dove l'arco che si aggiunge a $S$ è di peso minimo tra quelli che collegano una componente connessa di $(V,S)$ a un'altra componente connessa.
+
+Tale arco è sicuro poichè vale il teorema dell'arco sicuro
