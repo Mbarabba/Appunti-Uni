@@ -328,6 +328,59 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
 INPUT /usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
 INPUT /usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgfplots/pgfplots.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgfplots/pgfplots.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_loader.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_pgfutil-common-lists.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructure.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructureext.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatrix.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshared.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.surfshading.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.pgfsys-pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.pgfsys-pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathmorphing.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathmorphing.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathmorphing.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathmorphing.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.contourlua.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.contourlua.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryplotmarks.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryplotmarks.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.code.tex
 INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmr.fd
 INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmr.fd
 INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmr.fd
@@ -380,15 +433,12 @@ INPUT Capitoli/Teoria/Eccezioni/Eccezioni.aux
 INPUT ./Capitoli/Teoria/Interrupt/Interrupt.aux
 INPUT ./Capitoli/Teoria/Interrupt/Interrupt.aux
 INPUT Capitoli/Teoria/Interrupt/Interrupt.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da programma.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da programma.aux
-INPUT Capitoli/Teoria/Interrupt/IO gestito da programma.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da interrupt.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da interrupt.aux
-INPUT Capitoli/Teoria/Interrupt/IO gestito da interrupt.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da DMA.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da DMA.aux
-INPUT Capitoli/Teoria/Interrupt/IO gestito da DMA.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/gestione della memoria.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/gestione della memoria.aux
+INPUT Capitoli/Teoria/Gestione della memoria/gestione della memoria.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/Algoritmi cache.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/Algoritmi cache.aux
+INPUT Capitoli/Teoria/Gestione della memoria/Algoritmi cache.aux
 OUTPUT main.aux
 INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -702,21 +752,65 @@ OUTPUT Capitoli/Teoria/Interrupt/Interrupt.aux
 INPUT ./Capitoli/Teoria/Interrupt/Interrupt.tex
 INPUT ./Capitoli/Teoria/Interrupt/Interrupt.tex
 INPUT Capitoli/Teoria/Interrupt/Interrupt.tex
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da programma.tex
-OUTPUT Capitoli/Teoria/Interrupt/IO gestito da programma.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da programma.tex
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da programma.tex
-INPUT Capitoli/Teoria/Interrupt/IO gestito da programma.tex
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da interrupt.tex
-OUTPUT Capitoli/Teoria/Interrupt/IO gestito da interrupt.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da interrupt.tex
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da interrupt.tex
-INPUT Capitoli/Teoria/Interrupt/IO gestito da interrupt.tex
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da DMA.tex
-OUTPUT Capitoli/Teoria/Interrupt/IO gestito da DMA.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da DMA.tex
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da DMA.tex
-INPUT Capitoli/Teoria/Interrupt/IO gestito da DMA.tex
+INPUT ./Capitoli/Teoria/Gestione della memoria/gestione della memoria.tex
+INPUT ./Capitoli/Teoria/Gestione della memoria/gestione della memoria.tex
+OUTPUT Capitoli/Teoria/Gestione della memoria/gestione della memoria.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/gestione della memoria.tex
+INPUT ./Capitoli/Teoria/Gestione della memoria/gestione della memoria.tex
+INPUT Capitoli/Teoria/Gestione della memoria/gestione della memoria.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.gates.logic.US.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.gates.logic.US.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.logic.US.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.logic.US.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.logic.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/circuits/pgflibraryshapes.gates.logic.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshadows.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshadows.code.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmss10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmssbo10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmssbo10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmssbo10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmsso12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmri12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmri8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmri7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmsy5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmbx5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmss8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmri7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmssbx10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
+INPUT ./Capitoli/Teoria/Gestione della memoria/Algoritmi cache.tex
+INPUT ./Capitoli/Teoria/Gestione della memoria/Algoritmi cache.tex
+OUTPUT Capitoli/Teoria/Gestione della memoria/Algoritmi cache.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/Algoritmi cache.tex
+INPUT ./Capitoli/Teoria/Gestione della memoria/Algoritmi cache.tex
+INPUT Capitoli/Teoria/Gestione della memoria/Algoritmi cache.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmssbx10.tfm
 INPUT main.aux
 INPUT ./Capitoli/Teoria/Rappresentazione binaria/Sistemi numerici.aux
 INPUT ./Capitoli/Teoria/Rappresentazione binaria/Sistemi numerici.aux
@@ -763,15 +857,12 @@ INPUT Capitoli/Teoria/Eccezioni/Eccezioni.aux
 INPUT ./Capitoli/Teoria/Interrupt/Interrupt.aux
 INPUT ./Capitoli/Teoria/Interrupt/Interrupt.aux
 INPUT Capitoli/Teoria/Interrupt/Interrupt.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da programma.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da programma.aux
-INPUT Capitoli/Teoria/Interrupt/IO gestito da programma.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da interrupt.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da interrupt.aux
-INPUT Capitoli/Teoria/Interrupt/IO gestito da interrupt.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da DMA.aux
-INPUT ./Capitoli/Teoria/Interrupt/IO gestito da DMA.aux
-INPUT Capitoli/Teoria/Interrupt/IO gestito da DMA.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/gestione della memoria.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/gestione della memoria.aux
+INPUT Capitoli/Teoria/Gestione della memoria/gestione della memoria.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/Algoritmi cache.aux
+INPUT ./Capitoli/Teoria/Gestione della memoria/Algoritmi cache.aux
+INPUT Capitoli/Teoria/Gestione della memoria/Algoritmi cache.aux
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx8.pfb
@@ -785,10 +876,15 @@ INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr17.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr6.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri12.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmss10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmss12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmss17.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmss8.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmssbo10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsso12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy6.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtk10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt10.pfb

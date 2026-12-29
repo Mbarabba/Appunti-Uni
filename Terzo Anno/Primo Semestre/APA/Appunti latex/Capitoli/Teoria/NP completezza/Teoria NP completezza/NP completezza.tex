@@ -1,1 +1,373 @@
+\usetikzlibrary{shapes.geometric, positioning, calc, arrows.meta}
+\definecolor{hamiltonpink}{RGB}{245, 175, 215}
+
 \chapter{NP Completezza}
+
+\section{Problema $Q$}
+
+\subsection{Definizione}
+
+Relazione binaria tra $I$ e $S$ dove:
+$$I = \text{ insieme di istanze}$$
+$$S = \text{ insieme di soluzioni}$$
+
+Quindi $Q \subseteq I \times S$, Q potrebbe essere una funzione $Q : I \to S$
+
+\subsection{Esempio}
+\[
+I = \{ (G = (V, E),\, u, v) \text{ con } G \text{ non orientato e } u, v \in V \}
+\]
+\[
+S = \{ (u_1 = u,\, u_2,\, \dots,\, u_n = v) \text{ cammino di lunghezza minima in } G \}
+\]
+
+Un'istanza $i = (G, u, v)$ potrebbe essere in relazione con $2$ o pi\`u cammini minimi da $u$ a $v$, ossia con $2$ o pi\`u elementi di $S$: $(i, s_1) \in Q$, $(i, s_2) \in Q$, \dots
+
+\section{Problema di decisione}
+
+\subsection{Definizione}
+È un problema $Q$ in cui $S = \{0,1\}$, inoltre, $Q$ è una funzione $Q : I \to \{0,1\}$
+
+\subsection{Esempio}
+\[
+I = \{ (G = (V, E),\, u, v, \ell) \text{ con } G \text{ grafo non orientato},\, u, v \in V,\, \ell \in \mathbb{N}_{+},\, \ell \in \{0, \dots, L\} \}
+\]
+\[
+S = \{0, 1\}
+\]
+\[
+\forall i \in I \quad \mathrm{PATH}(i) = 1 \iff \exists \text{ un cammino da } u \text{ a } v \text{ in } G \text{ con al pi\`u } k \text{ archi}
+\]
+\[
+I_Q = (G, u, v, k)
+\]
+\[
+L_Q = \{ i \in I : Q(i) = 1 \}
+\]
+
+\section{Problema (di decisione) decidibile in tempo polinomiale}
+$$
+    Q : I \to \{0,1\}
+$$
+
+Q è decidibile in tempo polinomiale se esiste un algoritmo $A$ che calcola $Q$ in tempo $O(n^k)$ per qualche $k \in \mathcal{R}^+$, ossia quando $A$ riceve $i$ di lunghezza $n \ (n = |i|)$.
+
+$A$ calcola $Q(i)$ in tempo $O(n^k)$
+
+\section{Classe P}
+
+\subsection{Definizione}
+$$
+    P = \{Q : Q \text{ problema di decisione decidibile in tempo polinomiale}\}
+$$
+
+Il fatto che un problema $Q \in P$ è indice della complessità del problema
+
+
+\section{Problema di decisione SAT}
+
+\subsection{Formula Booleana}
+
+\subsubsection{Definizione}
+
+Occorre prima definire cos'è una formula booleana
+
+Una formula booleana $\Phi$ è formata da:
+\begin{itemize}
+    \item $n$ variabili booleane $x_1, \dots, x_n$
+    \item $m$ connettivi booleani (funzioni booleane ad $1$ o $2$ argomenti e con $1$ valore booleano($i$))
+    \\ $\land, \lor, \neg, \rightarrow, \leftrightarrow$
+    \item parentesi
+    \item Assegnazioni di verità per $\Phi$: $n$ valori da assegnare alle variabili
+    \item Assegnazioni che soddisfa $\Phi$: assegnazione di verità per $\Phi$ tale che $\Phi = 1$
+    \item $\Phi$ è soddisfacibile se esiste un assegnazione che soddisfa $\Phi$
+\end{itemize}
+
+\subsubsection{Esempio}
+\[
+\Phi = ((x_1 \to x_2) \lor \neg((\neg x_1 \leftrightarrow x_3) \lor x_4)) \land \neg x_2
+\]
+
+\[
+(x_1 = 0,\, x_2 = 0,\, x_3 = 1,\, x_4 = 1) \quad \text{assegnazione che soddisfa } \Phi
+\]
+
+\[
+\text{Quindi } \Phi \text{ \`e soddisfacibile}
+\]
+
+\subsection{Definizione}
+\begin{gather*}
+    I = \{ \Phi : \Phi \text{ formula booleana} \} \\
+    S = \{0,1\} \\
+    \forall \Phi \in I, SAT(\Phi) = 1 \text{ se e solo se esiste un'assegnazione che soddisfa $\Phi$ ossia se e solo se $\Phi$ è soddisfacibile} 
+\end{gather*}
+
+
+\subsection{$\text{SAT} \in P?$}
+{
+    \large
+    \begin{center}
+        \textbf{Non si sa}
+    \end{center}
+}
+
+L'algoritmo naif / forza brua è $\Omega(2^n)$, però data $\Phi$ e data un assegnazione che soddisfa $\Phi$ è "facile" verificare che $\Phi$ è soddisfacibile
+
+\section{Problema (di decisione) verificabile}
+\subsection{Definizione}
+$$
+    Q : I \to \{0,1\}
+$$
+
+Q è verificabile se e solo se esiste un algoritmo $A$ (si dice che $Q$,1è verificabile da $A$) con 2 input, $x \in I,\ y \in C$ che ritorna un valore in $\{0,1\}$ tale che
+
+$$
+\forall x \in I \text{ con } Q(x) = 1, \ \exists y \in C \text{ tale che } A(x,y) = 1
+$$
+
+\subsection{Cos'è $C$?}
+Di solito un problema di decisione $Q$ con $Q : I \to \{0,1\}$ è esprimibile come 
+
+$$
+    \forall x \in I \text{ con } Q(x) = 1, \ \exists y \in C \text{ tale che } A(x,y) = 1
+$$
+
+SAT è un problema verificabile.
+
+\begin{center}
+    $y = $ assegnazione che soddisfa $\Phi$ e $A$ non fa altro che sostituire in $x\ (= \Phi)$ gli n valori contenuti nell'asegnazione $y$
+\end{center}
+
+Ciò è eseguito in tempo polinomilae in $|X|$, inoltre $y = O(|x|^c)$ per qualche $c \in \mathcal{R}^+$ e poi in tal caso $C = 1$.
+
+\begin{center}
+    Nel caso di SAT $|y| = n \quad |x| = O(m + n) \quad |y| = O(|x|^c) \text{ con } c=1$
+\end{center}
+
+\section{Problema (di decisione) verificabile in tempo polinomiale}
+$$
+Q : I \to \{0,1\}
+$$
+
+Q è verificabile in tempo polinomiale se esiste un algoritmo $A$ che verifica $Q$ in tempo polinomiale, ossia il tempo impiegato da $A$ su $x \in I$ (tale che $Q(x) = 1$ e $|x| = n$) e $y \in C$ (con $|y| = O(|X|^c)$ per qualche $C > 0$) è $O(n^k)$ per qualche $k \in \mathcal{R}^+$
+
+\section{Classe NP}
+
+\subsection{Definizione}
+
+{
+    \large
+    $$
+    NP = \{Q : Q \text{ problema di decisione verificabile in tempo polinomiale}\}
+    $$
+    $$
+    SAT \in NP
+    $$
+    $$
+    P \subseteq NP
+    $$
+}
+
+Sia $Q \in P$ l'algoritmo verifica di verifica fa esattamente ciò che fa l'algoritmo di decisione.
+
+Inoltre l'algoritmo di verifica ignora $C$, in tal modo:
+\begin{itemize}
+    \item Se $x \in I$ con $Q(x) = 1$ esiste $c = $ certificato scelto arbitrariamente.
+    \\Si avrà che $A(x,c)=1$
+
+    \item Se $x \in I$ con $Q(x) = 0 \ \forall c$\\
+    Si avrà che $A(x,c) = 0$
+\end{itemize}
+
+\subsection{Esempio}
+
+In un grafo non orientato:
+\vspace{0.5em}
+
+\noindent
+\textbf{CICLO} \`e un cammino $\langle v_0, v_1, \dots, v_k \rangle$ t.c.
+\begin{itemize}
+    \setlength\itemsep{0em}
+    \item $k > 0$
+    \item $v_0 = v_k$
+    \item Tutti gli archi sono diversi
+\end{itemize}
+
+\vspace{0.5em}
+\noindent
+\textbf{CICLO SEMPLICE:} \`e un ciclo $\langle v_0, v_1, \dots, \overset{v_0}{\underset{\shortparallel}{v_k}} \rangle$ t.c. $v_1, \dots, v_k$ sono distinti.
+
+\vspace{1.5em}
+
+% Grafo in alto a destra (Pentagono con cerchio)
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle, fill=black, inner sep=1.8pt}]
+    % Vertici del pentagono
+    \node (p1) at (90:1cm) {};
+    \node (p2) at (162:1cm) {};
+    \node (p3) at (234:1cm) {};
+    \node (p4) at (306:1cm) {};
+    \node (p5) at (18:1cm) {};
+
+    % Archi pentagono
+    \draw[thick] (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- (p1);
+
+    % Vertici e archi aggiuntivi a destra
+    \node (t_top) at ($(p5)+(1.2,0)$) {};
+    \node (t_bot) at ($(p5)+(0.6,-1.0)$) {};
+    \node (leaf)  at ($(p1)+(2.6,0)$) {};
+
+    \draw[thick] (p5) -- (t_top) -- (t_bot) -- (p5);
+    \draw[thick] (p1) -- (leaf);
+
+    % Cerchio attorno al ciclo semplice del pentagono
+    \draw[semithick] (0,0) circle (1.25cm);
+\end{tikzpicture}
+\end{center}
+
+\vspace{1em}
+
+% Riquadri inferiori con confronti e ciclo hamiltoniano
+\noindent
+\begin{tikzpicture}[
+    every node/.style={circle, fill=black, inner sep=1.8pt},
+    textnode/.style={fill=none, rectangle, inner sep=0pt}
+]
+    % ==========================
+    % 1. CICLO SEMPLICE
+    % ==========================
+    \node[textnode] at (0, 2.3) {\textbf{CICLO SEMPLICE}};
+
+    \begin{scope}[shift={(0,0)}]
+        \node (a1) at (90:1cm) {};
+        \node (a2) at (162:1cm) {};
+        \node (a3) at (234:1cm) {};
+        \node (a4) at (306:1cm) {};
+        \node (a5) at (18:1cm) {};
+
+        \draw[thick] (a1) -- (a2) -- (a3) -- (a4) -- (a5) -- (a1);
+
+        \node (at_top) at ($(a5)+(1.1,0)$) {};
+        \node (at_bot) at ($(a5)+(0.55,-0.9)$) {};
+        \node (aleaf)  at ($(a1)+(2.6,0)$) {};
+
+        \draw[thick] (a5) -- (at_top) -- (at_bot) -- (a5);
+        \draw[thick] (a1) -- (aleaf);
+
+        % Cerchio che evidenzia solo il pentagono
+        \draw[semithick] (0,0) circle (1.25cm);
+    \end{scope}
+
+    % Separatore tratteggiato 1
+    \draw[dashed, thick] (3.0, 2.7) -- (3.0, -1.8);
+
+    % ==========================
+    % 2. CICLO NON SEMPLICE
+    % ==========================
+    \node[textnode] at (5.7, 2.3) {\textbf{CICLO NON SEMPLICE}};
+
+    \begin{scope}[shift={(4.7,0)}]
+        \node (b1) at (90:1cm) {};
+        \node (b2) at (162:1cm) {};
+        \node (b3) at (234:1cm) {};
+        \node (b4) at (306:1cm) {};
+        \node (b5) at (18:1cm) {};
+
+        \draw[thick] (b1) -- (b2) -- (b3) -- (b4) -- (b5) -- (b1);
+
+        \node (bt_top) at ($(b5)+(1.3,0)$) {};
+        \node (bt_bot) at ($(b5)+(0.65,-0.9)$) {};
+        \node (bleaf)  at ($(b1)+(2.6,0)$) {};
+
+        \draw[thick] (b5) -- (bt_top) -- (bt_bot) -- (b5);
+        \draw[thick] (b1) -- (bleaf);
+
+        % Contorno sagomato che include sia il pentagono che il triangolo
+        \draw[semithick] plot [smooth cycle, tension=0.6] coordinates {
+            ($(b2)+(-0.35,0.1)$) 
+            ($(b1)+(0,0.35)$) 
+            ($(b5)+(0.2,0.3)$) 
+            ($(bt_top)+(0.3,0.15)$) 
+            ($(bt_top)+(0.2,-0.3)$) 
+            ($(bt_bot)+(0,-0.35)$) 
+            ($(b4)+(0,-0.35)$) 
+            ($(b3)+(-0.35,-0.2)$)
+        };
+    \end{scope}
+
+    % Separatore tratteggiato 2
+    \draw[dashed, thick] (8.2, 2.7) -- (8.2, -1.8);
+
+    % Graffa inferiore per "non contiene cicli hamiltoniani"
+    \draw [thick] (-1.3, -1.9) -- (-1.3, -2.1) -- (3.45, -2.1) -- (3.45, -2.3)
+                  -- (3.45, -2.1) -- (8.2, -2.1) -- (8.2, -1.9);
+    \node[textnode] at (3.45, -2.6) {non contiene cicli hamiltoniani};
+
+    % ==========================
+    % 3. CICLO HAMILTONIANO
+    % ==========================
+    \node[textnode, fill=hamiltonpink!50, rounded corners=3pt, inner sep=2.5pt] at (10.6, 2.3) {\textbf{CICLO HAMILTONIANO}};
+
+    \begin{scope}[shift={(10.6,0.3)}]
+        % Vertici dell'esagono schiacciato
+        \coordinate (h1) at (-1.3, 0);
+        \coordinate (h2) at (-0.4, 1.1);
+        \coordinate (h3) at (0.9, 1.1);
+        \coordinate (h4) at (1.7, 0);
+        \coordinate (h5) at (0.9, -1.1);
+        \coordinate (h6) at (-0.4, -1.1);
+
+        % Evidenziazione rosa del ciclo hamiltoniano esterno
+        \draw[line width=5pt, color=hamiltonpink!70, line cap=round, line join=round] 
+            (h1) -- (h2) -- (h3) -- (h4) -- (h5) -- (h6) -- cycle;
+
+        % Archi interni (non facenti parte del ciclo evidenziato)
+        \draw[thick] (h2) -- (h6);
+        \draw[thick] (h3) -- (h6);
+
+        % Traccia del bordo esterno sopra l'evidenziatore
+        \draw[thick] (h1) -- (h2) -- (h3) -- (h4) -- (h5) -- (h6) -- cycle;
+
+        % Nodi
+        \node at (h1) {};
+        \node at (h2) {};
+        \node at (h3) {};
+        \node at (h4) {};
+        \node at (h5) {};
+        \node at (h6) {};
+    \end{scope}
+
+    % Freccia curva e testo descrittivo per il ciclo hamiltoniano
+    \draw[-{Stealth[length=2mm]}, thick] (12.7, 2.3) to[out=0, in=180] (13.3, 1.6);
+    \node[textnode, right, text width=4cm] at (13.4, 1.6) {
+        \textbf{ciclo semplice che visita tutti i vertici}
+    };
+\end{tikzpicture}
+
+\newpage
+\section{Problema di decisione: $Q = \text{Ham-Cycle}$}
+
+\subsection{Definizione}
+
+{
+    \begin{gather*}
+        I = \{G : G \text{ grafo non orientato}\} \\
+        S = \{0,1\} \\
+        \forall G \in I,\ \text{Ham-Cycle}(G) = 1 \text{ se e solo se } G \text{ contiene un ciclo hamiltoniano}
+    \end{gather*}
+}
+
+\subsection{Ham-Cycle $\in P?$}
+Non si sa. L'algoritmo forza bruta è $\Omega(|V|!)$ e 
+$|V| = \Theta(\sqrt{n})$ dove $n = |G|$ memorizzando $G$ con una matrice di adiacenza $k \times k \quad (n = k^2)$
+
+\subsection{Ham-Cycle $\in \text{NP}$}
+\begin{gather*}
+    \forall G \in I \text{ tale che Ham-Cycle}(G) = 1 \\
+    y = \text{ ciclo hamiltoniano in } G
+\end{gather*}
+
+$A$ si verifica che $y$ sia effettivamente un ciclo hamiltoniano in G.
+
+Si ha che $|y| = O({|G|}^{\frac{1}{2}})$ e la verifica avviene in tempo $O(|V|) = O(\sqrt{n})$ dove $n = |G|$

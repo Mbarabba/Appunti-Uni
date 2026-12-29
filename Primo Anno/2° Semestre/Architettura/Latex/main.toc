@@ -1,436 +1,542 @@
 \babel@toc {italian}{}\relax 
 \babel@toc {italian}{}\relax 
-\contentsline {part}{1\hspace {1em}Teoria del corso}{9}{part.1}%
-\contentsline {chapter}{\numberline {1}Sistemi Numerici}{10}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Introduzione}{10}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Bit}{10}{section.1.2}%
-\contentsline {subsection}{\numberline {1.2.1}Definizione}{10}{subsection.1.2.1}%
-\contentsline {subsection}{\numberline {1.2.2}Unità di misura}{10}{subsection.1.2.2}%
-\contentsline {subsection}{\numberline {1.2.3}Numero di configurazione possibili}{10}{subsection.1.2.3}%
-\contentsline {subsection}{\numberline {1.2.4}Numero massimo rappresentabile}{10}{subsection.1.2.4}%
-\contentsline {section}{\numberline {1.3}Rappresentazione di un sistema numerico posizionale}{11}{section.1.3}%
-\contentsline {subsection}{\numberline {1.3.1}Cosa è un sistema numerico posizionale?}{11}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {1.3.2}Formula}{11}{subsection.1.3.2}%
-\contentsline {subsubsection}{Esempio d'uso formula}{11}{subsubsection*.3}%
-\contentsline {section}{\numberline {1.4}Sistema Binario}{11}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1}Definizione}{11}{subsection.1.4.1}%
-\contentsline {subsection}{\numberline {1.4.2}Esempio}{11}{subsection.1.4.2}%
-\contentsline {subsection}{\numberline {1.4.3}Byte}{11}{subsection.1.4.3}%
-\contentsline {section}{\numberline {1.5}Sistema Ottale}{12}{section.1.5}%
-\contentsline {subsection}{\numberline {1.5.1}Definizione}{12}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2}Esempio}{12}{subsection.1.5.2}%
-\contentsline {section}{\numberline {1.6}Sistema Esadecimale}{12}{section.1.6}%
-\contentsline {subsection}{\numberline {1.6.1}Definizione}{12}{subsection.1.6.1}%
-\contentsline {subsubsection}{Notazione}{12}{subsubsection*.4}%
-\contentsline {subsection}{\numberline {1.6.2}Significato delle lettere}{12}{subsection.1.6.2}%
-\contentsline {subsection}{\numberline {1.6.3}Compattezza}{12}{subsection.1.6.3}%
-\contentsline {section}{\numberline {1.7}Conversione tra sistemi numerici}{13}{section.1.7}%
-\contentsline {subsection}{\numberline {1.7.1}Da base $r \rightarrow $ a base $10$ }{13}{subsection.1.7.1}%
-\contentsline {subsubsection}{Esempio}{13}{subsubsection*.5}%
-\contentsline {subsection}{\numberline {1.7.2}Da base $10 \rightarrow $ a base $r$}{13}{subsection.1.7.2}%
-\contentsline {subsubsection}{Esempi}{13}{subsubsection*.6}%
-\contentsline {subsection}{\numberline {1.7.3}Da base $r \rightarrow $ a base $r'$}{14}{subsection.1.7.3}%
-\contentsline {subsubsection}{Esempi}{14}{subsubsection*.7}%
-\contentsline {section}{\numberline {1.8}Rappresentazioni dei valori}{16}{section.1.8}%
-\contentsline {subsection}{\numberline {1.8.1}Limite di cifre}{16}{subsection.1.8.1}%
-\contentsline {subsection}{\numberline {1.8.2}Tabella numeri rappresentabili}{16}{subsection.1.8.2}%
-\contentsline {subsection}{\numberline {1.8.3}Prefissi}{16}{subsection.1.8.3}%
-\contentsline {chapter}{\numberline {2}Sistema binario: Operazioni aritmetiche}{17}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Somma}{17}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Definizione}{17}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Esempio}{17}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Esempio con Overflow}{18}{subsection.2.1.3}%
-\contentsline {section}{\numberline {2.2}Sottrazione}{19}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Definizione}{19}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Esempio}{19}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Esempio di Sottrazione Impossibile (Underflow)}{19}{subsection.2.2.3}%
-\contentsline {subsubsection}{Perché non è possibile effettuare l'operazione?}{19}{subsubsection*.9}%
-\contentsline {section}{\numberline {2.3}Shift}{20}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Definizione}{20}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Left Shift}{20}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}Right Shift}{20}{subsection.2.3.3}%
-\contentsline {chapter}{\numberline {3}Rappresentazione dei numeri negativi}{21}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Perchè ne abbiamo bisogno?}{21}{section.3.1}%
-\contentsline {section}{\numberline {3.2}MS - Modulo e Segno}{21}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Procedura}{21}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Range di rappresentabilità}{21}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Difetti del sistema}{21}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Esempio di conversione}{21}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Somma}{22}{subsection.3.2.5}%
-\contentsline {subsection}{\numberline {3.2.6}Sottrazione}{22}{subsection.3.2.6}%
-\contentsline {section}{\numberline {3.3}CA1 - Complemento a 1}{24}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Complemento}{24}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Procedura}{24}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Range di numeri rappresentabili}{24}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Difetti}{24}{subsection.3.3.4}%
-\contentsline {subsection}{\numberline {3.3.5}Esempi di conversione}{24}{subsection.3.3.5}%
-\contentsline {section}{\numberline {3.4}CA2 - Complemento a 2}{25}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Procedura}{25}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Conversione a decimale}{25}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Range di numeri rappresentabili}{25}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Esempi di conversione}{25}{subsection.3.4.4}%
-\contentsline {subsection}{\numberline {3.4.5}Somma}{25}{subsection.3.4.5}%
-\contentsline {subsubsection}{Esempio 1}{26}{subsubsection*.13}%
-\contentsline {subsubsection}{Esempio 2}{26}{subsubsection*.14}%
-\contentsline {subsection}{\numberline {3.4.6}Sottrazione}{26}{subsection.3.4.6}%
-\contentsline {section}{\numberline {3.5}Rappresentazione eccesso $2^{n-1}$}{27}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Procedure}{27}{subsection.3.5.1}%
-\contentsline {subsubsection}{Regola pratica}{27}{subsubsection*.15}%
-\contentsline {subsection}{\numberline {3.5.2}Range numeri rappresentabili}{27}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Esempio di conversione}{27}{subsection.3.5.3}%
-\contentsline {subsubsection}{Metodo 1: Applicazione della formula $X + 2^{n-1}$}{27}{subsubsection*.16}%
-\contentsline {subsubsection}{Metodo 2: Tramite la Regola Pratica (da CA2)}{27}{subsubsection*.17}%
-\contentsline {section}{\numberline {3.6}Rappresentazione Eccesso 128}{28}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Procedura}{28}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Esempi}{28}{subsection.3.6.2}%
-\contentsline {paragraph}{Passando da CA2:}{28}{paragraph*.18}%
-\contentsline {subsection}{\numberline {3.6.3}Osservazioni}{28}{subsection.3.6.3}%
-\contentsline {chapter}{\numberline {4}Rappresentazione numeri frazionari con la virgola fissa}{29}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Idea}{29}{section.4.1}%
-\contentsline {section}{\numberline {4.2}UNSIGNED fixed point}{29}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Cosa è?}{29}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Struttura del formato}{29}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Range di valori rappresentabili}{29}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Peso delle posizioni}{30}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {4.2.5}Da Decimale a Virgola Fissa Unsigned}{30}{subsection.4.2.5}%
-\contentsline {subsection}{\numberline {4.2.6}Da Virgola Fissa Unsigned a Decimale}{31}{subsection.4.2.6}%
-\contentsline {section}{\numberline {4.3}SIGNED fixed point}{32}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Struttura del formato}{32}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Peso delle posizioni}{32}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Da numero decimale positivo a Signed Fixed-Point}{32}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {4.3.4}Da numero decimale negativo a Signed Fixed-Point}{33}{subsection.4.3.4}%
-\contentsline {chapter}{\numberline {5}Rappresentazionu numeri frazionari con la virgola mobile}{34}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Cosa è?}{34}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Struttura}{34}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}32 bit}{34}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}64 bit}{34}{subsection.5.2.2}%
-\contentsline {section}{\numberline {5.3}Formule}{34}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Formula della rappresentazione in virgola mobile}{34}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Normalizzazione e "1 implicito"}{35}{subsection.5.3.2}%
-\contentsline {section}{\numberline {5.4}Conversione da Decimale a Virgola Mobile}{35}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Conversione da Virgola Mobile a Decimale}{36}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Errore assoluto $E_a$}{36}{section.5.6}%
-\contentsline {subsection}{\numberline {5.6.1}Cosa è?}{36}{subsection.5.6.1}%
-\contentsline {subsection}{\numberline {5.6.2}Formula}{36}{subsection.5.6.2}%
-\contentsline {subsection}{\numberline {5.6.3}Esempio di calcolo}{36}{subsection.5.6.3}%
-\contentsline {subsubsection}{Dati di partenza}{36}{subsubsection*.19}%
-\contentsline {subsubsection}{Calcolo}{36}{subsubsection*.20}%
-\contentsline {section}{\numberline {5.7}Errore Relativo $E_r$}{37}{section.5.7}%
-\contentsline {subsection}{\numberline {5.7.1}Cos'è?}{37}{subsection.5.7.1}%
-\contentsline {subsection}{\numberline {5.7.2}Formula}{37}{subsection.5.7.2}%
-\contentsline {subsection}{\numberline {5.7.3}Esempio di calcolo}{37}{subsection.5.7.3}%
-\contentsline {chapter}{\numberline {6}Rappresentazione caratteri}{38}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Idea}{38}{section.6.1}%
-\contentsline {section}{\numberline {6.2}ASCII Standard}{38}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Caratteristiche}{38}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Tabella}{39}{subsection.6.2.2}%
-\contentsline {section}{\numberline {6.3}ASCII Esteso}{40}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Caratteristiche}{40}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}Tabella }{40}{subsection.6.3.2}%
-\contentsline {section}{\numberline {6.4}UNICODE}{41}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Caratteristiche}{41}{subsection.6.4.1}%
-\contentsline {chapter}{\numberline {7}Instruction Set Architecture (ISA)}{42}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Cosa è?}{42}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Architettura MIPS}{42}{section.7.2}%
-\contentsline {subsection}{\numberline {7.2.1}Caratteristiche}{42}{subsection.7.2.1}%
-\contentsline {section}{\numberline {7.3}Formati delle istruzioni}{42}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Rappresentazioni disponibili}{42}{section.7.4}%
-\contentsline {subsection}{\numberline {7.4.1}Stringa a 32 bit}{42}{subsection.7.4.1}%
-\contentsline {subsection}{\numberline {7.4.2}Stringa a 32 bit sezionata}{42}{subsection.7.4.2}%
-\contentsline {subsection}{\numberline {7.4.3}Rappresentazione esadecimale}{42}{subsection.7.4.3}%
-\contentsline {subsection}{\numberline {7.4.4}Formato assembly}{43}{subsection.7.4.4}%
-\contentsline {chapter}{\numberline {8}ISA R-Type}{44}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Cosa sono?}{44}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Struttura}{44}{section.8.2}%
-\contentsline {subsection}{\numberline {8.2.1}Struttura della stringa a 32 bit}{44}{subsection.8.2.1}%
-\contentsline {subsection}{\numberline {8.2.2}Spiegazione dei campi}{44}{subsection.8.2.2}%
-\contentsline {chapter}{\numberline {9}ISA I-Type}{45}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Cosa sono?}{45}{section.9.1}%
-\contentsline {section}{\numberline {9.2}Struttura}{45}{section.9.2}%
-\contentsline {subsection}{\numberline {9.2.1}Struttura della stringa a 32 bit}{45}{subsection.9.2.1}%
-\contentsline {subsection}{\numberline {9.2.2}Spiegazione dei campi}{45}{subsection.9.2.2}%
-\contentsline {section}{\numberline {9.3}Istruzione load word}{46}{section.9.3}%
-\contentsline {subsection}{\numberline {9.3.1}Struttura stringa a 32 bit}{46}{subsection.9.3.1}%
-\contentsline {subsection}{\numberline {9.3.2}Spiegazione dei campi}{46}{subsection.9.3.2}%
-\contentsline {subsection}{\numberline {9.3.3}Svolgimento dell'operazione}{46}{subsection.9.3.3}%
-\contentsline {section}{\numberline {9.4}Istruzione store word}{47}{section.9.4}%
-\contentsline {subsection}{\numberline {9.4.1}Struttura stringa a 32 bit}{47}{subsection.9.4.1}%
-\contentsline {subsection}{\numberline {9.4.2}Spiegazione dei campi}{47}{subsection.9.4.2}%
-\contentsline {subsection}{\numberline {9.4.3}Svolgimento dell'operazione}{47}{subsection.9.4.3}%
-\contentsline {section}{\numberline {9.5}Istruzioni di branch}{48}{section.9.5}%
-\contentsline {subsection}{\numberline {9.5.1}Struttura stringa a 32 bit}{48}{subsection.9.5.1}%
-\contentsline {subsection}{\numberline {9.5.2}Spiegazione dei campi}{48}{subsection.9.5.2}%
-\contentsline {subsection}{\numberline {9.5.3}Spiegazione dell'operazione}{48}{subsection.9.5.3}%
-\contentsline {chapter}{\numberline {10}ISA J-Type}{49}{chapter.10}%
-\contentsline {section}{\numberline {10.1}Cosa sono?}{49}{section.10.1}%
-\contentsline {section}{\numberline {10.2}Struttura}{49}{section.10.2}%
-\contentsline {subsection}{\numberline {10.2.1}Struttura della stringa a 32 bit}{49}{subsection.10.2.1}%
-\contentsline {subsection}{\numberline {10.2.2}Spiegazione dei campi}{49}{subsection.10.2.2}%
-\contentsline {chapter}{\numberline {11}Assembly}{50}{chapter.11}%
-\contentsline {section}{\numberline {11.1}Linguaggi di alto e basso livello}{50}{section.11.1}%
-\contentsline {subsection}{\numberline {11.1.1}Linguaggio assembler}{50}{subsection.11.1.1}%
-\contentsline {subsubsection}{Cosa è?}{50}{subsubsection*.23}%
-\contentsline {subsubsection}{Vantaggi}{50}{subsubsection*.24}%
-\contentsline {subsubsection}{Svantaggi}{50}{subsubsection*.25}%
-\contentsline {subsection}{\numberline {11.1.2}Linguaggi ad alto livello}{50}{subsection.11.1.2}%
-\contentsline {subsubsection}{Cosa sono?}{50}{subsubsection*.26}%
-\contentsline {subsubsection}{Vantaggi}{50}{subsubsection*.27}%
-\contentsline {section}{\numberline {11.2}Catena programmativa (Vista ad alto livello)}{51}{section.11.2}%
-\contentsline {subsection}{\numberline {11.2.1}Struttura}{51}{subsection.11.2.1}%
-\contentsline {subsection}{\numberline {11.2.2}Ruolo del Compiler}{51}{subsection.11.2.2}%
-\contentsline {section}{\numberline {11.3}Catena programmativa (Vista a basso livello)}{51}{section.11.3}%
-\contentsline {subsection}{\numberline {11.3.1}Struttura}{51}{subsection.11.3.1}%
-\contentsline {subsection}{\numberline {11.3.2}Assembler}{52}{subsection.11.3.2}%
-\contentsline {subsubsection}{Cosa fa?}{52}{subsubsection*.28}%
-\contentsline {subsubsection}{Processo di assemblaggio}{52}{subsubsection*.29}%
-\contentsline {subsubsection}{Tabella dei Simboli}{52}{subsubsection*.30}%
-\contentsline {subsection}{\numberline {11.3.3}Linker (Link editor)}{53}{subsection.11.3.3}%
-\contentsline {subsubsection}{Cosa fa?}{53}{subsubsection*.31}%
-\contentsline {subsubsection}{Strttura}{53}{subsubsection*.32}%
-\contentsline {section}{\numberline {11.4}Convenzioni nomi ed uso dei registri}{54}{section.11.4}%
-\contentsline {subsection}{\numberline {11.4.1}Tabella}{54}{subsection.11.4.1}%
-\contentsline {subsection}{\numberline {11.4.2}Registri temporanei "salvati" e "non salvati"}{54}{subsection.11.4.2}%
-\contentsline {subsubsection}{Registri \$t (temporary)}{54}{subsubsection*.33}%
-\contentsline {subsubsection}{Registri \$s (saved)}{54}{subsubsection*.34}%
-\contentsline {section}{\numberline {11.5}Direttive all'assemblatore}{55}{section.11.5}%
-\contentsline {subsection}{\numberline {11.5.1}Cosa sono?}{55}{subsection.11.5.1}%
-\contentsline {subsection}{\numberline {11.5.2}Esempi di direttive}{55}{subsection.11.5.2}%
-\contentsline {subsection}{\numberline {11.5.3}Esempio d'uso}{55}{subsection.11.5.3}%
-\contentsline {section}{\numberline {11.6}Pseudoistruzioni}{56}{section.11.6}%
-\contentsline {subsection}{\numberline {11.6.1}Cosa sono?}{56}{subsection.11.6.1}%
-\contentsline {subsection}{\numberline {11.6.2}Esempio 1}{56}{subsection.11.6.2}%
-\contentsline {subsection}{\numberline {11.6.3}Esempio 2}{56}{subsection.11.6.3}%
-\contentsline {section}{\numberline {11.7}Procedure}{57}{section.11.7}%
-\contentsline {subsection}{\numberline {11.7.1}Cosa sono?}{57}{subsection.11.7.1}%
-\contentsline {subsection}{\numberline {11.7.2}Passaggi di una procedura}{57}{subsection.11.7.2}%
-\contentsline {subsection}{\numberline {11.7.3}Passaggio parametri}{57}{subsection.11.7.3}%
-\contentsline {subsection}{\numberline {11.7.4}Procedure innestate}{57}{subsection.11.7.4}%
-\contentsline {subsubsection}{Procedure "foglia" e "non foglia"}{57}{subsubsection*.35}%
-\contentsline {subsubsection}{Cosa succede se una procedura ne chiama un'altra?}{57}{subsubsection*.36}%
-\contentsline {subsection}{\numberline {11.7.5}Esempio}{58}{subsection.11.7.5}%
-\contentsline {subsection}{\numberline {11.7.6}Schema uso generale dello stack}{59}{subsection.11.7.6}%
-\contentsline {subsection}{\numberline {11.7.7}Salvataggio dei registri all'interno dello stack}{59}{subsection.11.7.7}%
-\contentsline {subsection}{\numberline {11.7.8}Osservazioni registri \$sp e \$fp}{59}{subsection.11.7.8}%
-\contentsline {subsubsection}{Frame di stack}{59}{subsubsection*.37}%
-\contentsline {subsubsection}{\$sp - Stack pointer}{59}{subsubsection*.38}%
-\contentsline {subsubsection}{\$fp - Frame pointer}{60}{subsubsection*.39}%
-\contentsline {section}{\numberline {11.8}Flusso di controllo}{61}{section.11.8}%
-\contentsline {subsection}{\numberline {11.8.1}Problema}{61}{subsection.11.8.1}%
-\contentsline {subsection}{\numberline {11.8.2}Ruolo della procedura chiamante}{61}{subsection.11.8.2}%
-\contentsline {subsection}{\numberline {11.8.3}Ruolo della procedura chiamata}{61}{subsection.11.8.3}%
-\contentsline {subsubsection}{Appena chiamata}{61}{subsubsection*.40}%
-\contentsline {subsubsection}{Fine esecuzione}{61}{subsubsection*.41}%
-\contentsline {subsection}{\numberline {11.8.4}Istruzione jal - Jump And Link}{62}{subsection.11.8.4}%
-\contentsline {subsubsection}{Cosa fa?}{62}{subsubsection*.42}%
-\contentsline {subsubsection}{Esempio in assembly}{62}{subsubsection*.43}%
-\contentsline {subsection}{\numberline {11.8.5}Istruzione jr - Jump Register}{63}{subsection.11.8.5}%
-\contentsline {subsubsection}{Cosa fa?}{63}{subsubsection*.44}%
-\contentsline {subsubsection}{Esempio in assembly}{63}{subsubsection*.45}%
-\contentsline {section}{\numberline {11.9}Syscall}{64}{section.11.9}%
-\contentsline {subsection}{\numberline {11.9.1}Cosa sono?}{64}{subsection.11.9.1}%
-\contentsline {subsection}{\numberline {11.9.2}Come usare le syscall}{64}{subsection.11.9.2}%
-\contentsline {subsection}{\numberline {11.9.3}Tabella}{64}{subsection.11.9.3}%
-\contentsline {subsection}{\numberline {11.9.4}Esempio d'uso senza procedure}{65}{subsection.11.9.4}%
-\contentsline {subsection}{\numberline {11.9.5}Esempio d'uso con procedure}{66}{subsection.11.9.5}%
-\contentsline {chapter}{\numberline {12}Reti combinatorie}{67}{chapter.12}%
-\contentsline {section}{\numberline {12.1}Cosa sono i circuiti logici?}{67}{section.12.1}%
-\contentsline {section}{\numberline {12.2}Significato di 0 ed 1}{67}{section.12.2}%
-\contentsline {section}{\numberline {12.3}Cosa è un circuito (o rete) combinatoria?}{67}{section.12.3}%
-\contentsline {section}{\numberline {12.4}Porte logiche base}{67}{section.12.4}%
-\contentsline {subsection}{\numberline {12.4.1}Cosa sono?}{67}{subsection.12.4.1}%
-\contentsline {subsection}{\numberline {12.4.2}Porta logica AND}{67}{subsection.12.4.2}%
-\contentsline {subsubsection}{Simbolo}{67}{subsubsection*.46}%
-\contentsline {subsubsection}{Descrizione}{67}{subsubsection*.47}%
-\contentsline {subsubsection}{Tabella}{67}{subsubsection*.48}%
-\contentsline {subsection}{\numberline {12.4.3}Porta logica OR}{68}{subsection.12.4.3}%
-\contentsline {subsubsection}{Simbolo}{68}{subsubsection*.49}%
-\contentsline {subsubsection}{Descrizione}{68}{subsubsection*.50}%
-\contentsline {subsubsection}{Tabella}{68}{subsubsection*.51}%
-\contentsline {subsection}{\numberline {12.4.4}Porta logica NOT}{68}{subsection.12.4.4}%
-\contentsline {subsubsection}{Simbolo}{68}{subsubsection*.52}%
-\contentsline {subsubsection}{Descrizione}{68}{subsubsection*.53}%
-\contentsline {subsubsection}{Tabella}{68}{subsubsection*.54}%
-\contentsline {section}{\numberline {12.5}Porte logiche derivate}{68}{section.12.5}%
-\contentsline {subsection}{\numberline {12.5.1}Cosa sono?}{68}{subsection.12.5.1}%
-\contentsline {subsection}{\numberline {12.5.2}Porta logica NAND}{68}{subsection.12.5.2}%
-\contentsline {subsubsection}{Simbolo}{68}{subsubsection*.55}%
-\contentsline {subsubsection}{Descrizione}{68}{subsubsection*.56}%
-\contentsline {subsubsection}{Tabella}{68}{subsubsection*.57}%
-\contentsline {subsection}{\numberline {12.5.3}Porta logica NOR}{68}{subsection.12.5.3}%
-\contentsline {subsubsection}{Simbolo}{68}{subsubsection*.58}%
-\contentsline {subsubsection}{Descrizione}{68}{subsubsection*.59}%
-\contentsline {subsubsection}{Tabella}{68}{subsubsection*.60}%
-\contentsline {subsection}{\numberline {12.5.4}Porta logica XOR}{69}{subsection.12.5.4}%
-\contentsline {subsubsection}{Simbolo}{69}{subsubsection*.61}%
-\contentsline {subsubsection}{Descrizione}{69}{subsubsection*.62}%
-\contentsline {subsubsection}{Tabella}{69}{subsubsection*.63}%
-\contentsline {section}{\numberline {12.6}Decoder}{70}{section.12.6}%
-\contentsline {subsection}{\numberline {12.6.1}Cosa è?}{70}{subsection.12.6.1}%
-\contentsline {subsection}{\numberline {12.6.2}Come funziona?}{70}{subsection.12.6.2}%
-\contentsline {subsection}{\numberline {12.6.3}Schema semplificato}{70}{subsection.12.6.3}%
-\contentsline {subsection}{\numberline {12.6.4}Schema dettagliato}{70}{subsection.12.6.4}%
-\contentsline {subsection}{\numberline {12.6.5}Tabella}{70}{subsection.12.6.5}%
-\contentsline {section}{\numberline {12.7}Multiplexer}{71}{section.12.7}%
-\contentsline {subsection}{\numberline {12.7.1}Cosa è?}{71}{subsection.12.7.1}%
-\contentsline {subsection}{\numberline {12.7.2}Come funziona?}{71}{subsection.12.7.2}%
-\contentsline {subsection}{\numberline {12.7.3}Esempio}{71}{subsection.12.7.3}%
-\contentsline {subsubsection}{Schema semplificato}{71}{subsubsection*.64}%
-\contentsline {subsubsection}{Schema dettagliato}{71}{subsubsection*.65}%
-\contentsline {subsubsection}{Tabella}{71}{subsubsection*.66}%
-\contentsline {subsubsection}{}{71}{subsubsection*.67}%
-\contentsline {section}{\numberline {12.8}PLA - Programmable Logic Array}{72}{section.12.8}%
-\contentsline {subsection}{\numberline {12.8.1}Cosa è?}{72}{subsection.12.8.1}%
-\contentsline {subsection}{\numberline {12.8.2}Da cosa è compasta?}{72}{subsection.12.8.2}%
-\contentsline {subsection}{\numberline {12.8.3}Esempio}{72}{subsection.12.8.3}%
-\contentsline {subsubsection}{Schema semplificato}{72}{subsubsection*.68}%
-\contentsline {subsubsection}{Tabella}{72}{subsubsection*.69}%
-\contentsline {subsubsection}{Schema dettagliato}{73}{subsubsection*.70}%
-\contentsline {subsubsection}{Formula dell'esempio}{73}{subsubsection*.71}%
-\contentsline {section}{\numberline {12.9}Array di elementi logici}{74}{section.12.9}%
-\contentsline {subsection}{\numberline {12.9.1}Cosa sono?}{74}{subsection.12.9.1}%
-\contentsline {subsection}{\numberline {12.9.2}Esempio con Multiplexer a 32 bit}{74}{subsection.12.9.2}%
-\contentsline {subsubsection}{Schema semplificato}{74}{subsubsection*.72}%
-\contentsline {subsubsection}{Schema dettagliato}{74}{subsubsection*.73}%
-\contentsline {chapter}{\numberline {13}ALU - Arithmetic Logic Unit}{75}{chapter.13}%
-\contentsline {section}{\numberline {13.1}Cosa è?}{75}{section.13.1}%
-\contentsline {section}{\numberline {13.2}Blocchi di base per costruire l'ALU}{75}{section.13.2}%
-\contentsline {subsection}{\numberline {13.2.1}Porte AND}{75}{subsection.13.2.1}%
-\contentsline {subsection}{\numberline {13.2.2}Porte OR}{75}{subsection.13.2.2}%
-\contentsline {subsection}{\numberline {13.2.3}Inverter}{75}{subsection.13.2.3}%
-\contentsline {subsection}{\numberline {13.2.4}Multiplexer}{75}{subsection.13.2.4}%
-\contentsline {section}{\numberline {13.3}ALU a 1 bit}{76}{section.13.3}%
-\contentsline {subsection}{\numberline {13.3.1}Schema dettagliato ALU 30-0}{76}{subsection.13.3.1}%
-\contentsline {subsection}{\numberline {13.3.2}Schema dettagliato ALU 31}{76}{subsection.13.3.2}%
-\contentsline {subsection}{\numberline {13.3.3}Operazioni disponibili}{77}{subsection.13.3.3}%
-\contentsline {subsection}{\numberline {13.3.4}Operazione SLT - Set on Less Then}{77}{subsection.13.3.4}%
-\contentsline {subsubsection}{Cosa fa?}{77}{subsubsection*.74}%
-\contentsline {subsubsection}{Come funziona?}{77}{subsubsection*.75}%
-\contentsline {subsection}{\numberline {13.3.5}Overflow detection}{77}{subsection.13.3.5}%
-\contentsline {subsubsection}{Cosa fa?}{77}{subsubsection*.76}%
-\contentsline {subsection}{\numberline {13.3.6}Casi di Overflow}{77}{subsection.13.3.6}%
-\contentsline {subsubsection}{Come funziona}{77}{subsubsection*.77}%
-\contentsline {section}{\numberline {13.4}ALU a 32 bit}{78}{section.13.4}%
-\contentsline {subsection}{\numberline {13.4.1}Schema dettagliato}{78}{subsection.13.4.1}%
-\contentsline {subsection}{\numberline {13.4.2}Schema semplificato}{78}{subsection.13.4.2}%
-\contentsline {subsection}{\numberline {13.4.3}Tabella di controllo}{78}{subsection.13.4.3}%
-\contentsline {subsection}{\numberline {13.4.4}Operazione BEQ - Branch on equal}{79}{subsection.13.4.4}%
-\contentsline {subsubsection}{Cosa fa?}{79}{subsubsection*.78}%
-\contentsline {subsubsection}{Come funziona?}{79}{subsubsection*.79}%
-\contentsline {chapter}{\numberline {14}Reti sequenziali}{80}{chapter.14}%
-\contentsline {section}{\numberline {14.1}Cosa è un circuito (o rete) sequenziale?}{80}{section.14.1}%
-\contentsline {section}{\numberline {14.2}Componenti}{80}{section.14.2}%
-\contentsline {section}{\numberline {14.3}Stato}{80}{section.14.3}%
-\contentsline {section}{\numberline {14.4}Famiglie di circuiti sequenziali}{80}{section.14.4}%
-\contentsline {section}{\numberline {14.5}Clock}{81}{section.14.5}%
-\contentsline {subsection}{\numberline {14.5.1}Cosa è?}{81}{subsection.14.5.1}%
-\contentsline {subsection}{\numberline {14.5.2}Diagramma}{81}{subsection.14.5.2}%
-\contentsline {subsection}{\numberline {14.5.3}Formula: Frequenza di clock}{81}{subsection.14.5.3}%
-\contentsline {section}{\numberline {14.6}S-R Latch}{82}{section.14.6}%
-\contentsline {subsection}{\numberline {14.6.1}Cosa è?}{82}{subsection.14.6.1}%
-\contentsline {subsection}{\numberline {14.6.2}Schema}{82}{subsection.14.6.2}%
-\contentsline {subsection}{\numberline {14.6.3}Tabella}{82}{subsection.14.6.3}%
-\contentsline {subsection}{\numberline {14.6.4}Problematiche}{82}{subsection.14.6.4}%
-\contentsline {section}{\numberline {14.7}D Latch}{83}{section.14.7}%
-\contentsline {subsection}{\numberline {14.7.1}Definizione}{83}{subsection.14.7.1}%
-\contentsline {subsection}{\numberline {14.7.2}Schema}{83}{subsection.14.7.2}%
-\contentsline {subsection}{\numberline {14.7.3}Comportamento}{83}{subsection.14.7.3}%
-\contentsline {subsection}{\numberline {14.7.4}Segnale $D$}{83}{subsection.14.7.4}%
-\contentsline {subsection}{\numberline {14.7.5}Lunghezza periodo di clock $T$}{84}{subsection.14.7.5}%
-\contentsline {section}{\numberline {14.8}D Flip-Flop}{85}{section.14.8}%
-\contentsline {subsection}{\numberline {14.8.1}Metodologie di timing}{85}{subsection.14.8.1}%
-\contentsline {subsection}{\numberline {14.8.2}Definizione}{85}{subsection.14.8.2}%
-\contentsline {subsection}{\numberline {14.8.3}Schema}{85}{subsection.14.8.3}%
-\contentsline {subsection}{\numberline {14.8.4}Schema dei segnali}{85}{subsection.14.8.4}%
-\contentsline {subsection}{\numberline {14.8.5}Funzionamento}{85}{subsection.14.8.5}%
-\contentsline {chapter}{\numberline {15}Register File}{86}{chapter.15}%
-\contentsline {section}{\numberline {15.1}Cosa è?}{86}{section.15.1}%
-\contentsline {section}{\numberline {15.2}Da cosa è composto?}{86}{section.15.2}%
-\contentsline {subsection}{\numberline {15.2.1}Schema}{86}{subsection.15.2.1}%
-\contentsline {subsection}{\numberline {15.2.2}Spiegazione porte}{86}{subsection.15.2.2}%
-\contentsline {subsubsection}{Registri in lettura}{86}{subsubsection*.80}%
-\contentsline {subsubsection}{Registri in scrittura}{86}{subsubsection*.81}%
-\contentsline {subsubsection}{Segnali di controllo}{86}{subsubsection*.82}%
-\contentsline {section}{\numberline {15.3}Lettura dal Register File}{87}{section.15.3}%
-\contentsline {subsection}{\numberline {15.3.1}Schema}{87}{subsection.15.3.1}%
-\contentsline {subsection}{\numberline {15.3.2}Spiegazione}{87}{subsection.15.3.2}%
-\contentsline {section}{\numberline {15.4}Scrittura nel Register File}{88}{section.15.4}%
-\contentsline {subsection}{\numberline {15.4.1}Schema}{88}{subsection.15.4.1}%
-\contentsline {subsection}{\numberline {15.4.2}Spiegazione}{88}{subsection.15.4.2}%
-\contentsline {chapter}{\numberline {16}Datapath Multiciclo}{89}{chapter.16}%
-\contentsline {section}{\numberline {16.1}Schema}{89}{section.16.1}%
-\contentsline {section}{\numberline {16.2}Componenti}{90}{section.16.2}%
-\contentsline {subsection}{\numberline {16.2.1}Unità Funzionali}{90}{subsection.16.2.1}%
-\contentsline {subsection}{\numberline {16.2.2}Registri}{90}{subsection.16.2.2}%
-\contentsline {subsection}{\numberline {16.2.3}Multiplexer}{90}{subsection.16.2.3}%
-\contentsline {section}{\numberline {16.3}Segnali di controllo}{91}{section.16.3}%
-\contentsline {subsection}{\numberline {16.3.1}Segnali di Abilitazione (a 1 bit)}{91}{subsection.16.3.1}%
-\contentsline {subsection}{\numberline {16.3.2}Segnali di Selezione Multiplexer a 2 vie (a 1 bit)}{91}{subsection.16.3.2}%
-\contentsline {subsection}{\numberline {16.3.3}Segnali di Controllo a 2 bit (Multiplexer complessi e ALU)}{92}{subsection.16.3.3}%
-\contentsline {subsection}{\numberline {16.3.4}Segnali per la Gestione delle Eccezioni (Co-processore 0)}{92}{subsection.16.3.4}%
-\contentsline {section}{\numberline {16.4}Metodologia di clocking}{93}{section.16.4}%
-\contentsline {section}{\numberline {16.5}Passaggi per l'esecuzione di una istruzione}{93}{section.16.5}%
-\contentsline {section}{\numberline {16.6}FSM}{94}{section.16.6}%
-\contentsline {subsection}{\numberline {16.6.1}Circuito sequenziale per il controllo}{94}{subsection.16.6.1}%
-\contentsline {subsection}{\numberline {16.6.2}FSM}{94}{subsection.16.6.2}%
-\contentsline {subsection}{\numberline {16.6.3}Spiegazione}{94}{subsection.16.6.3}%
-\contentsline {section}{\numberline {16.7}Fetch}{95}{section.16.7}%
-\contentsline {subsection}{\numberline {16.7.1}Spiegazione}{95}{subsection.16.7.1}%
-\contentsline {subsection}{\numberline {16.7.2}Componenti utilizzati}{95}{subsection.16.7.2}%
-\contentsline {subsection}{\numberline {16.7.3}Procedura}{95}{subsection.16.7.3}%
-\contentsline {subsection}{\numberline {16.7.4}Segnali}{95}{subsection.16.7.4}%
-\contentsline {section}{\numberline {16.8}Decode}{96}{section.16.8}%
-\contentsline {subsection}{\numberline {16.8.1}Spiegazione}{96}{subsection.16.8.1}%
-\contentsline {subsection}{\numberline {16.8.2}Componenti utilizzati}{96}{subsection.16.8.2}%
-\contentsline {subsection}{\numberline {16.8.3}Procedura}{96}{subsection.16.8.3}%
-\contentsline {subsection}{\numberline {16.8.4}Segnali}{96}{subsection.16.8.4}%
-\contentsline {section}{\numberline {16.9}Execute per le istruzioni jump}{97}{section.16.9}%
-\contentsline {subsection}{\numberline {16.9.1}Spiegazione}{97}{subsection.16.9.1}%
-\contentsline {subsection}{\numberline {16.9.2}Componenti utilizzati}{97}{subsection.16.9.2}%
-\contentsline {subsection}{\numberline {16.9.3}Procedura}{97}{subsection.16.9.3}%
-\contentsline {subsection}{\numberline {16.9.4}Segnali}{97}{subsection.16.9.4}%
-\contentsline {section}{\numberline {16.10}Execute beq}{98}{section.16.10}%
-\contentsline {subsection}{\numberline {16.10.1}Spiegazione}{98}{subsection.16.10.1}%
-\contentsline {subsection}{\numberline {16.10.2}Componenti utilizzati}{98}{subsection.16.10.2}%
-\contentsline {subsection}{\numberline {16.10.3}Procedura}{98}{subsection.16.10.3}%
-\contentsline {subsection}{\numberline {16.10.4}Segnali}{98}{subsection.16.10.4}%
-\contentsline {section}{\numberline {16.11}Execute R-Type}{99}{section.16.11}%
-\contentsline {subsection}{\numberline {16.11.1}Spiegazione}{99}{subsection.16.11.1}%
-\contentsline {subsection}{\numberline {16.11.2}Componenti utilizzati}{99}{subsection.16.11.2}%
-\contentsline {subsection}{\numberline {16.11.3}Procedura}{99}{subsection.16.11.3}%
-\contentsline {subsection}{\numberline {16.11.4}Segnali}{99}{subsection.16.11.4}%
-\contentsline {section}{\numberline {16.12}Execute Store Word}{100}{section.16.12}%
-\contentsline {subsection}{\numberline {16.12.1}Spiegazione}{100}{subsection.16.12.1}%
-\contentsline {subsection}{\numberline {16.12.2}Componenti utilizzati}{100}{subsection.16.12.2}%
-\contentsline {subsection}{\numberline {16.12.3}Procedura}{100}{subsection.16.12.3}%
-\contentsline {subsection}{\numberline {16.12.4}Segnali di controllo}{100}{subsection.16.12.4}%
-\contentsline {section}{\numberline {16.13}Execute Load Word}{101}{section.16.13}%
-\contentsline {subsection}{\numberline {16.13.1}Spiegazione}{101}{subsection.16.13.1}%
-\contentsline {subsection}{\numberline {16.13.2}Componenti utilizzati}{101}{subsection.16.13.2}%
-\contentsline {subsection}{\numberline {16.13.3}Procedura}{101}{subsection.16.13.3}%
-\contentsline {subsection}{\numberline {16.13.4}Segnali}{101}{subsection.16.13.4}%
-\contentsline {chapter}{\numberline {17}Datapath Singolo ciclo}{102}{chapter.17}%
-\contentsline {section}{\numberline {17.1}Schema}{102}{section.17.1}%
-\contentsline {section}{\numberline {17.2}Metodologia di clockin}{102}{section.17.2}%
-\contentsline {chapter}{\numberline {18}Eccezioni}{103}{chapter.18}%
-\contentsline {section}{\numberline {18.1}Definizione}{103}{section.18.1}%
-\contentsline {subsection}{\numberline {18.1.1}Esempi di eccezioni}{103}{subsection.18.1.1}%
-\contentsline {section}{\numberline {18.2}Procedura generale per la gestione di un eccezione}{103}{section.18.2}%
-\contentsline {subsection}{\numberline {18.2.1}Procedura generale}{103}{subsection.18.2.1}%
-\contentsline {subsection}{\numberline {18.2.2}Problematica: Identificazione dell'evento inatteso}{103}{subsection.18.2.2}%
-\contentsline {subsubsection}{Indirizzo fisso}{103}{subsubsection*.83}%
-\contentsline {subsubsection}{Interruzioni vettorizzate}{103}{subsubsection*.84}%
-\contentsline {section}{\numberline {18.3}Gestione delle eccezioni in MIPS}{104}{section.18.3}%
-\contentsline {subsection}{\numberline {18.3.1}Registri Coprocessore 0}{104}{subsection.18.3.1}%
-\contentsline {subsection}{\numberline {18.3.2}Procedura}{104}{subsection.18.3.2}%
-\contentsline {subsubsection}{Azioni a carico dell'hardware}{104}{subsubsection*.85}%
-\contentsline {subsubsection}{Azioni a carico dell'exception handler}{104}{subsubsection*.86}%
-\contentsline {subsection}{\numberline {18.3.3}Tabella delle eccezioni}{105}{subsection.18.3.3}%
-\contentsline {chapter}{\numberline {19}Interrupt}{106}{chapter.19}%
-\contentsline {section}{\numberline {19.1}Definizione}{106}{section.19.1}%
-\contentsline {chapter}{\numberline {20}I/O gestito da programma}{107}{chapter.20}%
-\contentsline {chapter}{\numberline {21}I/O gestito da interrupt}{108}{chapter.21}%
-\contentsline {chapter}{\numberline {22}I/O gestito da DMA}{109}{chapter.22}%
-\contentsline {part}{2\hspace {1em}Esercitazioni svolte}{110}{part.2}%
-\contentsline {part}{3\hspace {1em}Laboratori svolti}{111}{part.3}%
-\contentsline {part}{4\hspace {1em}Quiz Mega svolti}{112}{part.4}%
-\contentsline {part}{5\hspace {1em}Domande aperte Mega svolte}{113}{part.5}%
+\contentsline {part}{1\hspace {1em}Teoria del corso}{10}{part.1}%
+\contentsline {chapter}{\numberline {1}Sistemi Numerici}{11}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduzione}{11}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Bit}{11}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Definizione}{11}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Unità di misura}{11}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Numero di configurazione possibili}{11}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Numero massimo rappresentabile}{11}{subsection.1.2.4}%
+\contentsline {section}{\numberline {1.3}Rappresentazione di un sistema numerico posizionale}{12}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Cosa è un sistema numerico posizionale?}{12}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Formula}{12}{subsection.1.3.2}%
+\contentsline {subsubsection}{Esempio d'uso formula}{12}{subsubsection*.3}%
+\contentsline {section}{\numberline {1.4}Sistema Binario}{12}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Definizione}{12}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Esempio}{12}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Byte}{12}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5}Sistema Ottale}{13}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Definizione}{13}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Esempio}{13}{subsection.1.5.2}%
+\contentsline {section}{\numberline {1.6}Sistema Esadecimale}{13}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Definizione}{13}{subsection.1.6.1}%
+\contentsline {subsubsection}{Notazione}{13}{subsubsection*.4}%
+\contentsline {subsection}{\numberline {1.6.2}Significato delle lettere}{13}{subsection.1.6.2}%
+\contentsline {subsection}{\numberline {1.6.3}Compattezza}{13}{subsection.1.6.3}%
+\contentsline {section}{\numberline {1.7}Conversione tra sistemi numerici}{14}{section.1.7}%
+\contentsline {subsection}{\numberline {1.7.1}Da base $r \rightarrow $ a base $10$ }{14}{subsection.1.7.1}%
+\contentsline {subsubsection}{Esempio}{14}{subsubsection*.5}%
+\contentsline {subsection}{\numberline {1.7.2}Da base $10 \rightarrow $ a base $r$}{14}{subsection.1.7.2}%
+\contentsline {subsubsection}{Esempi}{14}{subsubsection*.6}%
+\contentsline {subsection}{\numberline {1.7.3}Da base $r \rightarrow $ a base $r'$}{15}{subsection.1.7.3}%
+\contentsline {subsubsection}{Esempi}{15}{subsubsection*.7}%
+\contentsline {section}{\numberline {1.8}Rappresentazioni dei valori}{17}{section.1.8}%
+\contentsline {subsection}{\numberline {1.8.1}Limite di cifre}{17}{subsection.1.8.1}%
+\contentsline {subsection}{\numberline {1.8.2}Tabella numeri rappresentabili}{17}{subsection.1.8.2}%
+\contentsline {subsection}{\numberline {1.8.3}Prefissi}{17}{subsection.1.8.3}%
+\contentsline {chapter}{\numberline {2}Sistema binario: Operazioni aritmetiche}{18}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Somma}{18}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Definizione}{18}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Esempio}{18}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Esempio con Overflow}{19}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}Sottrazione}{20}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Definizione}{20}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Esempio}{20}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Esempio di Sottrazione Impossibile (Underflow)}{20}{subsection.2.2.3}%
+\contentsline {subsubsection}{Perché non è possibile effettuare l'operazione?}{20}{subsubsection*.9}%
+\contentsline {section}{\numberline {2.3}Shift}{21}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Definizione}{21}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Left Shift}{21}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Right Shift}{21}{subsection.2.3.3}%
+\contentsline {chapter}{\numberline {3}Rappresentazione dei numeri negativi}{22}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Perchè ne abbiamo bisogno?}{22}{section.3.1}%
+\contentsline {section}{\numberline {3.2}MS - Modulo e Segno}{22}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Procedura}{22}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Range di rappresentabilità}{22}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Difetti del sistema}{22}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Esempio di conversione}{22}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Somma}{23}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.6}Sottrazione}{23}{subsection.3.2.6}%
+\contentsline {section}{\numberline {3.3}CA1 - Complemento a 1}{25}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Complemento}{25}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Procedura}{25}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Range di numeri rappresentabili}{25}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Difetti}{25}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}Esempi di conversione}{25}{subsection.3.3.5}%
+\contentsline {section}{\numberline {3.4}CA2 - Complemento a 2}{26}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Procedura}{26}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Conversione a decimale}{26}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Range di numeri rappresentabili}{26}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Esempi di conversione}{26}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Somma}{26}{subsection.3.4.5}%
+\contentsline {subsubsection}{Esempio 1}{27}{subsubsection*.13}%
+\contentsline {subsubsection}{Esempio 2}{27}{subsubsection*.14}%
+\contentsline {subsection}{\numberline {3.4.6}Sottrazione}{27}{subsection.3.4.6}%
+\contentsline {section}{\numberline {3.5}Rappresentazione eccesso $2^{n-1}$}{28}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Procedure}{28}{subsection.3.5.1}%
+\contentsline {subsubsection}{Regola pratica}{28}{subsubsection*.15}%
+\contentsline {subsection}{\numberline {3.5.2}Range numeri rappresentabili}{28}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Esempio di conversione}{28}{subsection.3.5.3}%
+\contentsline {subsubsection}{Metodo 1: Applicazione della formula $X + 2^{n-1}$}{28}{subsubsection*.16}%
+\contentsline {subsubsection}{Metodo 2: Tramite la Regola Pratica (da CA2)}{28}{subsubsection*.17}%
+\contentsline {section}{\numberline {3.6}Rappresentazione Eccesso 128}{29}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Procedura}{29}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Esempi}{29}{subsection.3.6.2}%
+\contentsline {paragraph}{Passando da CA2:}{29}{paragraph*.18}%
+\contentsline {subsection}{\numberline {3.6.3}Osservazioni}{29}{subsection.3.6.3}%
+\contentsline {chapter}{\numberline {4}Rappresentazione numeri frazionari con la virgola fissa}{30}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Idea}{30}{section.4.1}%
+\contentsline {section}{\numberline {4.2}UNSIGNED fixed point}{30}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Cosa è?}{30}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Struttura del formato}{30}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Range di valori rappresentabili}{30}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Peso delle posizioni}{31}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Da Decimale a Virgola Fissa Unsigned}{31}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Da Virgola Fissa Unsigned a Decimale}{32}{subsection.4.2.6}%
+\contentsline {section}{\numberline {4.3}SIGNED fixed point}{33}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Struttura del formato}{33}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Peso delle posizioni}{33}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Da numero decimale positivo a Signed Fixed-Point}{33}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Da numero decimale negativo a Signed Fixed-Point}{34}{subsection.4.3.4}%
+\contentsline {chapter}{\numberline {5}Rappresentazionu numeri frazionari con la virgola mobile}{35}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Cosa è?}{35}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Struttura}{35}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}32 bit}{35}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}64 bit}{35}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}Formule}{35}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Formula della rappresentazione in virgola mobile}{35}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Normalizzazione e "1 implicito"}{36}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}Conversione da Decimale a Virgola Mobile}{36}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Conversione da Virgola Mobile a Decimale}{37}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Errore assoluto $E_a$}{37}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Cosa è?}{37}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Formula}{37}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Esempio di calcolo}{37}{subsection.5.6.3}%
+\contentsline {subsubsection}{Dati di partenza}{37}{subsubsection*.19}%
+\contentsline {subsubsection}{Calcolo}{37}{subsubsection*.20}%
+\contentsline {section}{\numberline {5.7}Errore Relativo $E_r$}{38}{section.5.7}%
+\contentsline {subsection}{\numberline {5.7.1}Cos'è?}{38}{subsection.5.7.1}%
+\contentsline {subsection}{\numberline {5.7.2}Formula}{38}{subsection.5.7.2}%
+\contentsline {subsection}{\numberline {5.7.3}Esempio di calcolo}{38}{subsection.5.7.3}%
+\contentsline {chapter}{\numberline {6}Rappresentazione caratteri}{39}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Idea}{39}{section.6.1}%
+\contentsline {section}{\numberline {6.2}ASCII Standard}{39}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Caratteristiche}{39}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Tabella}{40}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}ASCII Esteso}{41}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Caratteristiche}{41}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Tabella }{41}{subsection.6.3.2}%
+\contentsline {section}{\numberline {6.4}UNICODE}{42}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Caratteristiche}{42}{subsection.6.4.1}%
+\contentsline {chapter}{\numberline {7}Instruction Set Architecture (ISA)}{43}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Cosa è?}{43}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Architettura MIPS}{43}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Caratteristiche}{43}{subsection.7.2.1}%
+\contentsline {section}{\numberline {7.3}Formati delle istruzioni}{43}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Rappresentazioni disponibili}{43}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Stringa a 32 bit}{43}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Stringa a 32 bit sezionata}{43}{subsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.4.3}Rappresentazione esadecimale}{43}{subsection.7.4.3}%
+\contentsline {subsection}{\numberline {7.4.4}Formato assembly}{44}{subsection.7.4.4}%
+\contentsline {chapter}{\numberline {8}ISA R-Type}{45}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Cosa sono?}{45}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Struttura}{45}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Struttura della stringa a 32 bit}{45}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Spiegazione dei campi}{45}{subsection.8.2.2}%
+\contentsline {chapter}{\numberline {9}ISA I-Type}{46}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Cosa sono?}{46}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Struttura}{46}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1}Struttura della stringa a 32 bit}{46}{subsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.2.2}Spiegazione dei campi}{46}{subsection.9.2.2}%
+\contentsline {section}{\numberline {9.3}Istruzione load word}{47}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}Struttura stringa a 32 bit}{47}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}Spiegazione dei campi}{47}{subsection.9.3.2}%
+\contentsline {subsection}{\numberline {9.3.3}Svolgimento dell'operazione}{47}{subsection.9.3.3}%
+\contentsline {section}{\numberline {9.4}Istruzione store word}{48}{section.9.4}%
+\contentsline {subsection}{\numberline {9.4.1}Struttura stringa a 32 bit}{48}{subsection.9.4.1}%
+\contentsline {subsection}{\numberline {9.4.2}Spiegazione dei campi}{48}{subsection.9.4.2}%
+\contentsline {subsection}{\numberline {9.4.3}Svolgimento dell'operazione}{48}{subsection.9.4.3}%
+\contentsline {section}{\numberline {9.5}Istruzioni di branch}{49}{section.9.5}%
+\contentsline {subsection}{\numberline {9.5.1}Struttura stringa a 32 bit}{49}{subsection.9.5.1}%
+\contentsline {subsection}{\numberline {9.5.2}Spiegazione dei campi}{49}{subsection.9.5.2}%
+\contentsline {subsection}{\numberline {9.5.3}Spiegazione dell'operazione}{49}{subsection.9.5.3}%
+\contentsline {chapter}{\numberline {10}ISA J-Type}{50}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Cosa sono?}{50}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Struttura}{50}{section.10.2}%
+\contentsline {subsection}{\numberline {10.2.1}Struttura della stringa a 32 bit}{50}{subsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.2.2}Spiegazione dei campi}{50}{subsection.10.2.2}%
+\contentsline {chapter}{\numberline {11}Assembly}{51}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Linguaggi di alto e basso livello}{51}{section.11.1}%
+\contentsline {subsection}{\numberline {11.1.1}Linguaggio assembler}{51}{subsection.11.1.1}%
+\contentsline {subsubsection}{Cosa è?}{51}{subsubsection*.23}%
+\contentsline {subsubsection}{Vantaggi}{51}{subsubsection*.24}%
+\contentsline {subsubsection}{Svantaggi}{51}{subsubsection*.25}%
+\contentsline {subsection}{\numberline {11.1.2}Linguaggi ad alto livello}{51}{subsection.11.1.2}%
+\contentsline {subsubsection}{Cosa sono?}{51}{subsubsection*.26}%
+\contentsline {subsubsection}{Vantaggi}{51}{subsubsection*.27}%
+\contentsline {section}{\numberline {11.2}Catena programmativa (Vista ad alto livello)}{52}{section.11.2}%
+\contentsline {subsection}{\numberline {11.2.1}Struttura}{52}{subsection.11.2.1}%
+\contentsline {subsection}{\numberline {11.2.2}Ruolo del Compiler}{52}{subsection.11.2.2}%
+\contentsline {section}{\numberline {11.3}Catena programmativa (Vista a basso livello)}{52}{section.11.3}%
+\contentsline {subsection}{\numberline {11.3.1}Struttura}{52}{subsection.11.3.1}%
+\contentsline {subsection}{\numberline {11.3.2}Assembler}{53}{subsection.11.3.2}%
+\contentsline {subsubsection}{Cosa fa?}{53}{subsubsection*.28}%
+\contentsline {subsubsection}{Processo di assemblaggio}{53}{subsubsection*.29}%
+\contentsline {subsubsection}{Tabella dei Simboli}{53}{subsubsection*.30}%
+\contentsline {subsection}{\numberline {11.3.3}Linker (Link editor)}{54}{subsection.11.3.3}%
+\contentsline {subsubsection}{Cosa fa?}{54}{subsubsection*.31}%
+\contentsline {subsubsection}{Strttura}{54}{subsubsection*.32}%
+\contentsline {section}{\numberline {11.4}Convenzioni nomi ed uso dei registri}{55}{section.11.4}%
+\contentsline {subsection}{\numberline {11.4.1}Tabella}{55}{subsection.11.4.1}%
+\contentsline {subsection}{\numberline {11.4.2}Registri temporanei "salvati" e "non salvati"}{55}{subsection.11.4.2}%
+\contentsline {subsubsection}{Registri \$t (temporary)}{55}{subsubsection*.33}%
+\contentsline {subsubsection}{Registri \$s (saved)}{55}{subsubsection*.34}%
+\contentsline {section}{\numberline {11.5}Direttive all'assemblatore}{56}{section.11.5}%
+\contentsline {subsection}{\numberline {11.5.1}Cosa sono?}{56}{subsection.11.5.1}%
+\contentsline {subsection}{\numberline {11.5.2}Esempi di direttive}{56}{subsection.11.5.2}%
+\contentsline {subsection}{\numberline {11.5.3}Esempio d'uso}{56}{subsection.11.5.3}%
+\contentsline {section}{\numberline {11.6}Pseudoistruzioni}{57}{section.11.6}%
+\contentsline {subsection}{\numberline {11.6.1}Cosa sono?}{57}{subsection.11.6.1}%
+\contentsline {subsection}{\numberline {11.6.2}Esempio 1}{57}{subsection.11.6.2}%
+\contentsline {subsection}{\numberline {11.6.3}Esempio 2}{57}{subsection.11.6.3}%
+\contentsline {section}{\numberline {11.7}Procedure}{58}{section.11.7}%
+\contentsline {subsection}{\numberline {11.7.1}Cosa sono?}{58}{subsection.11.7.1}%
+\contentsline {subsection}{\numberline {11.7.2}Passaggi di una procedura}{58}{subsection.11.7.2}%
+\contentsline {subsection}{\numberline {11.7.3}Passaggio parametri}{58}{subsection.11.7.3}%
+\contentsline {subsection}{\numberline {11.7.4}Procedure innestate}{58}{subsection.11.7.4}%
+\contentsline {subsubsection}{Procedure "foglia" e "non foglia"}{58}{subsubsection*.35}%
+\contentsline {subsubsection}{Cosa succede se una procedura ne chiama un'altra?}{58}{subsubsection*.36}%
+\contentsline {subsection}{\numberline {11.7.5}Esempio}{59}{subsection.11.7.5}%
+\contentsline {subsection}{\numberline {11.7.6}Schema uso generale dello stack}{60}{subsection.11.7.6}%
+\contentsline {subsection}{\numberline {11.7.7}Salvataggio dei registri all'interno dello stack}{60}{subsection.11.7.7}%
+\contentsline {subsection}{\numberline {11.7.8}Osservazioni registri \$sp e \$fp}{60}{subsection.11.7.8}%
+\contentsline {subsubsection}{Frame di stack}{60}{subsubsection*.37}%
+\contentsline {subsubsection}{\$sp - Stack pointer}{60}{subsubsection*.38}%
+\contentsline {subsubsection}{\$fp - Frame pointer}{61}{subsubsection*.39}%
+\contentsline {section}{\numberline {11.8}Flusso di controllo}{62}{section.11.8}%
+\contentsline {subsection}{\numberline {11.8.1}Problema}{62}{subsection.11.8.1}%
+\contentsline {subsection}{\numberline {11.8.2}Ruolo della procedura chiamante}{62}{subsection.11.8.2}%
+\contentsline {subsection}{\numberline {11.8.3}Ruolo della procedura chiamata}{62}{subsection.11.8.3}%
+\contentsline {subsubsection}{Appena chiamata}{62}{subsubsection*.40}%
+\contentsline {subsubsection}{Fine esecuzione}{62}{subsubsection*.41}%
+\contentsline {subsection}{\numberline {11.8.4}Istruzione jal - Jump And Link}{63}{subsection.11.8.4}%
+\contentsline {subsubsection}{Cosa fa?}{63}{subsubsection*.42}%
+\contentsline {subsubsection}{Esempio in assembly}{63}{subsubsection*.43}%
+\contentsline {subsection}{\numberline {11.8.5}Istruzione jr - Jump Register}{64}{subsection.11.8.5}%
+\contentsline {subsubsection}{Cosa fa?}{64}{subsubsection*.44}%
+\contentsline {subsubsection}{Esempio in assembly}{64}{subsubsection*.45}%
+\contentsline {section}{\numberline {11.9}Syscall}{65}{section.11.9}%
+\contentsline {subsection}{\numberline {11.9.1}Cosa sono?}{65}{subsection.11.9.1}%
+\contentsline {subsection}{\numberline {11.9.2}Come usare le syscall}{65}{subsection.11.9.2}%
+\contentsline {subsection}{\numberline {11.9.3}Tabella}{65}{subsection.11.9.3}%
+\contentsline {subsection}{\numberline {11.9.4}Esempio d'uso senza procedure}{66}{subsection.11.9.4}%
+\contentsline {subsection}{\numberline {11.9.5}Esempio d'uso con procedure}{67}{subsection.11.9.5}%
+\contentsline {chapter}{\numberline {12}Reti combinatorie}{68}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Cosa sono i circuiti logici?}{68}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Significato di 0 ed 1}{68}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Cosa è un circuito (o rete) combinatoria?}{68}{section.12.3}%
+\contentsline {section}{\numberline {12.4}Porte logiche base}{68}{section.12.4}%
+\contentsline {subsection}{\numberline {12.4.1}Cosa sono?}{68}{subsection.12.4.1}%
+\contentsline {subsection}{\numberline {12.4.2}Porta logica AND}{68}{subsection.12.4.2}%
+\contentsline {subsubsection}{Simbolo}{68}{subsubsection*.46}%
+\contentsline {subsubsection}{Descrizione}{68}{subsubsection*.47}%
+\contentsline {subsubsection}{Tabella}{68}{subsubsection*.48}%
+\contentsline {subsection}{\numberline {12.4.3}Porta logica OR}{69}{subsection.12.4.3}%
+\contentsline {subsubsection}{Simbolo}{69}{subsubsection*.49}%
+\contentsline {subsubsection}{Descrizione}{69}{subsubsection*.50}%
+\contentsline {subsubsection}{Tabella}{69}{subsubsection*.51}%
+\contentsline {subsection}{\numberline {12.4.4}Porta logica NOT}{69}{subsection.12.4.4}%
+\contentsline {subsubsection}{Simbolo}{69}{subsubsection*.52}%
+\contentsline {subsubsection}{Descrizione}{69}{subsubsection*.53}%
+\contentsline {subsubsection}{Tabella}{69}{subsubsection*.54}%
+\contentsline {section}{\numberline {12.5}Porte logiche derivate}{69}{section.12.5}%
+\contentsline {subsection}{\numberline {12.5.1}Cosa sono?}{69}{subsection.12.5.1}%
+\contentsline {subsection}{\numberline {12.5.2}Porta logica NAND}{69}{subsection.12.5.2}%
+\contentsline {subsubsection}{Simbolo}{69}{subsubsection*.55}%
+\contentsline {subsubsection}{Descrizione}{69}{subsubsection*.56}%
+\contentsline {subsubsection}{Tabella}{69}{subsubsection*.57}%
+\contentsline {subsection}{\numberline {12.5.3}Porta logica NOR}{69}{subsection.12.5.3}%
+\contentsline {subsubsection}{Simbolo}{69}{subsubsection*.58}%
+\contentsline {subsubsection}{Descrizione}{69}{subsubsection*.59}%
+\contentsline {subsubsection}{Tabella}{69}{subsubsection*.60}%
+\contentsline {subsection}{\numberline {12.5.4}Porta logica XOR}{70}{subsection.12.5.4}%
+\contentsline {subsubsection}{Simbolo}{70}{subsubsection*.61}%
+\contentsline {subsubsection}{Descrizione}{70}{subsubsection*.62}%
+\contentsline {subsubsection}{Tabella}{70}{subsubsection*.63}%
+\contentsline {section}{\numberline {12.6}Decoder}{71}{section.12.6}%
+\contentsline {subsection}{\numberline {12.6.1}Cosa è?}{71}{subsection.12.6.1}%
+\contentsline {subsection}{\numberline {12.6.2}Come funziona?}{71}{subsection.12.6.2}%
+\contentsline {subsection}{\numberline {12.6.3}Schema semplificato}{71}{subsection.12.6.3}%
+\contentsline {subsection}{\numberline {12.6.4}Schema dettagliato}{71}{subsection.12.6.4}%
+\contentsline {subsection}{\numberline {12.6.5}Tabella}{71}{subsection.12.6.5}%
+\contentsline {section}{\numberline {12.7}Multiplexer}{72}{section.12.7}%
+\contentsline {subsection}{\numberline {12.7.1}Cosa è?}{72}{subsection.12.7.1}%
+\contentsline {subsection}{\numberline {12.7.2}Come funziona?}{72}{subsection.12.7.2}%
+\contentsline {subsection}{\numberline {12.7.3}Esempio}{72}{subsection.12.7.3}%
+\contentsline {subsubsection}{Schema semplificato}{72}{subsubsection*.64}%
+\contentsline {subsubsection}{Schema dettagliato}{72}{subsubsection*.65}%
+\contentsline {subsubsection}{Tabella}{72}{subsubsection*.66}%
+\contentsline {subsubsection}{}{72}{subsubsection*.67}%
+\contentsline {section}{\numberline {12.8}PLA - Programmable Logic Array}{73}{section.12.8}%
+\contentsline {subsection}{\numberline {12.8.1}Cosa è?}{73}{subsection.12.8.1}%
+\contentsline {subsection}{\numberline {12.8.2}Da cosa è compasta?}{73}{subsection.12.8.2}%
+\contentsline {subsection}{\numberline {12.8.3}Esempio}{73}{subsection.12.8.3}%
+\contentsline {subsubsection}{Schema semplificato}{73}{subsubsection*.68}%
+\contentsline {subsubsection}{Tabella}{73}{subsubsection*.69}%
+\contentsline {subsubsection}{Schema dettagliato}{74}{subsubsection*.70}%
+\contentsline {subsubsection}{Formula dell'esempio}{74}{subsubsection*.71}%
+\contentsline {section}{\numberline {12.9}Array di elementi logici}{75}{section.12.9}%
+\contentsline {subsection}{\numberline {12.9.1}Cosa sono?}{75}{subsection.12.9.1}%
+\contentsline {subsection}{\numberline {12.9.2}Esempio con Multiplexer a 32 bit}{75}{subsection.12.9.2}%
+\contentsline {subsubsection}{Schema semplificato}{75}{subsubsection*.72}%
+\contentsline {subsubsection}{Schema dettagliato}{75}{subsubsection*.73}%
+\contentsline {chapter}{\numberline {13}ALU - Arithmetic Logic Unit}{76}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Cosa è?}{76}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Blocchi di base per costruire l'ALU}{76}{section.13.2}%
+\contentsline {subsection}{\numberline {13.2.1}Porte AND}{76}{subsection.13.2.1}%
+\contentsline {subsection}{\numberline {13.2.2}Porte OR}{76}{subsection.13.2.2}%
+\contentsline {subsection}{\numberline {13.2.3}Inverter}{76}{subsection.13.2.3}%
+\contentsline {subsection}{\numberline {13.2.4}Multiplexer}{76}{subsection.13.2.4}%
+\contentsline {section}{\numberline {13.3}ALU a 1 bit}{77}{section.13.3}%
+\contentsline {subsection}{\numberline {13.3.1}Schema dettagliato ALU 30-0}{77}{subsection.13.3.1}%
+\contentsline {subsection}{\numberline {13.3.2}Schema dettagliato ALU 31}{77}{subsection.13.3.2}%
+\contentsline {subsection}{\numberline {13.3.3}Operazioni disponibili}{78}{subsection.13.3.3}%
+\contentsline {subsection}{\numberline {13.3.4}Operazione SLT - Set on Less Then}{78}{subsection.13.3.4}%
+\contentsline {subsubsection}{Cosa fa?}{78}{subsubsection*.74}%
+\contentsline {subsubsection}{Come funziona?}{78}{subsubsection*.75}%
+\contentsline {subsection}{\numberline {13.3.5}Overflow detection}{78}{subsection.13.3.5}%
+\contentsline {subsubsection}{Cosa fa?}{78}{subsubsection*.76}%
+\contentsline {subsection}{\numberline {13.3.6}Casi di Overflow}{78}{subsection.13.3.6}%
+\contentsline {subsubsection}{Come funziona}{78}{subsubsection*.77}%
+\contentsline {section}{\numberline {13.4}ALU a 32 bit}{79}{section.13.4}%
+\contentsline {subsection}{\numberline {13.4.1}Schema dettagliato}{79}{subsection.13.4.1}%
+\contentsline {subsection}{\numberline {13.4.2}Schema semplificato}{79}{subsection.13.4.2}%
+\contentsline {subsection}{\numberline {13.4.3}Tabella di controllo}{79}{subsection.13.4.3}%
+\contentsline {subsection}{\numberline {13.4.4}Operazione BEQ - Branch on equal}{80}{subsection.13.4.4}%
+\contentsline {subsubsection}{Cosa fa?}{80}{subsubsection*.78}%
+\contentsline {subsubsection}{Come funziona?}{80}{subsubsection*.79}%
+\contentsline {chapter}{\numberline {14}Reti sequenziali}{81}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Cosa è un circuito (o rete) sequenziale?}{81}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Componenti}{81}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Stato}{81}{section.14.3}%
+\contentsline {section}{\numberline {14.4}Famiglie di circuiti sequenziali}{81}{section.14.4}%
+\contentsline {section}{\numberline {14.5}Clock}{82}{section.14.5}%
+\contentsline {subsection}{\numberline {14.5.1}Cosa è?}{82}{subsection.14.5.1}%
+\contentsline {subsection}{\numberline {14.5.2}Diagramma}{82}{subsection.14.5.2}%
+\contentsline {subsection}{\numberline {14.5.3}Formula: Frequenza di clock}{82}{subsection.14.5.3}%
+\contentsline {section}{\numberline {14.6}S-R Latch}{83}{section.14.6}%
+\contentsline {subsection}{\numberline {14.6.1}Cosa è?}{83}{subsection.14.6.1}%
+\contentsline {subsection}{\numberline {14.6.2}Schema}{83}{subsection.14.6.2}%
+\contentsline {subsection}{\numberline {14.6.3}Tabella}{83}{subsection.14.6.3}%
+\contentsline {subsection}{\numberline {14.6.4}Problematiche}{83}{subsection.14.6.4}%
+\contentsline {section}{\numberline {14.7}D Latch}{84}{section.14.7}%
+\contentsline {subsection}{\numberline {14.7.1}Definizione}{84}{subsection.14.7.1}%
+\contentsline {subsection}{\numberline {14.7.2}Schema}{84}{subsection.14.7.2}%
+\contentsline {subsection}{\numberline {14.7.3}Comportamento}{84}{subsection.14.7.3}%
+\contentsline {subsection}{\numberline {14.7.4}Segnale $D$}{84}{subsection.14.7.4}%
+\contentsline {subsection}{\numberline {14.7.5}Lunghezza periodo di clock $T$}{85}{subsection.14.7.5}%
+\contentsline {section}{\numberline {14.8}D Flip-Flop}{86}{section.14.8}%
+\contentsline {subsection}{\numberline {14.8.1}Metodologie di timing}{86}{subsection.14.8.1}%
+\contentsline {subsection}{\numberline {14.8.2}Definizione}{86}{subsection.14.8.2}%
+\contentsline {subsection}{\numberline {14.8.3}Schema}{86}{subsection.14.8.3}%
+\contentsline {subsection}{\numberline {14.8.4}Schema dei segnali}{86}{subsection.14.8.4}%
+\contentsline {subsection}{\numberline {14.8.5}Funzionamento}{86}{subsection.14.8.5}%
+\contentsline {chapter}{\numberline {15}Register File}{87}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Cosa è?}{87}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Da cosa è composto?}{87}{section.15.2}%
+\contentsline {subsection}{\numberline {15.2.1}Schema}{87}{subsection.15.2.1}%
+\contentsline {subsection}{\numberline {15.2.2}Spiegazione porte}{87}{subsection.15.2.2}%
+\contentsline {subsubsection}{Registri in lettura}{87}{subsubsection*.80}%
+\contentsline {subsubsection}{Registri in scrittura}{87}{subsubsection*.81}%
+\contentsline {subsubsection}{Segnali di controllo}{87}{subsubsection*.82}%
+\contentsline {section}{\numberline {15.3}Lettura dal Register File}{88}{section.15.3}%
+\contentsline {subsection}{\numberline {15.3.1}Schema}{88}{subsection.15.3.1}%
+\contentsline {subsection}{\numberline {15.3.2}Spiegazione}{88}{subsection.15.3.2}%
+\contentsline {section}{\numberline {15.4}Scrittura nel Register File}{89}{section.15.4}%
+\contentsline {subsection}{\numberline {15.4.1}Schema}{89}{subsection.15.4.1}%
+\contentsline {subsection}{\numberline {15.4.2}Spiegazione}{89}{subsection.15.4.2}%
+\contentsline {chapter}{\numberline {16}Datapath Multiciclo}{90}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Schema}{90}{section.16.1}%
+\contentsline {section}{\numberline {16.2}Componenti}{91}{section.16.2}%
+\contentsline {subsection}{\numberline {16.2.1}Unità Funzionali}{91}{subsection.16.2.1}%
+\contentsline {subsection}{\numberline {16.2.2}Registri}{91}{subsection.16.2.2}%
+\contentsline {subsection}{\numberline {16.2.3}Multiplexer}{91}{subsection.16.2.3}%
+\contentsline {section}{\numberline {16.3}Segnali di controllo}{92}{section.16.3}%
+\contentsline {subsection}{\numberline {16.3.1}Segnali di Abilitazione (a 1 bit)}{92}{subsection.16.3.1}%
+\contentsline {subsection}{\numberline {16.3.2}Segnali di Selezione Multiplexer a 2 vie (a 1 bit)}{92}{subsection.16.3.2}%
+\contentsline {subsection}{\numberline {16.3.3}Segnali di Controllo a 2 bit (Multiplexer complessi e ALU)}{93}{subsection.16.3.3}%
+\contentsline {subsection}{\numberline {16.3.4}Segnali per la Gestione delle Eccezioni (Co-processore 0)}{93}{subsection.16.3.4}%
+\contentsline {section}{\numberline {16.4}Metodologia di clocking}{94}{section.16.4}%
+\contentsline {section}{\numberline {16.5}Passaggi per l'esecuzione di una istruzione}{94}{section.16.5}%
+\contentsline {section}{\numberline {16.6}FSM}{95}{section.16.6}%
+\contentsline {subsection}{\numberline {16.6.1}Circuito sequenziale per il controllo}{95}{subsection.16.6.1}%
+\contentsline {subsection}{\numberline {16.6.2}FSM}{95}{subsection.16.6.2}%
+\contentsline {subsection}{\numberline {16.6.3}Spiegazione}{95}{subsection.16.6.3}%
+\contentsline {section}{\numberline {16.7}Fetch}{96}{section.16.7}%
+\contentsline {subsection}{\numberline {16.7.1}Spiegazione}{96}{subsection.16.7.1}%
+\contentsline {subsection}{\numberline {16.7.2}Componenti utilizzati}{96}{subsection.16.7.2}%
+\contentsline {subsection}{\numberline {16.7.3}Procedura}{96}{subsection.16.7.3}%
+\contentsline {subsection}{\numberline {16.7.4}Segnali}{96}{subsection.16.7.4}%
+\contentsline {section}{\numberline {16.8}Decode}{97}{section.16.8}%
+\contentsline {subsection}{\numberline {16.8.1}Spiegazione}{97}{subsection.16.8.1}%
+\contentsline {subsection}{\numberline {16.8.2}Componenti utilizzati}{97}{subsection.16.8.2}%
+\contentsline {subsection}{\numberline {16.8.3}Procedura}{97}{subsection.16.8.3}%
+\contentsline {subsection}{\numberline {16.8.4}Segnali}{97}{subsection.16.8.4}%
+\contentsline {section}{\numberline {16.9}Execute per le istruzioni jump}{98}{section.16.9}%
+\contentsline {subsection}{\numberline {16.9.1}Spiegazione}{98}{subsection.16.9.1}%
+\contentsline {subsection}{\numberline {16.9.2}Componenti utilizzati}{98}{subsection.16.9.2}%
+\contentsline {subsection}{\numberline {16.9.3}Procedura}{98}{subsection.16.9.3}%
+\contentsline {subsection}{\numberline {16.9.4}Segnali}{98}{subsection.16.9.4}%
+\contentsline {section}{\numberline {16.10}Execute beq}{99}{section.16.10}%
+\contentsline {subsection}{\numberline {16.10.1}Spiegazione}{99}{subsection.16.10.1}%
+\contentsline {subsection}{\numberline {16.10.2}Componenti utilizzati}{99}{subsection.16.10.2}%
+\contentsline {subsection}{\numberline {16.10.3}Procedura}{99}{subsection.16.10.3}%
+\contentsline {subsection}{\numberline {16.10.4}Segnali}{99}{subsection.16.10.4}%
+\contentsline {section}{\numberline {16.11}Execute R-Type}{100}{section.16.11}%
+\contentsline {subsection}{\numberline {16.11.1}Spiegazione}{100}{subsection.16.11.1}%
+\contentsline {subsection}{\numberline {16.11.2}Componenti utilizzati}{100}{subsection.16.11.2}%
+\contentsline {subsection}{\numberline {16.11.3}Procedura}{100}{subsection.16.11.3}%
+\contentsline {subsection}{\numberline {16.11.4}Segnali}{100}{subsection.16.11.4}%
+\contentsline {section}{\numberline {16.12}Execute Store Word}{101}{section.16.12}%
+\contentsline {subsection}{\numberline {16.12.1}Spiegazione}{101}{subsection.16.12.1}%
+\contentsline {subsection}{\numberline {16.12.2}Componenti utilizzati}{101}{subsection.16.12.2}%
+\contentsline {subsection}{\numberline {16.12.3}Procedura}{101}{subsection.16.12.3}%
+\contentsline {subsection}{\numberline {16.12.4}Segnali di controllo}{101}{subsection.16.12.4}%
+\contentsline {section}{\numberline {16.13}Execute Load Word}{102}{section.16.13}%
+\contentsline {subsection}{\numberline {16.13.1}Spiegazione}{102}{subsection.16.13.1}%
+\contentsline {subsection}{\numberline {16.13.2}Componenti utilizzati}{102}{subsection.16.13.2}%
+\contentsline {subsection}{\numberline {16.13.3}Procedura}{102}{subsection.16.13.3}%
+\contentsline {subsection}{\numberline {16.13.4}Segnali}{102}{subsection.16.13.4}%
+\contentsline {chapter}{\numberline {17}Datapath Singolo ciclo}{103}{chapter.17}%
+\contentsline {section}{\numberline {17.1}Schema}{103}{section.17.1}%
+\contentsline {section}{\numberline {17.2}Metodologia di clockin}{103}{section.17.2}%
+\contentsline {chapter}{\numberline {18}Eccezioni}{104}{chapter.18}%
+\contentsline {section}{\numberline {18.1}Definizione}{104}{section.18.1}%
+\contentsline {subsection}{\numberline {18.1.1}Esempi di eccezioni}{104}{subsection.18.1.1}%
+\contentsline {section}{\numberline {18.2}Procedura generale per la gestione di un eccezione}{104}{section.18.2}%
+\contentsline {subsection}{\numberline {18.2.1}Procedura generale}{104}{subsection.18.2.1}%
+\contentsline {subsection}{\numberline {18.2.2}Problematica: Identificazione dell'evento inatteso}{104}{subsection.18.2.2}%
+\contentsline {subsubsection}{Indirizzo fisso}{104}{subsubsection*.83}%
+\contentsline {subsubsection}{Interruzioni vettorizzate}{104}{subsubsection*.84}%
+\contentsline {section}{\numberline {18.3}Gestione delle eccezioni in MIPS}{105}{section.18.3}%
+\contentsline {subsection}{\numberline {18.3.1}Registri Coprocessore 0}{105}{subsection.18.3.1}%
+\contentsline {subsection}{\numberline {18.3.2}Procedura}{105}{subsection.18.3.2}%
+\contentsline {subsubsection}{Azioni a carico dell'hardware}{105}{subsubsection*.85}%
+\contentsline {subsubsection}{Azioni a carico dell'exception handler}{105}{subsubsection*.86}%
+\contentsline {subsection}{\numberline {18.3.3}Tabella delle eccezioni}{106}{subsection.18.3.3}%
+\contentsline {chapter}{\numberline {19}Gestione dell'IO}{107}{chapter.19}%
+\contentsline {section}{\numberline {19.1}Definizione di I/O}{107}{section.19.1}%
+\contentsline {section}{\numberline {19.2}Bus di sistema}{107}{section.19.2}%
+\contentsline {subsection}{\numberline {19.2.1}Schema}{107}{subsection.19.2.1}%
+\contentsline {subsection}{\numberline {19.2.2}Componenti}{107}{subsection.19.2.2}%
+\contentsline {subsection}{\numberline {19.2.3}Vantaggi}{108}{subsection.19.2.3}%
+\contentsline {subsection}{\numberline {19.2.4}Svantaggi}{108}{subsection.19.2.4}%
+\contentsline {section}{\numberline {19.3}Periferiche}{108}{section.19.3}%
+\contentsline {subsection}{\numberline {19.3.1}Definizione}{108}{subsection.19.3.1}%
+\contentsline {subsection}{\numberline {19.3.2}Interfacce}{108}{subsection.19.3.2}%
+\contentsline {subsubsection}{Componenti}{108}{subsubsection*.87}%
+\contentsline {subsubsection}{Struttura}{108}{subsubsection*.88}%
+\contentsline {subsection}{\numberline {19.3.3}Periferiche mappate in memoria}{108}{subsection.19.3.3}%
+\contentsline {subsection}{\numberline {19.3.4}Registri di interfaccia della periferica}{108}{subsection.19.3.4}%
+\contentsline {subsubsection}{Registri di stato della periferica}{108}{subsubsection*.89}%
+\contentsline {subsubsection}{Registro dei dati della periferica}{108}{subsubsection*.90}%
+\contentsline {section}{\numberline {19.4}Passaggi per la gestione dell'I/O in modo semplice}{109}{section.19.4}%
+\contentsline {section}{\numberline {19.5}Indicatori di prestazione}{109}{section.19.5}%
+\contentsline {subsection}{\numberline {19.5.1}Banda passante}{109}{subsection.19.5.1}%
+\contentsline {subsection}{\numberline {19.5.2}Latenza}{109}{subsection.19.5.2}%
+\contentsline {section}{\numberline {19.6}I/O gestito da programma}{110}{section.19.6}%
+\contentsline {subsection}{\numberline {19.6.1}Caratteristiche}{110}{subsection.19.6.1}%
+\contentsline {subsection}{\numberline {19.6.2}Prestazioni}{110}{subsection.19.6.2}%
+\contentsline {subsubsection}{Banda passante}{110}{subsubsection*.91}%
+\contentsline {subsubsection}{Latenza}{110}{subsubsection*.92}%
+\contentsline {subsection}{\numberline {19.6.3}Vantaggi}{110}{subsection.19.6.3}%
+\contentsline {subsection}{\numberline {19.6.4}Svantaggi}{110}{subsection.19.6.4}%
+\contentsline {section}{\numberline {19.7}I/O guidato da Interrupt}{111}{section.19.7}%
+\contentsline {subsection}{\numberline {19.7.1}Caratteristiche}{111}{subsection.19.7.1}%
+\contentsline {subsection}{\numberline {19.7.2}Prestazioni}{111}{subsection.19.7.2}%
+\contentsline {subsubsection}{Banda passante}{111}{subsubsection*.93}%
+\contentsline {subsubsection}{Latenza}{111}{subsubsection*.94}%
+\contentsline {subsection}{\numberline {19.7.3}Vantaggi}{111}{subsection.19.7.3}%
+\contentsline {subsection}{\numberline {19.7.4}Svantaggi}{111}{subsection.19.7.4}%
+\contentsline {section}{\numberline {19.8}Gestione attraverso DMA - Direct Memory Access}{112}{section.19.8}%
+\contentsline {subsection}{\numberline {19.8.1}Caratteristiche}{112}{subsection.19.8.1}%
+\contentsline {subsection}{\numberline {19.8.2}Prestazioni}{112}{subsection.19.8.2}%
+\contentsline {subsubsection}{Banda passante}{112}{subsubsection*.95}%
+\contentsline {subsubsection}{Latenza}{112}{subsubsection*.96}%
+\contentsline {subsection}{\numberline {19.8.3}Vantaggi}{112}{subsection.19.8.3}%
+\contentsline {subsection}{\numberline {19.8.4}Svantaggi}{112}{subsection.19.8.4}%
+\contentsline {chapter}{\numberline {20}Memoria Cache}{113}{chapter.20}%
+\contentsline {section}{\numberline {20.1}Gerarchia di memoria}{113}{section.20.1}%
+\contentsline {subsection}{\numberline {20.1.1}Schema}{113}{subsection.20.1.1}%
+\contentsline {subsection}{\numberline {20.1.2}Cos'è una gerarchia di memoria?}{113}{subsection.20.1.2}%
+\contentsline {subsection}{\numberline {20.1.3}Livelli della gerarchia}{113}{subsection.20.1.3}%
+\contentsline {subsection}{\numberline {20.1.4}Principio di località}{114}{subsection.20.1.4}%
+\contentsline {section}{\numberline {20.2}Definizioni}{114}{section.20.2}%
+\contentsline {subsection}{\numberline {20.2.1}Blocco / Linea}{114}{subsection.20.2.1}%
+\contentsline {subsection}{\numberline {20.2.2}Hit (successo nell'accesso)}{114}{subsection.20.2.2}%
+\contentsline {subsection}{\numberline {20.2.3}Miss (fallimento nell'accesso)}{114}{subsection.20.2.3}%
+\contentsline {subsection}{\numberline {20.2.4}Hit rate (frequenza di hit)}{114}{subsection.20.2.4}%
+\contentsline {subsection}{\numberline {20.2.5}Miss rate (frequenza di miss)}{114}{subsection.20.2.5}%
+\contentsline {subsection}{\numberline {20.2.6}Tempo di hit}{114}{subsection.20.2.6}%
+\contentsline {subsection}{\numberline {20.2.7}Tempo di miss}{114}{subsection.20.2.7}%
+\contentsline {section}{\numberline {20.3}Cache}{115}{section.20.3}%
+\contentsline {subsection}{\numberline {20.3.1}Definizione}{115}{subsection.20.3.1}%
+\contentsline {subsection}{\numberline {20.3.2}Algoritmo di caching}{115}{subsection.20.3.2}%
+\contentsline {subsection}{\numberline {20.3.3}Tipi di cache}{115}{subsection.20.3.3}%
+\contentsline {subsubsection}{Direct Mapped}{115}{subsubsection*.97}%
+\contentsline {subsubsection}{Fully Associative}{115}{subsubsection*.98}%
+\contentsline {subsubsection}{Set Associative}{115}{subsubsection*.99}%
+\contentsline {section}{\numberline {20.4}Cache Direct Mapped}{116}{section.20.4}%
+\contentsline {subsection}{\numberline {20.4.1}Schema}{116}{subsection.20.4.1}%
+\contentsline {subsection}{\numberline {20.4.2}Indirizzo}{117}{subsection.20.4.2}%
+\contentsline {subsubsection}{Cosa è}{117}{subsubsection*.100}%
+\contentsline {subsubsection}{Composizione}{117}{subsubsection*.101}%
+\contentsline {subsection}{\numberline {20.4.3}Mappatura di un indirizzo}{118}{subsection.20.4.3}%
+\contentsline {subsection}{\numberline {20.4.4}Contenuto di una linea cache}{118}{subsection.20.4.4}%
+\contentsline {subsection}{\numberline {20.4.5}Gestione di cache hit e cache miss}{118}{subsection.20.4.5}%
+\contentsline {subsubsection}{In caso di hit (il processore continua il processamento)}{118}{subsubsection*.102}%
+\contentsline {subsubsection}{In caso di miss}{118}{subsubsection*.103}%
+\contentsline {subsection}{\numberline {20.4.6}Dimensione del blocco di cache}{119}{subsection.20.4.6}%
+\contentsline {section}{\numberline {20.5}Cache Set Associative}{120}{section.20.5}%
+\contentsline {subsubsection}{Struttura}{120}{subsubsection*.104}%
+\contentsline {subsection}{\numberline {20.5.1}Svantaggi}{120}{subsection.20.5.1}%
+\contentsline {section}{\numberline {20.6}Confronto tra le tecniche di indirizzamento}{121}{section.20.6}%
+\contentsline {section}{\numberline {20.7}Incremento dell'associatività}{121}{section.20.7}%
+\contentsline {subsection}{\numberline {20.7.1}Vantaggi}{121}{subsection.20.7.1}%
+\contentsline {subsection}{\numberline {20.7.2}Svantaggi}{121}{subsection.20.7.2}%
+\contentsline {chapter}{\numberline {21}Algoritmi per la sostituzione dei blocchi all'interno della cache}{122}{chapter.21}%
+\contentsline {section}{\numberline {21.1}A cosa servono?}{122}{section.21.1}%
+\contentsline {subsection}{\numberline {21.1.1}4 decisioni da prendere}{122}{subsection.21.1.1}%
+\contentsline {section}{\numberline {21.2}LRU - Last Recently Used}{123}{section.21.2}%
+\contentsline {subsection}{\numberline {21.2.1}Politica di sostituzione}{123}{subsection.21.2.1}%
+\contentsline {subsubsection}{Come funziona in pratica}{123}{subsubsection*.105}%
+\contentsline {subsection}{\numberline {21.2.2}Cache Fully Associative}{123}{subsection.21.2.2}%
+\contentsline {subsection}{\numberline {21.2.3}Cache Set Associative}{123}{subsection.21.2.3}%
+\contentsline {section}{\numberline {21.3}FIFO - First In First Out}{124}{section.21.3}%
+\contentsline {subsection}{\numberline {21.3.1}Politica}{124}{subsection.21.3.1}%
+\contentsline {subsection}{\numberline {21.3.2}Cache Fully Associative}{124}{subsection.21.3.2}%
+\contentsline {subsection}{\numberline {21.3.3}Cache Set Associative}{124}{subsection.21.3.3}%
+\contentsline {section}{\numberline {21.4}LFU - Least Frequently Used}{125}{section.21.4}%
+\contentsline {subsection}{\numberline {21.4.1}Politica}{125}{subsection.21.4.1}%
+\contentsline {subsection}{\numberline {21.4.2}Cache Fully Associative}{125}{subsection.21.4.2}%
+\contentsline {subsection}{\numberline {21.4.3}Cache Set Associative}{125}{subsection.21.4.3}%
+\contentsline {section}{\numberline {21.5}MRU - Most Recently Used}{126}{section.21.5}%
+\contentsline {subsection}{\numberline {21.5.1}Politica}{126}{subsection.21.5.1}%
+\contentsline {subsection}{\numberline {21.5.2}Cache Fully Associative}{126}{subsection.21.5.2}%
+\contentsline {subsection}{\numberline {21.5.3}Cache Set Associative}{126}{subsection.21.5.3}%
+\contentsline {section}{\numberline {21.6}Gestione dei miss in lettura}{126}{section.21.6}%
+\contentsline {section}{\numberline {21.7}Accesso in scrittura}{127}{section.21.7}%
+\contentsline {subsection}{\numberline {21.7.1}Write-through}{127}{subsection.21.7.1}%
+\contentsline {subsubsection}{Vantaggi}{127}{subsubsection*.106}%
+\contentsline {subsubsection}{Svantaggi}{127}{subsubsection*.107}%
+\contentsline {subsection}{\numberline {21.7.2}Write-back}{128}{subsection.21.7.2}%
+\contentsline {subsubsection}{Vantaggi}{128}{subsubsection*.108}%
+\contentsline {subsubsection}{Svantaggi}{128}{subsubsection*.109}%
+\contentsline {subsubsection}{Validity Bit vs Dirty Bit}{128}{subsubsection*.110}%
+\contentsline {subsection}{\numberline {21.7.3}Write-through con write buffer}{129}{subsection.21.7.3}%
+\contentsline {section}{\numberline {21.8}Write miss}{130}{section.21.8}%
+\contentsline {part}{2\hspace {1em}Esercitazioni svolte}{131}{part.2}%
+\contentsline {part}{3\hspace {1em}Laboratori svolti}{132}{part.3}%
+\contentsline {part}{4\hspace {1em}Quiz Mega svolti}{133}{part.4}%
+\contentsline {part}{5\hspace {1em}Domande aperte Mega svolte}{134}{part.5}%

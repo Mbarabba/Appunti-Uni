@@ -1,0 +1,439 @@
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, calc}
+\usetikzlibrary{arrows.meta, calc}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\definecolor{taggreen}{RGB}{16, 185, 129}
+\definecolor{indexblue}{RGB}{37, 99, 235}
+\definecolor{datared}{RGB}{220, 38, 38}
+\definecolor{memred}{RGB}{185, 28, 28}
+\definecolor{myteal}{RGB}{32, 178, 150}
+\definecolor{myblue}{RGB}{45, 55, 175}
+\definecolor{myred}{RGB}{180, 35, 35}
+\definecolor{mymagenta}{RGB}{240, 30, 240}
+\definecolor{mypurple}{RGB}{170, 50, 170}
+
+\chapter{Algoritmi per la sostituzione dei blocchi all'interno della cache}
+
+\section{A cosa servono?}
+\subsection{4 decisioni da prendere}
+\begin{itemize}
+    \item Dove posizionare un blocco?
+    \item Come reperire un blocco?
+    \item Quale blocco sostituire in corrispondenza di un miss
+    \item Come gestire un'operazione di scrittura?
+\end{itemize}
+
+Nella cache ad accesso diretto se il blocco di memoria è mappato in una linea di cache già occupata (conflict miss), si elimina il contenuto precedente della linea e si rimpiazza con il nuovo blocco.
+
+Quale blocco sostituire in caso di (capacity) miss nella cache set- o fully- associative?
+\begin{itemize}
+    \item In caso di cache completamente associativa: ogni blocco è un potenziale candidato per la sostituzione
+    \item In caso di cache set-associativa a N vie: bisogna scegliere tra gli N blocchi del set
+\end{itemize}
+
+\newpage
+\section{LRU - Last Recently Used}
+
+\subsection{Politica di sostituzione}
+Ad ogni blocco viene associato un timestamp (o contatore) che viene utilizzato per tenere traccia dell'accesso a ciascun elemento, l'elemento con il timestamp più vecchio (quello a cui si è avuto accesso meno di recente) viene eliminato quando la cache è piena.
+
+\subsubsection{Come funziona in pratica}
+Il gestore della cache si occupa di aggiornare due contatori:
+\begin{itemize}
+    \item Si mantiene un contatore globale che aumenta di 1 ad ogni accesso alla cache
+    \item Quando un blocco viene letto o scritto, si aggiorna il suo contatore locale con il valore attuale del contatore globale
+\end{itemize}
+
+\subsection{Cache Fully Associative}
+\begin{itemize}
+    \item \textbf{Sostituzione}: Quando la cache è piena e si deve inserire un nuovo blocco, si applica una politica di sostituzione
+    \item \textbf{Come funziona}
+    \begin{itemize}
+        \item Si tiene traccia dell'ordine d'uso dei blocchi
+        \item Quando è necessario rimpiazzare un blocco, si sceglie quello usato meno di recente
+        \item Implementazione tipica: una lista ordinata, oppura di contatori di tempo o bit di utilizzo
+    \end{itemize}
+\end{itemize}
+
+\subsection{Cache Set Associative}
+\begin{itemize}
+    \item \textbf{Sostituzione}: Avviene solo all'interno del set dove il nuovo blocco deve essere inserito
+    \item \textbf{Come funziona}
+    \begin{itemize}
+        \item Si applica la LRU all'interno del set: si tiene traccia di quali blocchi del set sono stati usati più o meno recentemente
+        \item Se il set è pieno, si sostituisce il blocco meno recentemente usato di quel set
+        \item Per set piccoli (es. 2 vie), si può usare un solo bit per indicare quale dei 2 blocchi è il meno recente
+    \end{itemize}
+\end{itemize}
+
+\newpage
+\section{FIFO - First In First Out}
+\subsection{Politica}
+Si approssima la strategia LRU selezionando il blocco più vecchio anzichè quello non usato da più tempo
+
+\subsection{Cache Fully Associative}
+\begin{itemize}
+    \item Viene sostituito il blocco più vecchio (caricato per primo)
+    \item Implementazione: una coda circolare
+    \item Facile da gestire, ma può non rispettare il reale utilizzo dei dati
+\end{itemize}
+
+\subsection{Cache Set Associative}
+\begin{itemize}
+    \item In ogni set si tiene traccia dell'ordine di arrivo dei blocchi
+    \item Semplice da implementare (es. con una piccola coda per ogni set)
+\end{itemize}
+
+\newpage
+\section{LFU - Least Frequently Used}
+
+\subsection{Politica}
+Rimuove l'elemento meno frequentemente utilizzato
+
+\subsection{Cache Fully Associative}
+\begin{itemize}
+    \item Viene sostituito il blocco meno usato nel tempo
+    \item Richiede un contatore per ciascun blocco
+    \item Più costosa da implementare, ma può non rispetta il reale utilizzo dei dati
+\end{itemize}
+
+\subsection{Cache Set Associative}
+\begin{itemize}
+    \item In ogni set si tiene traccia dell'ordine di arrivo dei blocchi
+    \item Semplice da implementare (es. con una piccola coda per ogni set)
+\end{itemize}
+
+\newpage
+\section{MRU - Most Recently Used}
+
+\subsection{Politica}
+Viene sostituito il blocco più recentemente usato
+
+\subsection{Cache Fully Associative}
+\begin{itemize}
+    \item Adatta in pattern dove i dati appena usati non verrano riutilizzati presto
+    \item Meno comune, ma utile in alcuni contesti (ad es. strutture dati tipo stack)
+\end{itemize}
+
+\subsection{Cache Set Associative}
+\begin{itemize}
+    \item Si tiene traccia dell'ultimo blocco usato in quel set
+    \item Quando necessario, si ruomve quello
+    \item Anche qui, può avere senso in casi specifici, ma è raro in cache CPU tradizionali
+\end{itemize}
+
+\section{Gestione dei miss in lettura}
+\begin{itemize}
+    \item Se un blocco non è presente nella cache bisogna mettere in stallo l'intera CPU
+    \item In generale al verificarsi di un miss nella cache delle istruzioni sono necessari i seguenti passi:
+    \begin{enumerate}
+        \item Inviare PC (uscita della ALU) alla memoria
+        \item Lettura della memoria
+        \item Scrittura nella cache (dato, tag e bit di validità)
+        \item Riavviare l'esecuzione dell'istruzione che ha causato il miss
+    \end{enumerate}
+\end{itemize}
+
+\newpage
+\section{Accesso in scrittura}
+Scrivere un dato nella cache significa creare un'incoerenza, se non si aggiornano i livelli inferiori della gerarchia di memorie.
+
+\begin{center}
+    \begin{tikzpicture}[
+    font=\sffamily\bfseries,
+    cell/.style={draw=black, very thick, minimum height=0.75cm, outer sep=0pt, inner sep=4pt, anchor=center},
+    header/.style={font=\sffamily\bfseries\normalsize, anchor=south},
+    dashblue/.style={draw=indexblue, ultra thick, dashed, inner sep=2pt},
+    dashgreen/.style={draw=taggreen, ultra thick, dashed, inner sep=2pt},
+    redoval/.style={draw=datared, ultra thick, ellipse, inner sep=1pt}
+]
+
+    % --- TABELLA DI SINISTRA (CACHE) ---
+    % Intestazioni
+    \node[header] (h-idx) at (0, 1.35) {Index};
+    \node[header] (h-v)   at (1.2, 1.35) {V};
+    \node[header] (h-tag) at (2.5, 1.35) {Tag};
+    \node[header] (h-dat) at (4.4, 1.35) {Data};
+
+    % Riga 1 (vuota / puntini)
+    \node at (0, 0.75) {\large ...};
+    \node[cell, minimum width=0.8cm] (c-v1)   at (1.2, 0.75) {};
+    \node[cell, minimum width=1.8cm] (c-tag1) at (2.5, 0.75) {};
+    \node[cell, minimum width=2.0cm] (c-dat1) at (4.4, 0.75) {};
+
+    % Riga 2 (evidenziata)
+    \node[text=indexblue] (idx-val) at (0, 0) {110};
+    \node[cell, minimum width=0.8cm] (c-v2)   at (1.2, 0) {1};
+    \node[cell, minimum width=1.8cm, text=taggreen] (c-tag2) at (2.5, 0) {11010};
+    \node[cell, minimum width=2.0cm] (c-dat2) at (4.4, 0) {42803};
+
+    % Riga 3 (vuota / puntini)
+    \node at (0, -0.75) {\large ...};
+    \node[cell, minimum width=0.8cm] (c-v3)   at (1.2, -0.75) {};
+    \node[cell, minimum width=1.8cm] (c-tag3) at (2.5, -0.75) {};
+    \node[cell, minimum width=2.0cm] (c-dat3) at (4.4, -0.75) {};
+
+    % Evidenziazioni Tabella Sinistra
+    \node[dashblue, fit=(idx-val), minimum width=0.95cm, minimum height=0.58cm] {};
+    \node[dashgreen, fit=(c-tag2), inner sep=-1.5pt] {};
+    \node[redoval, minimum width=1.75cm, minimum height=0.62cm] at (c-dat2.center) {};
+
+
+    % --- TABELLA DI DESTRA (MEMORIA / INDIRIZZO) ---
+    % Intestazioni
+    \node[header] (h-addr)  at (8.2, 1.35) {Address};
+    \node[header] (h-rdat)  at (10.3, 1.35) {Data};
+
+    % Riga 1
+    \node at (8.2, 0.75) {\large ...};
+    \node[cell, minimum width=2.0cm] (r-dat1) at (10.3, 0.75) {};
+
+    % Riga 2 (evidenziata)
+    \node (addr-val) at (8.2, 0) {\textcolor{taggreen}{1101 0}\textcolor{indexblue}{110}};
+    \node[cell, minimum width=2.0cm] (r-dat2) at (10.3, 0) {42803};
+
+    % Riga 3
+    \node at (8.2, -0.75) {\large ...};
+    \node[cell, minimum width=2.0cm] (r-dat3) at (10.3, -0.75) {};
+
+    % Riquadri tratteggiati sull'indirizzo
+    \draw[dashgreen] (7.28, -0.28) rectangle (8.25, 0.28);
+    \draw[dashblue]  (8.29, -0.26) rectangle (9.12, 0.26);
+
+    % Ovale rosso sui dati a destra
+    \node[redoval, minimum width=1.75cm, minimum height=0.62cm] at (r-dat2.center) {};
+
+    % Freccia rossa in alto a destra
+    \draw[-{Stealth[length=3mm, width=2.2mm]}, draw=datared, ultra thick] (6.5, 1.45) -- (7.25, 0.35);
+
+
+    % --- SEZIONE INFERIORE (MEM) ---
+    \node[font=\sffamily\bfseries\large] (mem-expr) at (3.8, -2.35) {%
+        Mem[\textcolor{taggreen}{1101 0}\textcolor{indexblue}{110}] = \textcolor{memred}{21763}%
+    };
+
+    % Freccia rossa in basso a sinistra
+    \draw[-{Stealth[length=3mm, width=2.2mm]}, draw=datared, ultra thick] (-1.5, -2.35) -- (0.8, -2.35);
+
+\end{tikzpicture}
+\end{center}
+
+Tale aggiornamento richiede lo stallo della CPU.
+
+Tecniche risolutive:
+\begin{itemize}
+    \item Write-Through
+    \item Write-back
+    \item Utilizzo di un writer buffer
+\end{itemize}
+
+\subsection{Write-through}
+I dati sono scritti nel blocco della cache e nel blocco del livello inferiore
+
+\subsubsection{Vantaggi}
+\begin{itemize}
+    \item È la soluzione più semplice da implementare
+    \item Si mantiene la coerenza delle informazioni nella gerarchia di memorie
+\end{itemize}
+
+\subsubsection{Svantaggi}
+\begin{itemize}
+    \item Le operazioni di scrittura vengono effettuare alla velocità della memoria di livello inferiore diminuendo le prestazioni
+    \item Aumenta il traffico sul bus di sistema
+\end{itemize}
+
+\newpage
+\subsection{Write-back}
+I dati sono scritti solo nel blocco della cache.
+
+Il blocco modificato viene scritto nel livello inferiore della gerarchia solo quando deve essere sostituito.
+\begin{itemize}
+    \item Subito dopo la scrittura, cache e memoria di livello inferiore sono inconsistenti
+    \item Viene mantenuto un dirty bit
+\end{itemize}
+
+\subsubsection{Vantaggi}
+\begin{itemize}
+    \item Le scritture avvengono alla velocità della cache
+    \item Scritture successive sullo stesso blocco alterano solo la cache
+    \item \textbf{Prestazioni migliori}: riduce il traffico verso la memoria
+    \item Molte scritture consecutive sullo stesso blocco causano una sola scrittura in RAM
+\end{itemize}
+
+\subsubsection{Svantaggi}
+\begin{itemize}
+    \item Ogni sostituzione del blocco può provocare un trasferimento in memoria
+    \item Cache e memoria possono essere \textbf{temporaneamente incoerenti}
+    \item Richiede logica più complessa (bit dirty, gestione della scrittura alla rimozione)
+    \item Più complicato in sistema multi-core (rischio di inconsistenza tra più cache)
+\end{itemize}
+
+\subsubsection{Validity Bit vs Dirty Bit}
+Attenzione a non confonderli, hanno scopi e indicano condizioni differenti nella cache
+\begin{itemize}
+    \item \textbf{Validity bit = 0}: I dati non sono validi, la cache non deve usarli
+    \item \textbf{Validity bit = 1}: I dati sono validi, la cache può usarli
+    \item \textbf{Dirty bit = 0}: I dati sono coerenti con la RAM
+    \item \textbf{Dirty bit = 1}: I dati sono modificati in cache e devono essere scritti in RAM prima di essere rimpiazzati
+\end{itemize}
+
+Cosa succede ad entrambi:
+\begin{itemize}
+    \item Quando una riga viene caricata dalla memoria, validity-bit = 1 e dirty-bit = 0
+    \item Se la CPU modifica i dati nella cache, allora il dirty bit viene impostato a 1 ma il validity bit resta 1
+    \item Se la riga viene invalidata, il validity bit diventa 0, ma il dirty bit non ha senso finchè la riga non p valida di nuovo
+\end{itemize}
+
+\newpage
+\subsection{Write-through con write buffer}
+Il write buffer è interposto tra la cache e la memoria di livello inferiore
+\begin{itemize}
+    \item Il processore scrive i dati sia nella cache e nel write buffer
+    \item Il controller della memoria scrive il contenuto del write buffer in memoria
+\end{itemize}
+
+Il write buffer è gestito in modalità FIFO
+\begin{itemize}
+    \item Numero tipico di elementi del buffer: 4
+    \item Efficiente se la frequenza di scrittura << 1/write cycle della DRAM
+    \item Altrimenti il buffer può andare in saturazione ed il processore deve aspettare che le scritture giungano a completamento (write stall)
+\end{itemize}
+
+\begin{center}
+
+\begin{tikzpicture}[
+    font=\sffamily\bfseries\normalsize,
+    box/.style={draw=black, very thick, align=center, fill=white, outer sep=0pt},
+    conn/.style={draw=black, very thick, -{Stealth[length=2.2mm, width=1.8mm]}},
+    biconn/.style={draw=black, very thick, {Stealth[length=2.2mm, width=1.8mm]}-{Stealth[length=2.2mm, width=1.8mm]}}
+]
+
+    % Blocco Processor (sinistra)
+    \node[box, minimum width=2.8cm, minimum height=1.75cm] (proc) at (0, 0) {Processor};
+
+    % Blocco Cache (centro-alto)
+    \node[box, minimum width=2.1cm, minimum height=1.15cm] (cache) at (4.4, 0.45) {Cache};
+
+    % Write Buffer (4 celle sotto la Cache)
+    \foreach \i in {0, 1, 2, 3} {
+        \node[box, minimum width=0.52cm, minimum height=0.52cm] (wb-\i) at ({3.62 + \i*0.52}, -0.72) {};
+    }
+    \node[font=\sffamily\bfseries\small, anchor=north] at (4.4, -1.08) {Write Buffer};
+
+    % Blocco L2 Cache
+    \node[box, minimum width=1.75cm, minimum height=1.75cm] (l2) at (7.55, 0) {L2\\Cache};
+
+    % Blocco DRAM (destra)
+    \node[box, minimum width=2.5cm, minimum height=1.75cm] (dram) at (11.2, 0) {DRAM};
+
+    % Connessioni
+    % Freccia bidirezionale tra Processor e Cache
+    \draw[biconn] (proc.east |- cache.west) -- (cache.west);
+
+    % Diramazione verso il Write Buffer
+    \coordinate (branch) at ($ (proc.east |- cache.west)!0.58!(cache.west) $);
+    \draw[conn] (branch) |- (wb-0.west);
+
+    % Freccia dalla L2 Cache alla Cache
+    \draw[conn] (l2.west |- cache.east) -- (cache.east);
+
+    % Freccia dal Write Buffer alla L2 Cache
+    \draw[conn] (wb-3.east) -- (l2.west |- wb-3.east);
+
+    % Freccia bidirezionale tra L2 Cache e DRAM
+    \draw[biconn] (l2.east) -- (dram.west);
+
+\end{tikzpicture}
+
+\end{center}
+
+\newpage
+\section{Write miss}
+Un secondo scenario di inconsistenza potrebbe accade se cerchiamo di scrivere in un indirizzo che non è (ancora) contenuto in cache: write miss
+
+\begin{center}
+    \begin{tikzpicture}[
+    font=\sffamily,
+    cell/.style={draw=black, thick, minimum height=0.6cm, anchor=center},
+    header/.style={font=\sffamily\small}
+]
+
+    % --- TESTO IN ALTO ---
+    \node[anchor=west, font=\sffamily\large] (title) at (0, 3.6) {
+        Immaginiamo di voler memorizzare 21763 all'indirizzo 11010110
+    };
+
+    % --- ESPRESSIONE MEMORIA ---
+    \node[anchor=west, font=\sffamily\normalsize] (mem) at (1.5, 2.7) {
+        Mem[\textcolor{myteal}{1101 0}\textcolor{myblue}{110}] = \textcolor{myred}{21763}
+    };
+
+    % --- TABELLA DI SINISTRA (CACHE) ---
+    % Intestazioni
+    \node[header] at (1.8, 1.65) {Index};
+    \node[header] at (2.6, 1.65) {V};
+    \node[header] at (3.6, 1.65) {Tag};
+    \node[header] at (5.1, 1.65) {Data};
+
+    % Riga 1 (...)
+    \node at (1.8, 1.1) {\textbf{\dots}};
+    \node[cell, minimum width=0.6cm] at (2.6, 1.1) {};
+    \node[cell, minimum width=1.4cm] at (3.6, 1.1) {};
+    \node[cell, minimum width=1.6cm] at (5.1, 1.1) {};
+
+    % Riga 2 (Dati attivi)
+    \node[text=mypurple] at (1.8, 0.5) {110};
+    \node[cell, minimum width=0.6cm] at (2.6, 0.5) {1};
+    \node[cell, minimum width=1.4cm, text=mypurple] (tagcell) at (3.6, 0.5) {00010};
+    \node[cell, minimum width=1.6cm] at (5.1, 0.5) {123456};
+
+    % Riga 3 (...)
+    \node at (1.8, -0.1) {\textbf{\dots}};
+    \node[cell, minimum width=0.6cm] at (2.6, -0.1) {};
+    \node[cell, minimum width=1.4cm] at (3.6, -0.1) {};
+    \node[cell, minimum width=1.6cm] at (5.1, -0.1) {};
+
+    % --- TABELLA DI DESTRA (MEMORIA PRINCIPALE) ---
+    % Intestazioni
+    \node[header] at (8.2, 1.65) {Address};
+    \node[header] at (9.8, 1.65) {Data};
+
+    % Riga 1 (...)
+    \node at (8.2, 1.1) {\textbf{\dots}};
+    \node[cell, minimum width=1.6cm] at (9.8, 1.1) {};
+
+    % Riga 2 (Dati)
+    \node[text=myblue] at (8.2, 0.5) {1101 0110};
+    \node[cell, minimum width=1.6cm] at (9.8, 0.5) {6378};
+
+    % Riga 3 (...)
+    \node at (8.2, -0.1) {\textbf{\dots}};
+    \node[cell, minimum width=1.6cm] at (9.8, -0.1) {};
+
+    % --- ANNOTAZIONI MAGENTA / VIOLA ---
+    % Ovale sul Tag nel testo in alto (11010)
+    \draw[mymagenta, very thick] (10.35, 3.65) ellipse (0.72cm and 0.28cm);
+
+    % Ovale sul Tag nella tabella (00010)
+    \draw[mypurple, thick] (3.6, 0.5) ellipse (0.58cm and 0.24cm);
+
+    % Freccia di collegamento
+    \draw[mymagenta, very thick, -{Stealth[length=2.5mm, width=2mm]}] 
+        (10.1, 3.32) -- (3.85, 0.85);
+
+\end{tikzpicture}
+\end{center}
+
+Le scritture possono indurre write miss.
+
+Soluzioni possibili:
+\begin{itemize}
+    \item \textbf{Write allocate}: Il blocco viene caricato in cache e si effettua la scrittura
+    \item \textbf{No-write allocate}: Il blocco viene scritto direttamente nella memoria di livello inferiore, senza essere trasferito in cache
+\end{itemize}
+
+Tipicamente abbiamo le seguenti combinazioni:
+\begin{itemize}
+    \item Write back con Write allocate
+    \item Write through con Write Not allocate
+\end{itemize}

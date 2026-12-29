@@ -1,1 +1,554 @@
+\usetikzlibrary{backgrounds, calc}
+\usetikzlibrary{backgrounds, calc, arrows.meta}
+
+% Colori per i passi dell'algoritmo di Prim
+\definecolor{cYellow}{HTML}{F7DC6F}
+\definecolor{cOrange}{HTML}{F5B041}
+\definecolor{cRed}{HTML}{F1948A}
+\definecolor{cPink}{HTML}{F48FB1}
+\definecolor{cPurple}{HTML}{C39BD3}
+\definecolor{cBlue}{HTML}{85C1E9}
+\definecolor{cCyan}{HTML}{76D7C4}
+\definecolor{cGreen}{HTML}{82E0AA}
+
+% Colori per Kruskal e Prim
+\definecolor{kruskalPink}{HTML}{F48FB1}
+\definecolor{primPurple}{HTML}{E1D5E7}
+\definecolor{primBlue}{HTML}{DAE8FC}
+
+% Stili TikZ (mantiene la compatibilità con l'esempio precedente)
+\tikzset{
+    nodeWhite/.style={circle, draw=black, fill=white, line width=0.8pt, inner sep=0pt, minimum size=14pt, font=\small\sffamily},
+    nodeMini/.style={circle, draw=black, fill=white, line width=0.7pt, inner sep=0pt, minimum size=11pt, font=\scriptsize\sffamily},
+    edge/.style={black, line width=0.8pt},
+    edgeDot/.style={black, line width=0.6pt, densely dotted},
+    weight/.style={font=\scriptsize\sffamily, text=gray!90!black},
+    orderPink/.style={font=\tiny\sffamily, text=magenta!80!black, fill=kruskalPink!35, circle, inner sep=0.8pt},
+    hlPink/.style={kruskalPink!75, line width=4.5pt, line cap=round}
+}
+
+
+% Stili TikZ
+\tikzset{
+    nodeWhite/.style={circle, draw=black, fill=white, line width=0.8pt, inner sep=0pt, minimum size=14pt, font=\small\sffamily},
+    nodeGray/.style={circle, draw=black, fill=gray!40, line width=0.8pt, inner sep=0pt, minimum size=14pt, font=\small\sffamily},
+    edge/.style={black, line width=0.8pt},
+    weight/.style={font=\scriptsize\sffamily, text=gray!90!black},
+    hl/.style={line width=5pt, line cap=round, opacity=0.75},
+    cut/.style={line width=0.9pt}
+}
+
+% Macro per il grafo base
+\newcommand{\grafoBase}{
+    \coordinate (a) at (0, 1);
+    \coordinate (b) at (1, 2);
+    \coordinate (c) at (2.5, 2);
+    \coordinate (d) at (4, 2);
+    \coordinate (e) at (5, 1);
+    \coordinate (f) at (4, 0);
+    \coordinate (g) at (2.5, 0);
+    \coordinate (h) at (1, 0);
+    \coordinate (i) at (1.75, 1);
+
+    \draw[edge] (a)--(b) (a)--(h) (b)--(c) (b)--(h) (c)--(d) (c)--(f) (c)--(i)
+                (d)--(e) (d)--(f) (e)--(f) (f)--(g) (g)--(h) (g)--(i) (h)--(i);
+
+    \node[weight, above left]  at ($(a)!0.5!(b)$) {4};
+    \node[weight, below left]  at ($(a)!0.5!(h)$) {8};
+    \node[weight, above]       at ($(b)!0.5!(c)$) {8};
+    \node[weight, left]        at ($(b)!0.5!(h)$) {11};
+    \node[weight, above]       at ($(c)!0.5!(d)$) {7};
+    \node[weight, below left]  at ($(c)!0.5!(f)$) {4};
+    \node[weight, above left]  at ($(c)!0.5!(i)$) {2};
+    \node[weight, above right] at ($(d)!0.5!(e)$) {9};
+    \node[weight, right]       at ($(d)!0.5!(f)$) {14};
+    \node[weight, below right] at ($(e)!0.5!(f)$) {10};
+    \node[weight, below]       at ($(f)!0.5!(g)$) {2};
+    \node[weight, below]       at ($(g)!0.5!(h)$) {1};
+    \node[weight, above right] at ($(g)!0.5!(i)$) {6};
+    \node[weight, above left]  at ($(h)!0.5!(i)$) {7};
+
+    \foreach \n in {a,b,c,d,e,f,g,h,i} {
+        \node[nodeWhite] at (\n) {\n};
+    }
+}
+
+\newcommand{\visita}[1]{
+    \node[nodeGray] at (#1) {#1};
+}
+
 \chapter{Algoritmo di Prim}
+
+\section{Procedura}
+\subsection{Procedura Step-by-Step}
+Data $(V,S)$ foresta con $(V',S)$ albero dove $V'$ è formato dai vertici di $S$ l'algoritmo fa crescere l'albero:
+\begin{enumerate}
+    \item Incrementa $V'$ di un vertice e $S$ di un arco
+    \item Viene aggiunto ad $S$ un arco di peso minimo tra un vertice che appartiene all'albero e un vertice che non appartiene all'albero
+\end{enumerate}
+
+\subsection{Certezza di aggiungere un arco sicuro}
+Tale arco è $(u,v)$ con $u \in V'$ e $v \in V \backslash V'$ quindi attraversa il taglio $(V', V \backslash V')$, siccome $(V', V \backslash V')$ rispetta $S$ e $(u,v)$ è leggerro allora $(u,v)$ è sicuro per $S$ e quindi $S \cup \{(u,v)\} \subseteq$ di un MST.
+
+$$
+(V',S) \to (V' \cup \{v\}, S \cup \{(u,v)\})
+$$
+
+\begin{center}
+    \begin{tikzpicture}[
+    scale=1.0,
+    vertex/.style={circle, fill=black, inner sep=2.2pt},
+    edge/.style={black, line width=0.8pt},
+    highlight/.style={pink!65, line width=6pt, line cap=round, line join=round},
+    pinkedge/.style={magenta!85!white, line width=0.7pt},
+    cut/.style={gray, line width=0.6pt},
+    newcut/.style={gray, line width=0.6pt, dashed}
+]
+
+    % --- Nodi ---
+    \node[vertex] (n1) at (0.8, 0.7) {};
+    \node[vertex] (n2) at (1.6, 2.0) {};
+    \node[vertex] (n3) at (3.2, 3.6) {};
+    \node[vertex] (n4) at (2.8, 1.0) {};
+    \node[vertex] (n5) at (5.3, 3.0) {};
+    \node[vertex] (n6) at (6.6, 2.0) {};
+    \node[vertex] (n7) at (5.6, -0.9) {};
+
+    % --- Archi evidenziati in rosa (in S) ---
+    \begin{scope}[on background layer]
+        \draw[highlight] (n1) -- (n2) -- (n3) -- (n5) -- (n6);
+        \draw[highlight] (n2) -- (n4);
+    \end{scope}
+
+    % --- Archi neri dritti ---
+    \draw[edge] (n1) -- (n2);
+    \draw[edge] (n2) -- (n3);
+    \draw[edge] (n3) -- (n5);
+    \draw[edge] (n5) -- (n6);
+    \draw[edge] (n2) -- (n4);
+    \draw[edge] (n2) -- (n5);
+    \draw[edge] (n4) -- (n6);
+
+    % --- Archi curvi magenta ---
+    \draw[pinkedge] (n2) to[out=-75, in=190] (n7);
+    \draw[pinkedge] (n6) to[out=-85, in=60] (n7);
+    \draw[pinkedge] (n5) to[out=-10, in=35, looseness=1.4] (n7);
+
+    % --- Curve di taglio ---
+    % Taglio originale (linea continua)
+    \draw[cut] (0, 0.4) .. controls (2.5, -0.2) and (5.5, 0.5) .. (8.0, 3.2);
+    
+    % Nuovo taglio (linea tratteggiata)
+    \draw[newcut] (0, -0.7) .. controls (2.5, -1.2) and (6.0, -0.9) .. (9.0, 2.5);
+
+    % --- Etichette ---
+    % Etichette a sinistra
+    \node[gray, font=\small] at (0.3, 0.7) {$V'$};
+    \node[gray, font=\small] at (0.3, 0.0) {$V \setminus V'$};
+
+    % Etichetta a destra
+    \node[gray, font=\small, align=center] at (9.8, 2.7) {nuovo taglio \\ $V',\, V \setminus V'$};
+
+    % Legenda in alto a sinistra
+    \fill[pink!65, rounded corners=3pt] (-2.6, 2.4) rectangle (-1.9, 3.0);
+    \node[black, font=\large, anchor=west] at (-1.8, 2.7) {$\in S$};
+
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section{Psudocodice}
+\begin{itemize}
+    \item Per individuare $(u,v), \forall u \in V \backslash V'$\\
+    $v.key=$ Minimo valore dei pesi degli archi che collagano $u$ a vertici dell'albero $(V',S)$ ($\infty$ se non ci sono archi)
+
+    \item $\forall u \in V \backslash V'$ si sceglie il vertice con valore minore $\implies$ Min-Heap contiene $V \backslash V'$ \\
+    $v.\pi = $ predecessore di $u$ in $(V,T)$, serve per incrementare $V': V' \to V' \cup \{u\}$ (al termine si avrà $V' = V$)
+
+    \item Implicitamente durante l'esecuzione $S = \{(v,v.\pi) : v \in V \backslash Q \backslash \{r\}\}$
+\end{itemize}
+
+\begin{algorithmic}[1]
+\Procedure{MST-PRIM}{$G, w, r$} \Comment{$r \in V$ qualunque}
+    \For{\textbf{each} $u \in V$}
+        \State $u.\text{key} = \infty$
+        \State $u.\pi = \text{NIL}$
+    \EndFor
+    \State $r.\text{key} = 0$ \Comment{$Q$ = coda min-heap}
+    \State $Q = V$ \Comment{all'inizio $V' = \emptyset$, $V \setminus V' = Q$}
+    \While{$Q \neq \emptyset$}
+        \State $v = \textsc{EXTRACT-MIN}(Q)$ \Comment{$v$ aggiunto a $V'$}
+        \For{\textbf{each} $z \in \text{Adj}[v]$}
+            \If{$z \in Q \textbf{ and } w(z, v) < z.\text{key}$} \Comment{aggiorno i valori dei vertici che $\notin$ albero}
+                \State $z.\pi = v$
+                \State $z.\text{key} = w(z, v)$
+                \State \Call{DECREASE-KEY}{$Q, z, w(z, v)$}
+            \EndIf
+        \EndFor
+    \EndWhile
+\EndProcedure
+\end{algorithmic}
+
+\section{Costo in tempo}
+Dipende da come è implementata la coda min-priorità
+\begin{itemize}
+    \item Creazione min-heap: $O(|V|) \to $ ogni estrazione $\to O(\log(|V|))$ totale estrazioni $\to O(|V|\log(|V|))$
+    \item Ogni aggiornamento di $z.key$: $O(\log(|V|)) \to$ totale aggiornamenti: $O(|E|\log(|V|))$
+\end{itemize}
+
+Quindi il tempo totale è $\mathbf{O(|V|\log(|V|) |E|\log(|V|))}$.
+
+Però nei grafi connessi: $V=O(E) \to $ Tempo Totlae: $O(|E|\log(|V|))$
+
+\newpage
+\section{Simulazioni}
+
+\subsection{Simulazione 1}
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[scale=0.92]
+
+        % --- RIGA 1 ---
+        \begin{scope}[shift={(0, 12)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+            \end{scope}
+            \visita{a}
+            \draw[cut, yellow!80!orange] (0.2, 1.8) .. controls (0.6, 1.2) and (0.5, 0.5) .. (0.1, 0.1);
+        \end{scope}
+
+        \begin{scope}[shift={(6.5, 12)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+                \draw[hl, cOrange] (b)--(c);
+            \end{scope}
+            \visita{a}\visita{b}
+            \draw[cut, orange!85!red] (1.6, 2.5) .. controls (1.9, 1.4) and (0.3, 0.8) .. (-0.1, 0.2);
+        \end{scope}
+
+        \node[anchor=west, align=left, font=\footnotesize\sffamily, text width=4.2cm] at (12.2, 13.0) {
+            Nel secondo passo sia $(b,c)$ che $(a,h)$ sono archi leggeri che attraversano il taglio.\\[4pt]
+            Si tratta di scegliere quale aggiungere.
+        };
+
+        % --- RIGA 2 ---
+        \begin{scope}[shift={(0, 9)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+                \draw[hl, cOrange] (b)--(c);
+                \draw[hl, cRed]    (c)--(i);
+            \end{scope}
+            \visita{a}\visita{b}\visita{c}
+            \draw[cut, red!70!white] (0.0, 0.5) .. controls (1.2, 1.6) and (2.8, 1.3) .. (3.0, 2.5);
+        \end{scope}
+
+        \begin{scope}[shift={(6.5, 9)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+                \draw[hl, cOrange] (b)--(c);
+                \draw[hl, cRed]    (c)--(i);
+                \draw[hl, cPink]   (c)--(f);
+            \end{scope}
+            \visita{a}\visita{b}\visita{c}\visita{i}
+            \draw[cut, magenta!60!white] (0.0, 0.6) .. controls (1.5, 1.0) and (3.2, 1.2) .. (3.1, 2.5);
+        \end{scope}
+
+        % --- RIGA 3 ---
+        \begin{scope}[shift={(0, 6)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+                \draw[hl, cOrange] (b)--(c);
+                \draw[hl, cRed]    (c)--(i);
+                \draw[hl, cPink]   (c)--(f);
+                \draw[hl, cPurple] (f)--(g);
+            \end{scope}
+            \visita{a}\visita{b}\visita{c}\visita{i}\visita{f}
+            \draw[cut, violet!60!white] (0.5, 0.3) .. controls (2.0, 0.9) and (3.5, 0.5) .. (4.4, 0.2)
+                                        .. controls (4.6, 0.8) and (3.2, 1.6) .. (3.6, 2.5);
+        \end{scope}
+
+        \begin{scope}[shift={(6.5, 6)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+                \draw[hl, cOrange] (b)--(c);
+                \draw[hl, cRed]    (c)--(i);
+                \draw[hl, cPink]   (c)--(f);
+                \draw[hl, cPurple] (f)--(g);
+                \draw[hl, cBlue]   (g)--(h);
+            \end{scope}
+            \visita{a}\visita{b}\visita{c}\visita{i}\visita{f}\visita{g}
+            \draw[cut, blue!70!cyan] (0.4, 0.3) .. controls (1.8, 0.9) and (2.2, -0.5) .. (3.8, -0.4)
+                                     .. controls (4.6, -0.2) and (3.5, 1.5) .. (3.5, 2.5);
+        \end{scope}
+
+        % --- RIGA 4 ---
+        \begin{scope}[shift={(0, 3)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+                \draw[hl, cOrange] (b)--(c);
+                \draw[hl, cRed]    (c)--(i);
+                \draw[hl, cPink]   (c)--(f);
+                \draw[hl, cPurple] (f)--(g);
+                \draw[hl, cBlue]   (g)--(h);
+                \draw[hl, cCyan]   (c)--(d);
+            \end{scope}
+            \visita{a}\visita{b}\visita{c}\visita{i}\visita{f}\visita{g}\visita{h}
+            \draw[cut, cyan!80!blue] (3.4, 2.5) .. controls (3.1, 1.2) and (4.4, 0.5) .. (4.4, -0.4);
+        \end{scope}
+
+        \begin{scope}[shift={(6.5, 3)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+                \draw[hl, cOrange] (b)--(c);
+                \draw[hl, cRed]    (c)--(i);
+                \draw[hl, cPink]   (c)--(f);
+                \draw[hl, cPurple] (f)--(g);
+                \draw[hl, cBlue]   (g)--(h);
+                \draw[hl, cCyan]   (c)--(d);
+                \draw[hl, cGreen]  (d)--(e);
+            \end{scope}
+            \visita{a}\visita{b}\visita{c}\visita{i}\visita{f}\visita{g}\visita{h}\visita{d}
+            \draw[cut, green!65!black] (4.5, 2.4) .. controls (4.2, 1.3) and (3.2, 1.2) .. (4.6, -0.2);
+        \end{scope}
+
+        % --- RIGA 5 ---
+        \begin{scope}[shift={(0, 0)}]
+            \grafoBase
+            \begin{scope}[on background layer]
+                \draw[hl, cYellow] (a)--(b);
+                \draw[hl, cOrange] (b)--(c);
+                \draw[hl, cRed]    (c)--(i);
+                \draw[hl, cPink]   (c)--(f);
+                \draw[hl, cPurple] (f)--(g);
+                \draw[hl, cBlue]   (g)--(h);
+                \draw[hl, cCyan]   (c)--(d);
+                \draw[hl, cGreen]  (d)--(e);
+            \end{scope}
+            \visita{a}\visita{b}\visita{c}\visita{d}\visita{e}\visita{f}\visita{g}\visita{h}\visita{i}
+        \end{scope}
+
+        \node[anchor=west, align=left, font=\footnotesize\sffamily, text width=8.5cm] at (6.0, 1.0) {
+            Gli archi colorati appartengono all'albero in costruzione.\\[3pt]
+            I vertici dell'albero sono di colore grigio.\\[3pt]
+            A ogni passo dell'algoritmo i vertici dell'albero determinano un taglio del grafo e un arco leggero che attraversa il taglio viene aggiunto all'albero.
+        };
+
+        % --- NOTE IN FONDO ---
+        \node[anchor=north west, align=left, font=\footnotesize\sffamily, text width=15.5cm] at (0, -0.7) {
+            Inizialmente la chiave di ciascun vertice è impostata a $\infty \to$ solo la radice ha chiave $0$.\\
+            In questo modo la radice è il primo vertice ad essere elaborato.\\
+            Al padre di ciascun vertice è assegnato il valore \texttt{NIL} ed è inizializzata la coda di min-priorità $Q$.\\
+            Quando il vertice $u$ viene eliminato dall'insieme $Q$, è aggiunto all'insieme $V \setminus Q$ dei vertici dell'albero.
+        };
+
+    \end{tikzpicture}%
+    }
+\end{figure}
+
+\newpage
+\subsection{Simulazione 2}
+% ==================== INTRODUZIONE ====================
+\noindent Prendiamo come esempio il seguente grafo:
+\begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \grafoBase
+    \end{tikzpicture}
+\end{center}
+
+% ==================== KRUSKAL ====================
+\subsection*{KRUSKAL}
+
+\noindent
+\begin{minipage}[c]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+        \grafoBase
+        \begin{scope}[on background layer]
+            \draw[hlPink] (g)--(h) (c)--(i) (f)--(g) (a)--(b) (c)--(f);
+        \end{scope}
+        % Numeri d'ordine (rosa)
+        \node[orderPink, below right] at ($(g)!0.5!(h)+(0.15,0)$) {1};
+        \node[orderPink, above left]  at ($(c)!0.5!(i)+(-0.1,0.15)$) {2};
+        \node[orderPink, below right] at ($(f)!0.5!(g)+(0.15,0)$) {3};
+        \node[orderPink, below right] at ($(a)!0.5!(b)+(-0.1,0.15)$) {4};
+        \node[orderPink, right]       at ($(c)!0.5!(f)+(0.1,0.05)$) {5};
+        \node[orderPink, right]       at ($(g)!0.5!(i)+(0.18,-0.05)$) {6};
+        \node[orderPink, above right] at ($(c)!0.5!(d)+(0.15,0)$) {7};
+        \node[orderPink, above left]  at ($(h)!0.5!(i)+(-0.15,0.1)$) {8};
+        \node[orderPink, above right] at ($(b)!0.5!(c)+(0.15,0)$) {9};
+        \node[orderPink, below left]  at ($(a)!0.5!(h)+(-0.2,0.1)$) {10};
+        \node[orderPink, above right] at ($(d)!0.5!(e)+(0.15,0.1)$) {11};
+        \node[orderPink, below right] at ($(e)!0.5!(f)+(0.15,-0.1)$) {12};
+        \node[orderPink, left]        at ($(b)!0.5!(h)+(-0.05,-0.25)$) {13};
+        \node[orderPink, right]       at ($(d)!0.5!(f)+(0.05,-0.25)$) {14};
+    \end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.52\textwidth}
+    \small
+    \begin{tikzpicture}[baseline={(0,0)}]
+        \node[anchor=north west, align=left, text width=7cm] (txt) at (0,0) {
+            $S = \colorbox{kruskalPink!45}{\strut archi rosa}$\\[3pt]
+            $(V, S)$ foresta\\[3pt]
+            considerando \underline{solo gli archi rosa} si hanno le seguenti c.c.\\[3pt]
+            $\{a,b\},\ \{c,f,g,h,i\},\ \{d\},\ \{e\}$
+        };
+        % Mini foresta delle componenti connesse
+        \begin{scope}[shift={(3.2, 0.2)}, scale=0.55]
+            \coordinate (a) at (0, 1);
+            \coordinate (b) at (1, 2);
+            \coordinate (c) at (2.5, 2);
+            \coordinate (d) at (4, 2);
+            \coordinate (e) at (5, 1);
+            \coordinate (f) at (4, 0);
+            \coordinate (g) at (2.5, 0);
+            \coordinate (h) at (1, 0);
+            \coordinate (i) at (1.75, 1);
+            \draw[kruskalPink!85, line width=2pt] (a)--(b) (c)--(i) (c)--(f) (f)--(g) (g)--(h);
+            \draw[edge] (a)--(b) (c)--(i) (c)--(f) (f)--(g) (g)--(h);
+            \foreach \n in {a,b,c,d,e,f,g,h,i} {
+                \node[circle, draw=black, fill=white, inner sep=0pt, minimum size=8pt, font=\tiny\sffamily] at (\n) {\n};
+            }
+        \end{scope}
+        \draw[->, magenta!70, thick] (2.1, -0.75) to[out=20, in=190] (3.1, 0.7);
+    \end{tikzpicture}
+\end{minipage}
+
+\vspace{0.6em}
+\noindent Il prossimo arco aggiunto a $S$ è $(c,d)$.\\
+Questo collega la c.c. $\underbrace{\{c,f,g,h,i\}}_{V_c}$ alla c.c. $\{d\}$.\\[4pt]
+Infatti esso è di peso minimo tra quelli che collegano una c.c. (che è $(V_c, E_c)$ dove $E_c$ sono i $4$ relativi archi rosa) ad un'altra c.c.\\
+$\hookrightarrow$ quindi è sicuro.\\
+Si noti che il taglio $(V_c, V \setminus V_c)$ rispetta $S$.
+
+% ==================== PRIM ====================
+\subsection*{PRIM}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.85]
+        \grafoBase
+    \end{tikzpicture}
+\end{center}
+
+\renewcommand{\arraystretch}{1.25}
+\noindent
+\begin{tabular}{@{} m{0.27\textwidth} m{0.34\textwidth} m{0.34\textwidth} @{}}
+    % --- PASSO 1 ---
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        $Q$ & \cellcolor{primPurple}$a$ & $b$ & $c$ & $\cdots$ \\ \hline
+        Key & $0$ & $\infty$ & $\infty$ & \\ \hline
+        $\pi$ & \cellcolor{primBlue}\texttt{NIL} & \texttt{NIL} & \texttt{NIL} & \\ \hline
+    \end{tabular}
+    &
+    estratto: \colorbox{primPurple}{$a$}\\[4pt]
+    $S = \colorbox{primBlue}{$\emptyset$}$
+    &
+    \\[18pt]
+
+    % --- PASSO 2 ---
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        $Q$ & \cellcolor{primPurple}$b$ & $h$ & $c$ & $\cdots$ \\ \hline
+        Key & $4$ & $8$ & $\infty$ & \\ \hline
+        $\pi$ & \cellcolor{primBlue}$a$ & $a$ & \texttt{NIL} & \\ \hline
+    \end{tabular}
+    &
+    estratto: \colorbox{primPurple}{$b$}\\[4pt]
+    $S = \{(\colorbox{primBlue}{$a$}, b)\}$
+    &
+    \begin{tikzpicture}[scale=0.65]
+        \node[nodeMini] (a) at (0,1) {a};
+        \node[nodeMini] (b) at (1,1.6) {b};
+        \node[nodeMini] (c) at (2.2,1.6) {};
+        \node[nodeMini] (h) at (0.6,0) {};
+        \node[nodeMini] (i) at (1.5,0.4) {};
+        \draw[edge] (a)--(b);
+        \draw[edgeDot] (a)--(h) (b)--(c) (b)--(h) (h)--(i) (i)--(c);
+        \draw[edge] (-0.3,0.6) .. controls (0.8,0.4) and (1.4,1.1) .. (1.6,1.9);
+    \end{tikzpicture}
+    \\[18pt]
+
+    % --- PASSO 3 ---
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        $Q$ & \cellcolor{primPurple}$c$ & $h$ & $d$ & $\cdots$ \\ \hline
+        Key & $8$ & $8$ & $\infty$ & \\ \hline
+        $\pi$ & \cellcolor{primBlue}$b$ & $a$ & \texttt{NIL} & \\ \hline
+    \end{tabular}
+    &
+    estratto: \colorbox{primPurple}{$c$}\\[4pt]
+    $S = \{(a,b), (\colorbox{primBlue}{$b$}, c)\}$
+    &
+    \begin{tikzpicture}[scale=0.65]
+        \node[nodeMini] (a) at (0,1) {a};
+        \node[nodeMini] (b) at (1,1.6) {b};
+        \node[nodeMini] (c) at (2.2,1.6) {c};
+        \node[nodeMini] (h) at (0.6,0) {};
+        \node[nodeMini] (i) at (1.5,0.4) {};
+        \draw[edge] (a)--(b)--(c);
+        \draw[edgeDot] (a)--(h) (b)--(h) (h)--(i) (c)--(i);
+        \draw[edge] (-0.3,0.9) .. controls (0.5,0.6) and (2.0,0.8) .. (2.6,1.5);
+    \end{tikzpicture}
+    \\[18pt]
+
+    % --- PASSO 4 ---
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        $Q$ & \cellcolor{primPurple}$i$ & $f$ & $d$ & $h$ & $\cdots$ \\ \hline
+        Key & $2$ & $4$ & $7$ & $8$ & \\ \hline
+        $\pi$ & \cellcolor{primBlue}$c$ & $c$ & $c$ & $a$ & \\ \hline
+    \end{tabular}
+    &
+    estratto: \colorbox{primPurple}{$i$}\\[4pt]
+    $S = \{(a,b), (b,c), (\colorbox{primBlue}{$c$}, i)\}$
+    &
+    \begin{tikzpicture}[scale=0.65]
+        \node[nodeMini] (a) at (0,1) {a};
+        \node[nodeMini] (b) at (1,1.6) {b};
+        \node[nodeMini] (c) at (2.2,1.6) {c};
+        \node[nodeMini] (i) at (1.5,0.5) {i};
+        \node[nodeMini] (h) at (0.5,0) {};
+        \node[nodeMini] (g) at (2.2,0) {};
+        \node[nodeMini] (f) at (3.0,0.4) {};
+        \draw[edge] (a)--(b)--(c)--(i);
+        \draw[edgeDot] (a)--(h) (b)--(h) (h)--(i) (i)--(g) (c)--(f);
+        \draw[edge] (-0.3,0.7) .. controls (0.6,0.2) and (1.3,1.2) .. (1.8,0.1)
+                    .. controls (2.2,-0.1) and (2.7,1.2) .. (2.9,1.8);
+    \end{tikzpicture}
+    \\[18pt]
+
+    % --- PASSO 5 ---
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        $Q$ & \cellcolor{primPurple}$f$ & $g$ & $d$ & $h$ & $\cdots$ \\ \hline
+        Key & $4$ & $6$ & $7$ & $8$ & \\ \hline
+        $\pi$ & \cellcolor{primBlue}$c$ & $i$ & $c$ & $a$ & \\ \hline
+    \end{tabular}
+    &
+    estratto: \colorbox{primPurple}{$f$}\\[4pt]
+    $S = \{(a,b), (b,c), (c,i), (\colorbox{primBlue}{$c$}, f)\}$
+    &
+    \begin{tikzpicture}[scale=0.65]
+        \node[nodeMini] (a) at (0,1) {a};
+        \node[nodeMini] (b) at (1,1.6) {b};
+        \node[nodeMini] (c) at (2.2,1.6) {c};
+        \node[nodeMini] (i) at (1.5,0.6) {i};
+        \node[nodeMini] (f) at (2.5,0.0) {f};
+        \node[nodeMini] (h) at (0.5,0) {};
+        \node[nodeMini] (d) at (3.2,0.8) {};
+        \draw[edge] (a)--(b)--(c)--(i) (c)--(f);
+        \draw[edgeDot] (a)--(h) (b)--(h) (h)--(i) (c)--(d) (d)--(f);
+        \draw[edge] (-0.3,0.8) .. controls (0.6,0.5) and (1.3,1.2) .. (1.6,-0.2)
+                    .. controls (2.5,-0.5) and (2.8,0.8) .. (2.8,1.9);
+    \end{tikzpicture}
+\end{tabular}

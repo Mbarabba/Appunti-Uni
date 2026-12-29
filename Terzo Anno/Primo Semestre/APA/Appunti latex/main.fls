@@ -66,6 +66,12 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
@@ -337,6 +343,8 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
 INPUT /usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
 INPUT /usr/share/texlive/texmf-dist/tex/latex/cancel/cancel.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/cancel/cancel.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmr.fd
 INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmr.fd
 INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmr.fd
@@ -398,30 +406,36 @@ INPUT Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
 INPUT Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
-INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
-INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
-INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
 INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.aux
 INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
 INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
 INPUT Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
 INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
 INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
 INPUT Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
-INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
-INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
-INPUT Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
-INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.aux
-INPUT Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.aux
-INPUT Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.aux
-INPUT Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.aux
+INPUT ./Capitoli/Teoria/Hash Table/Hash table.aux
+INPUT ./Capitoli/Teoria/Hash Table/Hash table.aux
+INPUT Capitoli/Teoria/Hash Table/Hash table.aux
+INPUT ./Capitoli/Esercitazioni/1ª/1ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/1ª/1ª esercitazione.aux
+INPUT Capitoli/Esercitazioni/1ª/1ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/2ª/2ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/2ª/2ª esercitazione.aux
+INPUT Capitoli/Esercitazioni/2ª/2ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/3ª/3ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/3ª/3ª esercitazione.aux
+INPUT Capitoli/Esercitazioni/3ª/3ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/4ª/4ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/4ª/4ª esercitazione.aux
+INPUT Capitoli/Esercitazioni/4ª/4ª esercitazione.aux
 OUTPUT main.aux
 INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -490,12 +504,8 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmbx6.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc
-INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/ts1lmr.fd
-INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/ts1lmr.fd
-INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/ts1lmr.fd
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ts1-lmbx12.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ts1-lmbx12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr6.tfm
 OUTPUT main.toc
 INPUT ./Capitoli/Teoria/Programmazione Dinamica/LCS/LCS.tex
 INPUT ./Capitoli/Teoria/Programmazione Dinamica/LCS/LCS.tex
@@ -516,9 +526,11 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr10.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/ts1lmr.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/ts1lmr.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/ts1lmr.fd
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ts1-lmr12.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr8.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr7.tfm
@@ -732,61 +744,115 @@ INPUT Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicur
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx6.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx5.tfm
-INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
-INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
-OUTPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
-INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
-INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
-INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
 OUTPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
 INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmss.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmss.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmss.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmss8.tfm
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+OUTPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshadows.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshadows.code.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbxi10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbxi10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtk10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtcsc10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtt8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtt8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.tex
+OUTPUT Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.tex
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.tex
+INPUT Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.tex
 INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
 INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
 OUTPUT Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
 INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
 INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
 INPUT Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx7.tfm
 INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
 INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
 OUTPUT Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
 INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
 INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
 INPUT Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.tex
-INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.tex
-OUTPUT Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
-INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.tex
-INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.tex
-INPUT Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.tex
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ts1-lmbx12.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmib7.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmbsy7.tfm
-INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.tex
-OUTPUT Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.tex
-INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.tex
-INPUT Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.tex
-INPUT ./Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.tex
-OUTPUT Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.tex
-INPUT ./Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.tex
-INPUT Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.tex
-INPUT ./Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.tex
-OUTPUT Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.tex
-INPUT ./Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.tex
-INPUT Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmsy10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmsy8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmsy6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmbx12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmbx8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmbx6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
+INPUT ./Capitoli/Teoria/Hash Table/Hash table.tex
+INPUT ./Capitoli/Teoria/Hash Table/Hash table.tex
+OUTPUT Capitoli/Teoria/Hash Table/Hash table.aux
+INPUT ./Capitoli/Teoria/Hash Table/Hash table.tex
+INPUT ./Capitoli/Teoria/Hash Table/Hash table.tex
+INPUT Capitoli/Teoria/Hash Table/Hash table.tex
+INPUT ./Capitoli/Esercitazioni/1ª/1ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/1ª/1ª esercitazione.tex
+OUTPUT Capitoli/Esercitazioni/1ª/1ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/1ª/1ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/1ª/1ª esercitazione.tex
+INPUT Capitoli/Esercitazioni/1ª/1ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/2ª/2ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/2ª/2ª esercitazione.tex
+OUTPUT Capitoli/Esercitazioni/2ª/2ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/2ª/2ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/2ª/2ª esercitazione.tex
+INPUT Capitoli/Esercitazioni/2ª/2ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/3ª/3ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/3ª/3ª esercitazione.tex
+OUTPUT Capitoli/Esercitazioni/3ª/3ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/3ª/3ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/3ª/3ª esercitazione.tex
+INPUT Capitoli/Esercitazioni/3ª/3ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/4ª/4ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/4ª/4ª esercitazione.tex
+OUTPUT Capitoli/Esercitazioni/4ª/4ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/4ª/4ª esercitazione.tex
+INPUT ./Capitoli/Esercitazioni/4ª/4ª esercitazione.tex
+INPUT Capitoli/Esercitazioni/4ª/4ª esercitazione.tex
 INPUT main.aux
 INPUT ./Capitoli/Teoria/Programmazione Dinamica/LCS/LCS.aux
 INPUT ./Capitoli/Teoria/Programmazione Dinamica/LCS/LCS.aux
@@ -842,36 +908,43 @@ INPUT Capitoli/Teoria/Tecnica Greedy/Generic MST/Generic MST.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
 INPUT Capitoli/Teoria/Tecnica Greedy/Teorema dell'arco sicuro/Teorema arco sicuro.aux
-INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
-INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
-INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
 INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
 INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Prim/Prim.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Algoritmo di Dijkstra/Dijkstra.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.aux
+INPUT ./Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.aux
+INPUT Capitoli/Teoria/Tecnica Greedy/Confronto/Confronto.aux
 INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
 INPUT ./Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
 INPUT Capitoli/Teoria/NP completezza/Teoria NP completezza/NP completezza.aux
 INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
 INPUT ./Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
 INPUT Capitoli/Teoria/NP completezza/Riduzioni/Riduzioni.aux
-INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
-INPUT ./Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
-INPUT Capitoli/Esercitazioni/1ª Esercitazione/Esercizi LCS.aux
-INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.aux
-INPUT Capitoli/Esercitazioni/2ª Esercitazione/2ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.aux
-INPUT Capitoli/Esercitazioni/3ª Esercitazione/3ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.aux
-INPUT ./Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.aux
-INPUT Capitoli/Esercitazioni/4ª Esercitazione/4ª Esercitazione.aux
+INPUT ./Capitoli/Teoria/Hash Table/Hash table.aux
+INPUT ./Capitoli/Teoria/Hash Table/Hash table.aux
+INPUT Capitoli/Teoria/Hash Table/Hash table.aux
+INPUT ./Capitoli/Esercitazioni/1ª/1ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/1ª/1ª esercitazione.aux
+INPUT Capitoli/Esercitazioni/1ª/1ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/2ª/2ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/2ª/2ª esercitazione.aux
+INPUT Capitoli/Esercitazioni/2ª/2ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/3ª/3ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/3ª/3ª esercitazione.aux
+INPUT Capitoli/Esercitazioni/3ª/3ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/4ª/4ª esercitazione.aux
+INPUT ./Capitoli/Esercitazioni/4ª/4ª esercitazione.aux
+INPUT Capitoli/Esercitazioni/4ª/4ª esercitazione.aux
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/latxfont/line10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbsy10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx6.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx8.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmex10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmmi10.pfb
@@ -888,10 +961,15 @@ INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr7.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri12.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri8.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmss10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmss8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy6.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy7.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmsy8.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtcsc10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtk10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb

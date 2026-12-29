@@ -1,0 +1,515 @@
+\chapter{Tabelle di Hash}
+
+\section{Come implementare un dizionario in modo efficiente}
+
+\subsection{Cosa è un dizionario?}
+Un dizzionario è un insieme (dinamico) che supporta soltanto le operazioni di:
+
+\begin{itemize}
+    \item Inserimento
+    \item Ricerca
+    \item Cancellazione
+\end{itemize}
+
+
+\subsection{Perchè implementare un dizionario?}
+Molte applicazioni richiedono un insieme dinamico che supporta soltanto le operazioni di Inserimento, Cancellazione e Ricerca, la tavola hash è una generalizzazione del più semplice array ordinato (con indirizzamento diretto).
+
+Quando il numero di chiavi da memorizzare è piccolo rispetto al numero totale di chiavi possibili le tabelle  has diventano una valida alternativa all'indirizzamento diretto di un array. In quanto una tavola hash usa un array proporzionale al numero di chiavi effettivamente memorizzato.
+
+La chiave viene utilizzata per calcolare l'indice dell'array.
+
+\section{Tabelle}
+Vorremmo far meglio (in termini di costo delle operazioni) che quanto si ottiene utilizzando liste concatenate ($O(n)$) o alveri di ricerca $(O(\log(n)))$
+
+\subsection{Definizione}
+Una Tabella (o Tavola) è una sequenza di elementi $e_i$ ciascuno dei quali è costituito da:
+\begin{itemize}
+    \item Una chiave $\mathbf{k_i}$ (costituita da un numero di caratteri o più in generale di bit)
+    \item Un informazione $\mathbf{I_i}$ associata a $k_i$
+\end{itemize}
+
+\subsection{Obiettivo}
+\begin{itemize}
+    \item Mediante la tabela si vogliono memorizzare le informazioni $I_i$ 
+    \item Mediante la chiave si vuole accedere ad un'informazione
+\end{itemize} 
+
+In generale ogni elemento $e_i$ sarà memorizzato in un oggetto $x$
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\[
+\overbrace{\begin{array}{|>{\centering\arraybackslash}p{2.2cm}|}
+\hline
+x.\text{key} \\
+\hline
+\end{array}}^{K_i}
+\hspace{-0.4pt}
+\overbrace{\begin{array}{>{\centering\arraybackslash}p{2.2cm}|}
+\hline
+x.I \\
+\hline
+\end{array}}^{I_i}
+\]
+\end{center}
+
+\section{Tavole ad indirizzamento diretto}
+
+\subsection{Funzionamento}
+Assumiamo che ogni elemento abbia una chiave appartenente all'universo delle chiavi $U = \{0, \dots, n-1\}$ e che due elementi non possono avere la stessa chiave.
+
+Per rappresentare l'insieme dinamico (la sequenza di elementi) utilizziamo un array $T[0, \dots, n-1]$ chiamato tavola di indirizzamento diretto nel quale ogni posizione corrisponde ad una chiave di $U$
+
+Per ogni posizione $k$ (corrispondente ad una chiave effettivamente utilizzata) $T[k]$ contiene il puntatore all'elemento (oggetto) con chiave $k$, a sua volta composto da $k$ e $I_k$
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\normalsize},
+    arraycell/.style={draw, thick, minimum width=0.9cm, minimum height=0.6cm, inner sep=0pt, anchor=west},
+    nodebox/.style={draw, thick, minimum width=0.7cm, minimum height=0.55cm, inner sep=0pt}
+]
+
+    % --- INSIEME UNIVERSO U E CHIAVI INSERITE ---
+    % Ovale esterno (U)
+    \draw[thick] (0, 0) ellipse (2.1cm and 2.5cm);
+    \node[font=\Large] at (-2.1, 1.8) {$\mathcal{U}$};
+
+    % Ovale interno (chiavi inserite)
+    \draw[thick] (0.35, 0.2) ellipse (1.35cm and 1.85cm);
+    \node[align=center, font=\small] at (0.35, 1.3) {chiavi\\inserite};
+
+    % Elementi fuori da K (in U \ K)
+    \node at (-1.2, 1.2) {0};
+    \node at (-1.5, 0.6) {1};
+    \node at (-1.6, -0.3) {3};
+    \node at (-1.4, -1.1) {4};
+    \node at (-0.8, -1.7) {6};
+
+    % Elementi dentro K (chiavi inserite)
+    \node (k2) at (-0.4, 0.5) {2};
+    \node (k5) at (-0.4, -0.4) {5};
+    \node (k7) at (-0.2, -1.3) {7};
+
+    % --- TABELLA T[0...7] ---
+    \node[anchor=south west] at (3.6, 2.3) {$T[0 \dots 7] \quad m = 8$};
+
+    % Celle della tabella (dall'alto verso il basso: 0..7)
+    \foreach \i in {0,...,7} {
+        \pgfmathsetmacro{\y}{1.9 - \i*0.6}
+        \node[arraycell] (T\i) at (3.6, \y) {};
+        \node[left=0.15cm of T\i, font=\small] {\i};
+    }
+
+    % Barre NIL nelle celle vuote (0, 1, 3, 4, 6)
+    \foreach \i in {0, 1, 3, 4, 6} {
+        \draw[thick] ($(T\i.center)+(-0.18,-0.12)$) -- ($(T\i.center)+(0.18,0.12)$);
+    }
+    \node[right=0.2cm of T0, font=\small] {(NIL)};
+
+    % --- NODI (key, I_i) ---
+    % Nodo 2
+    \node[nodebox] (n2k) at (5.8, 0.7) {2};
+    \node[nodebox, right=0pt of n2k] (n2i) {$I_2$};
+    \draw[->, thick] (T2.center) -- (n2k.west);
+
+    % Nodo 5
+    \node[nodebox] (n5k) at (5.8, -1.1) {5};
+    \node[nodebox, right=0pt of n5k] (n5i) {$I_5$};
+    \draw[->, thick] (T5.center) -- (n5k.west);
+
+    % Nodo 7
+    \node[nodebox] (n7k) at (5.8, -2.3) {7};
+    \node[nodebox, right=0pt of n7k] (n7i) {$I_7$};
+    \draw[->, thick] (T7.center) -- (n7k.west);
+
+    % --- FRECCE CURVE DA K A T ---
+    \draw[thick] (k2.east) to[out=0, in=200] (T2.west);
+    \draw[thick] (k5.east) to[out=10, in=190] (T5.west);
+    \draw[thick] (k7.east) to[out=0, in=190] (T7.west);
+
+    % --- TESTO ESPLICATIVO A DESTRA ---
+    \node[anchor=west, align=left] at (8.2, 0.3) {%
+        $\mathcal{U} = \{0, \dots, 7\}$ \\[12pt]
+        $K = \{2, 5, 7\} \quad \text{chiavi inserite}$ \\[12pt]
+        Sia $K$ l'unione delle chiavi inserite \\[12pt]
+        Se $k \notin K$, $T[k] = \text{NIL}$ \quad oppure \quad $T[k] \neq \text{NIL}$ \\[10pt]
+        $\hookrightarrow$ vantaggio: la ricerca ha tempo costante ($O(1)$)
+    };
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Operazioni}
+
+Ciascuna operazione viene effettuata in tempo $O(1)$
+
+\subsubsection{Inserimento}
+
+\begin{algorithmic}
+    \Procedure{Direct-Address-Insert}{$T,x$}
+        \State $T[x.key] = x$
+    \EndProcedure
+\end{algorithmic}
+
+\subsubsection{Ricerca}
+\begin{algorithmic}
+    \Procedure{Direct-Address-Research}{$T,k$}
+        \State \Return $T[k]$
+    \EndProcedure
+\end{algorithmic}
+
+\subsubsection{Cancellazione}
+\begin{algorithmic}
+    \Procedure{Direct-Address-Delete}{$T,k$}
+        \State $T[x.key] = NUL$
+    \EndProcedure
+\end{algorithmic}
+
+\subsection{Problemi}
+\begin{itemize}
+    \item Se $n$ è troppo grande
+    \item Lo spazio allocato non dipende dal numero di elementi effettivamente  memorizzati
+    \item In particolare si ha spreco di memoria se $|k| << |U|$
+    \begin{itemize}
+        \item Per ovviare a questo problema uso tabelle di hash
+    \end{itemize}
+\end{itemize}
+
+\newpage
+\section{Tabelle di Hash}
+\subsection{Cosa sono?}
+Le tabelle di hash sono un buon compromesso tra tempo e memoria, infatti:
+\begin{itemize}
+    \item Memoria$= O(|K|)$
+    \item Tempo di ricerca$=O(1)$ nel caso medio (ma non in quello pessimo)
+\end{itemize}
+
+Ora $n$ è ancora la dimensione della tabella $T$ ma $|U| \not = n$ (di solito $n < |U|$)
+
+\subsection{Funzione di hash}
+Con l'indirizzamento diretto l'elemento con la chiave $k$ è memorizzato in $T[k]$, con hashing l'elemento con chiave $k$ è memorizzato in $T[h(k)]$ dove h è detta funzione di hash
+
+$$
+h : U \to \{0,1, \dots, n-1\} \quad \forall k \in U, h(k)\text{ è la cella della tavola hash } T
+$$
+
+si dice che:
+\begin{itemize}
+    \item L'elemento di chiave $k$ è mappato nella cella $h(k)$
+    \item $h(k)$ è il valore hash di $k$
+\end{itemize}
+
+\subsection{Pro e Contro}
+\subsubsection{Pro}
+\begin{itemize}
+    \item Riduciamo lo spazio per memorizzare la tabella $(n << |U|)$
+\end{itemize}
+\subsubsection{Contro}
+\begin{itemize}
+    \item Perdiamo la corrispondenza tra chiavi e posizioni
+    \item Fenomeno delle collisioni: $k_1 \not = k_2$ ma $h(k_1) = h(k_2)$
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\normalsize},
+    arraycell/.style={draw, thick, minimum width=1.1cm, minimum height=0.58cm, inner sep=0pt, anchor=west}
+]
+
+    % --- INSIEME UNIVERSO U E CHIAVI ---
+    % Ovale esterno (U)
+    \draw[thick] (0, 0) ellipse (2.1cm and 2.5cm);
+    \node[font=\Large] at (-2.3, 1.5) {$\mathcal{U}$};
+
+    % Ovale interno (K)
+    \draw[thick] (0.2, 0.1) ellipse (1.5cm and 1.95cm);
+
+    % Chiavi k1 .. k5 dentro l'ovale interno
+    \node (k1) at (0.2, 1.4) {$k_1$};
+    \node (k2) at (-0.3, 0.7) {$k_2$};
+    \node (k3) at (-0.6, 0.0) {$k_3$};
+    \node (k4) at (-0.4, -0.7) {$k_4$};
+    \node (k5) at (-0.1, -1.4) {$k_5$};
+
+    % --- TABELLA T[0...7] ---
+    \node[anchor=south west] at (4.5, 2.2) {$T[0 \dots 7] \quad m = 8$};
+
+    % Celle della tabella (dall'alto verso il basso: 0..7)
+    \foreach \i in {0,...,7} {
+        \pgfmathsetmacro{\y}{1.8 - \i*0.58}
+        \node[arraycell] (T\i) at (4.5, \y) {};
+        \node[left=0.2cm of T\i, font=\small] (lbl\i) {\i};
+    }
+
+    % --- FRECCE CURVE CON ETICHETTE h(k_i) ---
+    % h(k_2) = 0
+    \draw[thick] (k2.east) to[out=-15, in=180]
+        node[pos=0.72, above, font=\scriptsize] {$h(k_2)=0$} (lbl0.west);
+
+    % h(k_3) = 2
+    \draw[thick] (k3.east) to[out=-10, in=180]
+        node[pos=0.72, above, font=\scriptsize] {$h(k_3)=2$} (lbl2.west);
+
+    % h(k_4) = 2 (collisione!)
+    \draw[thick] (k4.east) to[out=5, in=215]
+        node[pos=0.72, below, font=\scriptsize] {$h(k_4)=2$} (lbl2.west);
+
+    % h(k_5) = 4
+    \draw[thick] (k5.east) to[out=-15, in=185]
+        node[pos=0.72, above, font=\scriptsize] {$h(k_5)=4$} (lbl4.west);
+
+    % h(k_1) = 6 (passa all'esterno a destra delle altre frecce)
+    \draw[thick] (k1.east) to[out=-5, in=90] (2.5, 0.0)
+        to[out=-90, in=180]
+        node[pos=0.68, above, font=\scriptsize] {$h(k_1)=6$} (lbl6.west);
+
+    % --- TESTO ESPLICATIVO A DESTRA ---
+    \node[anchor=west, align=left] at (7.5, -0.2) {%
+        collisione: $k_3 \neq k_4$ ma $h(k_3) = h(k_4) = 2$ \\[14pt]
+        finché non ci sono 2 chiavi distinte con uguali \\[6pt]
+        valori di hash tutte le operazioni continuano \\[6pt]
+        ad essere effettivamente in tempo costante
+    };
+
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\subsection{Gestione delle collisioni}
+Abbiamo 2 possibilità:
+\begin{itemize}
+    \item Mediante concatenamento
+    \item Indirizzamento aperto (cercare un altro posto libero in tabelo)
+\end{itemize}
+
+
+Attraverso il concatenamento, la generica cella $j$ contiene un puntatore alla testa della lista di tutti gli elementi memorizzati le cui chiavi hanno tutte uguali il valore di hash
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\normalsize},
+    arraycell/.style={draw, thick, minimum width=1.1cm, minimum height=0.58cm, inner sep=0pt, anchor=west},
+    nodecell/.style={draw, thick, minimum width=0.6cm, minimum height=0.55cm, inner sep=0pt}
+]
+
+    % --- INSIEME UNIVERSO U E CHIAVI k3, k4 ---
+    % Ovale esterno (U)
+    \draw[thick] (0, 0) ellipse (2.1cm and 2.5cm);
+
+    % Ovale interno (K)
+    \draw[thick] (0.2, 0.1) ellipse (1.5cm and 1.95cm);
+
+    % Chiavi k3 e k4
+    \node (k3) at (-0.2, 0.65) {$k_3$};
+    \node (k4) at (-0.2, -0.45) {$k_4$};
+
+    % --- TABELLA T[0...7] ---
+    \node[anchor=south west] at (4.1, 2.2) {$T[0 \dots 7] \quad m = 8$};
+
+    % Celle della tabella (dall'alto verso il basso: 0..7)
+    \foreach \i in {0,...,7} {
+        \pgfmathsetmacro{\y}{1.8 - \i*0.58}
+        \node[arraycell] (T\i) at (4.1, \y) {};
+        \node[left=0.2cm of T\i, font=\small] (lbl\i) {\i};
+    }
+
+    % --- FRECCE CURVE DA k3, k4 A T[2] ---
+    \draw[thick] (k3.east) to[out=0, in=180]
+        node[pos=0.72, above, font=\scriptsize] {$h(k_3)=2$} (lbl2.west);
+
+    \draw[thick] (k4.east) to[out=-5, in=215]
+        node[pos=0.72, below, font=\scriptsize] {$h(k_4)=2$} (lbl2.west);
+
+    % --- LISTA DOPPIAMENTE CONCATENATA (da T[2]) ---
+    % Primo nodo: [ / | k3 | I3 | next ]
+    \node[nodecell] (n3prev) at (6.5, 0.64) {};
+    \draw[thick] ($(n3prev.center)+(-0.14,-0.1)$) -- ($(n3prev.center)+(0.14,0.1)$);
+    \node[nodecell, right=0pt of n3prev] (n3k) {$k_3$};
+    \node[nodecell, right=0pt of n3k] (n3i) {$I_3$};
+    \node[nodecell, right=0pt of n3i] (n3next) {};
+
+    % Freccia da T[2] al primo nodo
+    \draw[->, thick] (T2.center) -- (n3prev.west);
+
+    % Secondo nodo: [ prev | k4 | I4 | / ]
+    \node[nodecell] (n4prev) at (9.8, 0.64) {};
+    \node[nodecell, right=0pt of n4prev] (n4k) {$k_4$};
+    \node[nodecell, right=0pt of n4k] (n4i) {$I_4$};
+    \node[nodecell, right=0pt of n4i] (n4next) {};
+    \draw[thick] ($(n4next.center)+(-0.14,-0.1)$) -- ($(n4next.center)+(0.14,0.1)$);
+
+    % Puntatore avanti: da n3next a n4prev
+    \draw[->, thick] (n3next.center) -- (n4prev.center);
+
+    % Puntatore indietro: curva sotto da n4prev verso n3k/n3i
+    \draw[->, thick] (n4prev.south) to[out=-135, in=-45] ($(n3k.south)!0.5!(n3i.south)$);
+
+    % --- ETICHETTA TESTUALE A DESTRA ---
+    \node[anchor=west, right=0.8cm of n4next] {lista doppiamente concatenata};
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Operazioni}
+
+\subsubsection{Inserimento}
+Inserisci un elemento con chiave $k$ nella lista $T[h(k)]$, ha costo $O(1)$
+
+\subsubsection{Ricerca}
+Ricerca un elemento con chiave $k$ nella lista $T[h(k)]$, nel caso peggiore impiega lo stesso tempo del dizionario mediante lista
+\begin{align*}
+\alpha &= \frac{n}{m} \to \text{numero di elementi / chiavi memorizzate} \\[6pt]
+       &= \text{numero di elementi in ogni lista} \;
+          \begin{tikzpicture}[baseline=-0.5ex, >=Stealth]
+              \node (c) at (0, 0) {};
+              \node[anchor=west, font=\small] (gt) at (0.6, 0.35) {$> 1$};
+              \node[anchor=west, font=\small] (eq) at (0.6, 0) {$= 1$};
+              \node[anchor=west, font=\small] (lt) at (0.6, -0.35) {$< 1$};
+              \draw[->, thick] (c.east) -- (gt.west);
+              \draw[->, thick] (c.east) -- (eq.west);
+              \draw[->, thick] (c.east) -- (lt.west);
+          \end{tikzpicture} \\[6pt]
+       &= \text{SI CHIAMA FATTORE DI CARICO}
+\end{align*}
+
+Nel caso medio le presetazioni dipendono da come $h$ distribuisce mediamente le chiavi tra le $n$ celle
+
+\subsubsection{Cancellazione}
+Cancella $x$ dalla lista $T[h(x.key)]$, ha costo $O(1)$
+
+\newpage
+\section{Hashing uniforme semplice}
+\subsection{Proposizione}
+Assumiamo che qualsiasi elemento ha la stessa probabilità di essere "inviato" (tramite $h$) in una qualsasi delle $n$ celle indipendentemente dalle celle in cui sono stati inviati gli altri elementi.
+
+Ossia sia $X$ variabile aleatoria su $U$ $\forall j \in \{0, \dots, n-1\}$ si ha che $p(h(x) = j) = \frac{1}{m}$.
+
+Sotto questa ipotesi vale che se $n_j$ è la lunghezza della lista $T[j]$ allora $E[n_j] = \alpha = \frac{n}{m}$
+
+\subsection{Dimostrazione}
+Dato $j$ qualunque e siano $x_1, \dots, x_n$ gli elementi inseriti di chiavi $k_1, \dots, k_n$ definiamo la variabile aleatoria
+
+$$
+Z_{ij} = 
+\begin{cases}
+    1 & \text{se } h(k_1) = j \text{ (ha probabilità $\frac{1}{m}$)} \\
+    0 & 0 \text{ altrimenti}
+\end{cases}
+$$
+
+la lunghezza attesa di una qualunque lista $j \in \{0, \dots, n-1\}$ è $E[n_j] = E [\text{quante volte } Z_{ij} = 1] = E[\sum^{n}_{i=1} Z_{ij}] = \sum_{i=1}^{n} E[Z_{ij}] = n \cdot \frac{1}{n} = \frac{n}{m} = \alpha$ 
+
+\subsection{Proposizione sula tempo di ricerca}
+La ricerca con o senza successo richiede tempo $\theta(1 + \alpha)$
+
+\subsection{Dimostrazione (solo "senza successo")}
+Nell'ipotesi dell'hashing uniforme qualsiasi chiave $k$ non ancora memorizzata ha la stessa probabilità di essere associata ad una qualsiasi delle $n$ celle.
+
+Quindi il tempo medio di attesa per scoprire che la chiave NON è presente è dato dalla lunghezza di attesa di $T[h(k)]$ ossia $E[r_{h(k)}] = \alpha \to O(1 + \alpha)$
+
+section*{Note preliminari sulle Tabelle Hash}
+
+\noindent\textbf{Nota:} finch\'e $n = O(m)$, la tabella non si riempie troppo; abbiamo:
+\[
+\alpha = \frac{O(m)}{m} = O(1)
+\]
+
+\noindent\textbf{NOTA:} in caso di insuccesso, cio\`e quando la chiave $k$ non \`e stata memorizzata, occorre accedere alla lista $T[h(k)]$ per rendersene conto e scambiarla. La chiave $k$, se presente, si pu\`o trovare solo nella lista $T[h(k)]$.
+
+\newpage
+\section{Problema 1: Due interi con somma 0}
+
+Sia $A[0, \dots, n-1]$ un vettore di $n$ interi distinti, con:
+\[
+A[i] \in \left\{-\frac{m}{2}, \dots, \frac{m}{2} - 1\right\}
+\]
+Vi sono $m$ possibili interi: ``met\`a'' $> 0$ e ``met\`a'' $< 0$ (es.\ $m = 2^{32}$).
+
+\medskip
+\noindent\textbf{Problema:} determinare in $A$ due interi con somma $0$.
+
+\subsection{Soluzione 1}
+
+\begin{verbatim}
+for i = 0 to n-1
+    for j = 0 to n-1 con i != j
+        controlla se A[j] + A[i] = 0
+\end{verbatim}
+\noindent\textbf{Tempo:} $O(n^2)$.
+
+\subsection{Soluzione 2 (usa Hash Table)}
+
+L'insieme delle possibili chiavi \`e $\left\{-\frac{m}{2}, \dots, \frac{m}{2} - 1\right\}$; in un'implementazione si possono rimappare in $\{0, \dots, m-1\}$.
+
+I valori $A[0], \dots, A[n-1]$ sono le chiavi da memorizzare nella hash table. In tal modo, scegliendo $h$ tale che $h(k) = k$, stabilire se in $A$ vi sono due interi con somma $0$ \`e equivalente a stabilire se nella hash table sono state memorizzate due chiavi opposte.
+
+\begin{verbatim}
+for i = 0 to n-1
+    inserisci la chiave A[i] in T
+
+for i = 0 to n-1
+    se la chiave -A[i] e' presente    // cioe' T[-A[i]] != NIL
+        restituisci (A[i], -A[i])
+\end{verbatim}
+\noindent\textbf{Tempo:} $O(n)$.
+
+\subsubsection*{Con inserimento e ricerca unificate}
+
+\begin{verbatim}
+for i = 0 to n-1
+    se la chiave -A[i] e' presente
+        restituisci (A[i], -A[i])
+    inserisci la chiave A[i] in T
+\end{verbatim}
+\noindent\textbf{Tempo:} $O(n)$. In questo modo si possono risparmiare inserimenti.
+
+\newpage
+\section{Problema 2: Massimo numero di interi consecutivi}
+
+\noindent\textbf{PB:} determinare in $A$ il massimo numero di interi consecutivi.
+
+Assumiamo per semplicit\`a e senza perdita di generalit\`a che gli interi siano naturali, quindi $A[i] \in \{0, \dots, m-1\}$.
+
+\medskip
+\noindent\textbf{Esempio:} $A = [10, 50, 62, 9, 59, 8, 61, 60, 80, 3]$
+\begin{itemize}
+    \item $8, 9, 10 \rightarrow 3$ naturali consecutivi
+    \item $59, 60, 61, 62 \rightarrow \mathbf{4}$ naturali consecutivi (\`e il massimo)
+\end{itemize}
+
+\subsection{Soluzione 1}
+
+\begin{itemize}
+    \item Ordinare $A$ in ordine ascendente $\rightarrow [3, 8, 9, 10, 50, 59, 60, 61, 62, 80]$.
+    \item Scorrere l'array e contare la lunghezza delle sequenze consecutive, aggiornando la lunghezza massima.
+\end{itemize}
+\noindent\textbf{Tempo:} $O(n \log n) + O(n) \rightarrow O(n \log n)$.
+
+\subsection{Soluzione 2 (usa Hash Table $T$)}
+
+L'insieme delle chiavi \`e $\{0, \dots, m-1\}$. Come prima, i valori $A[0], \dots, A[n-1]$ sono le chiavi.
+
+\begin{verbatim}
+for i = 0 to n-1
+    inserisci A[i] in T
+
+max-l = 0
+num = A[i]
+se la chiave num - 1 non e' presente in T
+    // cioe' se num e' l'inizio di una sequenza di numeri consecutivi
+    corrente = num
+    l = 0
+    while corrente + 1 e' presente in T
+        corrente++
+        l++
+    if l > max-l
+        max-l = l
+\end{verbatim}
+
+Ogni numero viene visitato una sola volta perch\'e il \texttt{while} viene eseguito una sola volta per ciascuna sequenza di numeri consecutivi.
+
+\medskip
+\noindent\textbf{Tempo:} $O(n)$.

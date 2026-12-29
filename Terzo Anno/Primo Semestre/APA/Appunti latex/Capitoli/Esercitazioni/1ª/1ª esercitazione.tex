@@ -1,0 +1,345 @@
+\chapter{Varianti ed esercizi sulla Longest Common Subsequence (LCS)}
+
+\section{Heaviest Common Subsequence (HCS)}
+
+Il problema della \emph{Heaviest Common Subsequence} (HCS) generalizza il problema della \emph{Longest Common Subsequence} (LCS) associando un peso positivo a ciascun simbolo dell'alfabeto $\Sigma$.
+
+\subsection{Definizione del problema}
+\begin{itemize}
+    \item \textbf{Input:}
+    \begin{itemize}
+        \item Due sequenze $X = \langle x_1, x_2, \dots, x_m \rangle$ e $Y = \langle y_1, y_2, \dots, y_n \rangle$ su un alfabeto $\Sigma$;
+        \item Una funzione peso $w : \Sigma \rightarrow \mathbb{N}^{+}$.
+    \end{itemize}
+    \item \textbf{Output:} Una sequenza $Z = \langle z_1, z_2, \dots, z_k \rangle$ tale che:
+    \begin{itemize}
+        \item $Z$ è una sottosequenza comune di $X$ e $Y$;
+        \item Il peso totale
+        \[
+            W(Z) = \sum_{i=1}^{k} w(z_i)
+        \]
+        è massimo.
+    \end{itemize}
+    Indichiamo tale soluzione ottima con $Z = \mathrm{HCS}(X, Y)$.
+\end{itemize}
+
+\begin{itemize}
+    \item Tutte le sottosequenze comuni di $X$ e $Y$ costituiscono le \textbf{soluzioni ammissibili}.
+    \item Il peso totale $W(Z)$ è la \textbf{funzione obiettivo}.
+    \item $\mathrm{HCS}(X, Y)$ è la soluzione ammissibile con il massimo peso totale (il cui peso è il \textbf{valore ottimo}).
+    \item La coppia $(m, n)$ rappresenta la \textbf{dimensione del problema}.
+\end{itemize}
+
+\paragraph{Esempio.}
+Siano date le sequenze $X = \langle A, B, C, A \rangle$ e $Y = \langle A, C, A, B \rangle$ con funzione peso $w(A) = 3$, $w(B) = 10$, $w(C) = 4$. La sottosequenza comune di peso massimo è:
+\[
+    Z = \mathrm{HCS}(X, Y) = \langle A, B \rangle
+\]
+con peso totale $W(Z) = w(A) + w(B) = 3 + 10 = 13$.
+
+\subsection{Generico sottoproblema}
+Indichiamo con $X_i = \langle x_1, x_2, \dots, x_i \rangle$ il prefisso di lunghezza $i$ di $X$ e con $Y_j = \langle y_1, y_2, \dots, y_j \rangle$ il prefisso di lunghezza $j$ di $Y$.
+\begin{itemize}
+    \item \textbf{Generico sottoproblema di dimensione $(i, j)$:} trovare $Z_{ij} = \mathrm{HCS}(X_i, Y_j)$, con $i \in \{0, 1, \dots, m\}$ e $j \in \{0, 1, \dots, n\}$.
+    \item \textbf{Numero totale di sottoproblemi:} $(m + 1)(n + 1)$.
+    \item \textbf{Coefficiente $c_{ij}$ (valore ottimo del sottoproblema):} peso totale $W(Z_{ij})$.
+    \item \textbf{Problema principale:} sottoproblema di dimensione $(m, n)$, il cui valore ottimo è $c_{mn}$.
+\end{itemize}
+
+\subsection{Equazioni di ricorrenza}
+\begin{itemize}
+    \item \textbf{Casi base:} per $i = 0 \lor j = 0$,
+    \[
+        \mathrm{HCS}(X_i, Y_j) = \langle \rangle \quad \Longrightarrow \quad c_{ij} = 0.
+    \]
+    \item \textbf{Passo ricorsivo:} per $i > 0 \land j > 0$,
+    \begin{itemize}
+        \item se $x_i = y_j$:
+        \[
+            \mathrm{HCS}(X_i, Y_j) = \mathrm{HCS}(X_{i-1}, Y_{j-1}) + \langle x_i \rangle, \qquad c_{ij} = c_{i-1, j-1} + w(x_i);
+        \]
+        \item se $x_i \neq y_j$:
+        \[
+            \mathrm{HCS}(X_i, Y_j) = \mathrm{heaviest}\big(\mathrm{HCS}(X_{i-1}, Y_j), \, \mathrm{HCS}(X_i, Y_{j-1})\big), \qquad c_{ij} = \max(c_{i-1, j}, \, c_{i, j-1}).
+        \]
+    \end{itemize}
+\end{itemize}
+
+\subsection{Algoritmo bottom-up e ricostruzione}
+Si inizializza una matrice $C$ di dimensione $(m + 1) \times (n + 1)$ tale che $C[i, j] \equiv c_{ij}$. Al termine, $C[m, n]$ contiene il valore ottimo $c_{mn}$.
+
+\begin{algorithm}[H]
+\caption{Calcolo del peso ottimo della HCS (\textsc{HCS-Weight})}
+\begin{algorithmic}[1]
+\Procedure{HCS-Weight}{$X, Y, w$}
+    \State $C \gets$ matrice di $(m+1)$ righe e $(n+1)$ colonne
+    \For{$i = 0 \textbf{ to } m$}
+        \State $C[i, 0] = 0$
+    \EndFor
+    \For{$j = 0 \textbf{ to } n$}
+        \State $C[0, j] = 0$
+    \EndFor
+    \For{$i = 1 \textbf{ to } m$}
+        \For{$j = 1 \textbf{ to } n$}
+            \If{$x_i == y_j$}
+                \State $C[i, j] = C[i-1, j-1] + w(x_i)$
+            \Else
+                \State $C[i, j] = \max(C[i-1, j], \, C[i, j-1])$
+            \EndIf
+        \EndFor
+    \EndFor
+    \State \Return $C[m, n]$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Stampa di $\mathrm{HCS}(X_i, Y_j)$ (\textsc{Print-HCS})}
+\begin{algorithmic}[1]
+\Procedure{Print-HCS}{$C, X, Y, i, j$}
+    \If{$i == 0 \textbf{ or } j == 0$}
+        \State \Return
+    \EndIf
+    \If{$x_i == y_j$}
+        \State \Call{Print-HCS}{$C, X, Y, i-1, j-1$}
+        \State \textbf{stampa} $x_i$
+    \Else
+        \If{$C[i, j] == C[i-1, j]$}
+            \State \Call{Print-HCS}{$C, X, Y, i-1, j$}
+        \Else
+            \State \Call{Print-HCS}{$C, X, Y, i, j-1$}
+        \EndIf
+    \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\section{LCS con al massimo 3 elementi rossi}
+
+\subsection{Definizione del problema}
+Vogliamo determinare una sottosequenza comune di lunghezza massima tra due sequenze $X$ e $Y$ i cui elementi sono colorati, con il vincolo che la sottosequenza contenga al massimo $3$ elementi rossi (\texttt{red}).
+
+\begin{itemize}
+    \item \textbf{Input:}
+    \begin{itemize}
+        \item Due sequenze $X = \langle x_1, x_2, \dots, x_m \rangle$ e $Y = \langle y_1, y_2, \dots, y_n \rangle$ su un alfabeto $\Sigma$;
+        \item Una funzione di colorazione $col : \Sigma \rightarrow \{\text{red}, \text{black}\}$;
+        \item L'intero $3$ (numero massimo di elementi rossi ammessi).
+    \end{itemize}
+    \item \textbf{Output:} Una sequenza $Z = \langle z_1, z_2, \dots, z_k \rangle$ tale che $Z$ è sottosequenza comune di $X$ e $Y$, ha al massimo $3$ elementi rossi (\texttt{red}) e $k$ è massimo. Indichiamo tale soluzione con $Z = \mathrm{LCS}_3(X, Y)$.
+\end{itemize}
+
+\paragraph{Esempi.}
+\begin{itemize}
+    \item \textbf{Esempio 1:} per $X = \langle 3, 5, 9, 6, 4, 8, 12, 10, 5, 30, 7 \rangle$ e $Y = \langle 3, 2, 9, 6, 11, 8, 13, 30, 7 \rangle$, si ha $\mathrm{LCS}(X, Y) = \langle 3, 9, 6, 8, 30, 7 \rangle$ e $\mathrm{LCS}_3(X, Y) = \langle 3, 6, 8, 30, 7 \rangle$.
+    \item \textbf{Esempio 2:} per $X = \langle 3, 5, 9, 6, 4, 8, 12, 30 \rangle$ e $Y = \langle 4, 8, 12, 30, 3, 5, 9, 6 \rangle$, si ha $\mathrm{LCS}(X, Y) = \langle 3, 5, 9, 6 \rangle$ e $\mathrm{LCS}_3(X, Y) = \langle 4, 8, 12, 30 \rangle$.
+\end{itemize}
+
+\subsection{Generico sottoproblema}
+\begin{itemize}
+    \item \textbf{Generico sottoproblema di dimensione $(i, j, r)$:} trovare $\mathrm{LCS}_r(X_i, Y_j)$ con al massimo $r$ elementi \texttt{red}, dove $i \in \{0, 1, \dots, m\}$, $j \in \{0, 1, \dots, n\}$ e $r \in \{0, 1, 2, 3\}$.
+    \item \textbf{Numero totale di sottoproblemi:} $(m + 1)(n + 1)(3 + 1)$.
+    \item \textbf{Coefficiente $c_{ijr}$ (valore ottimo):} lunghezza di $\mathrm{LCS}_r(X_i, Y_j)$.
+    \item \textbf{Problema principale:} sottoproblema di dimensione $(m, n, 3)$, con valore ottimo $c_{mn3}$.
+\end{itemize}
+
+\subsection{Equazioni di ricorrenza}
+\begin{itemize}
+    \item \textbf{Casi base:} $\forall r \in \{0, 1, 2, 3\}$, $(i = 0 \lor j = 0)$,
+    \[
+        \mathrm{LCS}_r(X_i, Y_j) = \langle \rangle \quad \Longrightarrow \quad c_{ijr} = 0.
+    \]
+    \item \textbf{Passo ricorsivo:} per $i > 0 \land j > 0$, distinguiamo quattro casi:
+    \begin{enumerate}
+        \item $\forall r \in \{0, 1, 2, 3\}, \; x_i \neq y_j$:
+        \[
+            \mathrm{LCS}_r(X_i, Y_j) = \mathrm{longest}\big(\mathrm{LCS}_r(X_{i-1}, Y_j), \, \mathrm{LCS}_r(X_i, Y_{j-1})\big), \qquad c_{ijr} = \max(c_{i-1, j, r}, \, c_{i, j-1, r}).
+        \]
+        \item $\forall r \in \{0, 1, 2, 3\}, \; (x_i = y_j) \land (col(x_i) \neq \text{red})$:
+        \[
+            \mathrm{LCS}_r(X_i, Y_j) = \mathrm{LCS}_r(X_{i-1}, Y_{j-1}) + \langle x_i \rangle, \qquad c_{ijr} = c_{i-1, j-1, r} + 1.
+        \]
+        \item $(r = 0) \land (x_i = y_j) \land (col(x_i) = \text{red})$:
+        \[
+            \mathrm{LCS}_r(X_i, Y_j) = \mathrm{LCS}_r(X_{i-1}, Y_{j-1}), \qquad c_{ijr} = c_{i-1, j-1, r}.
+        \]
+        \item $(r > 0) \land (x_i = y_j) \land (col(x_i) = \text{red})$:
+        \[
+            \mathrm{LCS}_r(X_i, Y_j) = \mathrm{LCS}_{r-1}(X_{i-1}, Y_{j-1}) + \langle x_i \rangle, \qquad c_{ijr} = c_{i-1, j-1, r-1} + 1.
+        \]
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Algoritmo bottom-up e ricostruzione}
+Si inizializza una matrice tridimensionale $C$ di dimensione $(m + 1) \times (n + 1) \times (3 + 1)$ tale che $C[i, j, r] = c_{ijr}$. Il valore ottimo del problema principale è $C[m, n, 3]$.
+
+\begin{algorithm}[H]
+\caption{Calcolo della lunghezza ottima (\textsc{LCS-atmost-three-red-length})}
+\begin{algorithmic}[1]
+\Procedure{LCS-atmost-three-red-length}{$X, Y$}
+    \State $C \gets$ matrice di dimensione $(m+1) \times (n+1) \times (3+1)$
+    \State \Comment{Casi base}
+    \For{$r = 0 \textbf{ to } 3$}
+        \For{$i = 0 \textbf{ to } m$}
+            \State $C[i, 0, r] = 0$
+        \EndFor
+    \EndFor
+    \For{$r = 0 \textbf{ to } 3$}
+        \For{$j = 1 \textbf{ to } n$}
+            \State $C[0, j, r] = 0$
+        \EndFor
+    \EndFor
+    \State \Comment{Passo ricorsivo}
+    \For{$r = 0 \textbf{ to } 3$}
+        \For{$i = 1 \textbf{ to } m$}
+            \For{$j = 1 \textbf{ to } n$}
+                \If{$x_i \neq y_j$}
+                    \State $C[i, j, r] = \max(C[i-1, j, r], \, C[i, j-1, r])$
+                \Else
+                    \If{$col(x_i) \neq \text{red}$}
+                        \State $C[i, j, r] = C[i-1, j-1, r] + 1$
+                    \Else
+                        \If{$r == 0$}
+                            \State $C[i, j, r] = C[i-1, j-1, r]$
+                        \Else
+                            \State $C[i, j, r] = C[i-1, j-1, r-1] + 1$
+                        \EndIf
+                    \EndIf
+                \EndIf
+            \EndFor
+        \EndFor
+    \EndFor
+    \State \Return $C[m, n, 3]$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Ricostruzione di $\mathrm{LCS}_r(X_i, Y_j)$ (\textsc{Print-LCS-atmost-three-red})}
+\begin{algorithmic}[1]
+\Procedure{Print-LCS-atmost-three-red}{$C, X, Y, i, j, r$}
+    \If{$i == 0 \textbf{ or } j == 0$}
+        \State \Return
+    \EndIf
+    \If{$x_i \neq y_j$}
+        \If{$C[i, j, r] == C[i-1, j, r]$}
+            \State \Call{Print-LCS-atmost-three-red}{$C, X, Y, i-1, j, r$}
+        \Else
+            \State \Call{Print-LCS-atmost-three-red}{$C, X, Y, i, j-1, r$}
+        \EndIf
+    \Else
+        \If{$col(x_i) \neq \text{red}$}
+            \State \Call{Print-LCS-atmost-three-red}{$C, X, Y, i-1, j-1, r$}
+            \State \textbf{stampa} $x_i$
+        \Else
+            \If{$r == 0$}
+                \State \Call{Print-LCS-atmost-three-red}{$C, X, Y, i-1, j-1, r$}
+            \Else
+                \State \Call{Print-LCS-atmost-three-red}{$C, X, Y, i-1, j-1, r-1$}
+                \State \textbf{stampa} $x_i$
+            \EndIf
+        \EndIf
+    \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\section{Esercizio LCS: riempimento della matrice e ricostruzione}
+
+\subsection{Istanza ed equazioni di ricorrenza}
+Consideriamo la LCS classica tra due sequenze di lunghezza $m = 6$ e $n = 8$:
+\[
+    X = \langle 2, 10, 5, 3, 1, 12 \rangle, \qquad
+    Y = \langle 2, 5, 12, 2, 3, 12, 1, 30 \rangle.
+\]
+Le equazioni di ricorrenza per il coefficiente $c_{ij}$ sono:
+\begin{itemize}
+    \item \textbf{Casi base:} per $i = 0 \lor j = 0$, $\mathrm{LCS}(X_i, Y_j) = \langle \rangle$ e $c_{ij} = 0$.
+    \item \textbf{Passo ricorsivo:} per $i > 0 \land j > 0$,
+    \begin{itemize}
+        \item se $x_i = y_j$: $\mathrm{LCS}(X_i, Y_j) = \mathrm{LCS}(X_{i-1}, Y_{j-1}) + \langle x_i \rangle$ e $c_{ij} = c_{i-1, j-1} + 1$;
+        \item se $x_i \neq y_j$: $\mathrm{LCS}(X_i, Y_j) = \mathrm{longest}\big(\mathrm{LCS}(X_{i-1}, Y_j), \, \mathrm{LCS}(X_i, Y_{j-1})\big)$ e $c_{ij} = \max(c_{i-1, j}, \, c_{i, j-1})$.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Riempimento della matrice $C$}
+Inizializziamo la riga $i = 0$ e la colonna $j = 0$ a $0$. Procedendo riga per riga:
+\begin{itemize}
+    \item $c_{1,1}$: $x_1 = 2 = y_1 = 2 \implies c_{1,1} = c_{0,0} + 1 = 1$.
+    \item $c_{1,2}$: $x_1 = 2 \neq y_2 = 5 \implies c_{1,2} = \max(c_{0,2}, c_{1,1}) = 1$.
+    \item $c_{1,3}$: $x_1 = 2 \neq y_3 = 12 \implies c_{1,3} = \max(c_{0,3}, c_{1,2}) = 1$.
+    \item $c_{1,4}$: $x_1 = 2 = y_4 = 2 \implies c_{1,4} = c_{0,3} + 1 = 1$.
+    \item Completando la riga $1$, tutti i rimanenti valori $c_{1,5}, \dots, c_{1,8}$ valgono $1$.
+    \item $c_{2,1}$: $x_2 = 10 \neq y_1 = 2 \implies c_{2,1} = \max(c_{1,1}, c_{2,0}) = 1$.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|c|c|c|c|c|c|c|c|c}
+ & & $y_1=2$ & $y_2=5$ & $y_3=12$ & $y_4=2$ & $y_5=3$ & $y_6=12$ & $y_7=1$ & $y_8=30$ \\
+\hline
+ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\hline
+$x_1=2$ & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+\hline
+$x_2=10$ & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+\hline
+$x_3=5$ & 0 & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+\hline
+$x_4=3$ & 0 & 1 & 2 & 2 & 2 & 3 & 3 & 3 & 3 \\
+\hline
+$x_5=1$ & 0 & 1 & 2 & 2 & 2 & 3 & 3 & 4 & 4 \\
+\hline
+$x_6=12$ & 0 & 1 & 2 & 3 & 3 & 3 & 4 & 4 & 4 \\
+\end{tabular}
+\caption{Matrice $C$ dei coefficienti per $X$ e $Y$. Il valore ottimo è $c_{6,8} = 4$.}
+\end{table}
+
+\subsection{Ricostruzione della soluzione}
+Partendo dalla cella $(6, 8)$ con valore ottimo $c_{6,8} = 4$:
+\begin{enumerate}
+    \item \textbf{$(6, 8)$:} $x_6 \neq y_8$ e $c_{6,8} = c_{5,8} = c_{6,7} = 4$. Risaliamo a $(5, 8)$: $\mathrm{LCS}(X_6, Y_8) = \mathrm{LCS}(X_5, Y_8)$.
+    \item \textbf{$(5, 8)$:} $x_5 \neq y_8$ e $c_{5,8} = c_{5,7} = 4$: $\mathrm{LCS}(X_5, Y_8) = \mathrm{LCS}(X_5, Y_7)$.
+    \item \textbf{$(5, 7)$:} $x_5 = y_7 = 1 \implies c_{5,7} = c_{4,6} + 1$: $\mathrm{LCS}(X_5, Y_7) = \mathrm{LCS}(X_4, Y_6) + \langle x_5 \rangle$.
+    \item \textbf{$(4, 6)$:} $x_4 \neq y_6$ e $c_{4,6} = c_{4,5} = 3$: $\mathrm{LCS}(X_4, Y_6) = \mathrm{LCS}(X_4, Y_5)$.
+    \item \textbf{$(4, 5)$:} $x_4 = y_5 = 3 \implies c_{4,5} = c_{3,4} + 1$: $\mathrm{LCS}(X_4, Y_5) = \mathrm{LCS}(X_3, Y_4) + \langle x_4 \rangle$.
+    \item \textbf{$(3, 4)$:} $x_3 \neq y_4$ e $c_{3,4} = c_{3,3} = 2$: $\mathrm{LCS}(X_3, Y_4) = \mathrm{LCS}(X_3, Y_3)$.
+    \item \textbf{$(3, 3)$:} $x_3 \neq y_3$ e $c_{3,3} = c_{3,2} = 2$: $\mathrm{LCS}(X_3, Y_3) = \mathrm{LCS}(X_3, Y_2)$.
+    \item \textbf{$(3, 2)$:} $x_3 = y_2 = 5 \implies c_{3,2} = c_{2,1} + 1$: $\mathrm{LCS}(X_3, Y_2) = \mathrm{LCS}(X_2, Y_1) + \langle x_3 \rangle$.
+    \item \textbf{$(2, 1)$:} $x_2 \neq y_1$ e $c_{2,1} = c_{1,1} = 1$: $\mathrm{LCS}(X_2, Y_1) = \mathrm{LCS}(X_1, Y_1)$.
+    \item \textbf{$(1, 1)$:} $x_1 = y_1 = 2 \implies c_{1,1} = c_{0,0} + 1$: $\mathrm{LCS}(X_1, Y_1) = \mathrm{LCS}(X_0, Y_0) + \langle x_1 \rangle$.
+    \item \textbf{$(0, 0)$:} caso base, $c_{0,0} = 0$, quindi $\mathrm{LCS}(X_0, Y_0) = \langle \rangle$.
+\end{enumerate}
+
+La sottosequenza comune ricostruita è quindi:
+\[
+    \mathrm{LCS}(X_6, Y_8) = \langle x_1, x_3, x_4, x_5 \rangle = \langle 2, 5, 3, 1 \rangle.
+\]
+
+\paragraph{Osservazioni su terminazione e percorsi alternativi.}
+La ricostruzione termina quando si raggiunge una cella con $i = 0$ oppure $j = 0$. Poiché da $(6, 8)$ si ha $c_{6,8} = c_{5,8} = c_{6,7}$, esistono percorsi alternativi nella matrice: uno conduce ancora a $\langle 2, 5, 3, 1 \rangle$, mentre un altro (raggiungendo $x_6 = y_6 = 12$) porta alla \textbf{diversa soluzione ottima}:
+\[
+    \mathrm{LCS}(X_6, Y_8) = \langle 2, 5, 3, 12 \rangle.
+\]
+
+\subsection{Algoritmo di stampa di $\mathrm{LCS}(X_i, Y_j)$}
+\begin{algorithm}[H]
+\caption{Procedura ricorsiva \textsc{Print-LCS}}
+\begin{algorithmic}[1]
+\Procedure{Print-LCS}{$C, X, Y, i, j$}
+    \If{$i == 0 \textbf{ or } j == 0$}
+        \State \Return
+    \EndIf
+    \If{$x_i == y_j$}
+        \State \Call{Print-LCS}{$C, X, Y, i-1, j-1$}
+        \State \textbf{stampa} $x_i$
+    \Else
+        \If{$C[i, j] == C[i-1, j]$}
+            \State \Call{Print-LCS}{$C, X, Y, i-1, j$}
+        \Else
+            \State \Call{Print-LCS}{$C, X, Y, i, j-1$}
+        \EndIf
+    \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}

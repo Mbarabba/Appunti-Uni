@@ -1,1 +1,776 @@
 \chapter{Riduzioni}
+
+\section{Definizione informale di riduzione}
+
+$Q$ è riducibile a $Q'$ ($Q \le_{p} Q'$) se una qualunque istanza di $Q$ può essere ``facilmente'' trasformata in un'istanza di $Q'$ la cui soluzione fornisce una soluzione all'istanza di $Q$.
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.25cm,
+    every node/.style={inner sep=2pt, outer sep=0pt}
+  ]
+
+  % Parte sinistra: equazioni e testo
+  \node (eq1) {$ax + b = 0$};
+  \node[right=0.25cm of eq1] (arrow) {$\longrightarrow$};
+  \node[right=0.25cm of arrow] (eq2) {$0x^2 + ax + b = 0$};
+  \node[right=0.35cm of eq2] (risolvo) {risolvo};
+  \node[right=0.12cm of risolvo] (resto) {e ottengo soluzione};
+  \node[right=0.12cm of resto] (di) {di};
+
+  % Freccia corta interna: da "risolvo" verso "0x^2 + ax + b = 0"
+  \draw[-{Stealth[length=5pt]}, thick]
+    ([yshift=-3pt]risolvo.south)
+    to[out=205, in=-30]
+    ([xshift=-8pt, yshift=-3pt]eq2.south);
+
+  % Freccia lunga: da "di" verso "ax + b = 0"
+  \draw[-{Stealth[length=5pt]}, thick]
+    ([yshift=-3pt]di.south east)
+    to[out=198, in=-28]
+    ([yshift=-3pt]eq1.south);
+
+  % Linea verticale tratteggiata di separazione
+  \draw[dashed, thick]
+    ([xshift=0.4cm, yshift=0.6cm]di.north east)
+    --
+    ([xshift=0.4cm, yshift=-2.6cm]di.south east);
+
+  % Parte destra: blocco di testo esplicativo
+  \node[
+    anchor=north west,
+    text width=5.6cm,
+    align=left,
+    font=\fontsize{11pt}{17pt}\selectfont
+  ] at ([xshift=0.8cm, yshift=0.15cm]di.north east) {%
+    un problema di risoluzione di\\
+    un'equazione di I grado si\\
+    \underline{riduce} alla risoluzione di\\
+    un'equazione di II grado%
+  };
+
+\end{tikzpicture}
+\end{center}
+
+Se $Q \le_{p} Q'$, allora $Q$ non è più difficile di $Q'$.
+
+\section{Definizione formale di riduzione}
+
+\subsection{Definizione}
+
+{\large
+\[
+\underbrace{Q: I \to \{0,1\} \qquad Q' : I' \to \{0,1\}}_{\text{problemi di decisione}}
+\]
+}
+
+\begin{center}
+    $Q \le_{p} Q'$ se $\exists f : I \to I'$ calcolabile in tempo polinomiale tale che $\forall x \in I, \; Q(x) = 1 \iff Q'(f(x)) = 1$.
+\end{center}
+
+\subsection{Osservazione sulla decidibilità}
+Se $Q \le_{p} Q'$ e $Q'$ è decidibile, allora $Q$ è decidibile.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        >=Latex,
+        font=\small,
+        box/.style={
+            draw, 
+            thick, 
+            align=center, 
+            inner sep=6pt, 
+            minimum height=1.1cm
+        }
+    ]
+        % Nodi principali
+        \node (input) {$x \in I$};
+        
+        \node[box, right=0.8cm of input] (alg_f) {
+            \textsc{algoritmo}\\[-1pt]
+            \textsc{per $f$}
+        };
+        \node[above=1pt of alg_f, font=\scriptsize] {\textit{polinomiale}};
+        
+        \node[right=0.8cm of alg_f] (fx) {$f(x) \in I'$};
+        
+        \node[box, right=0.8cm of fx] (alg_q) {
+            \textsc{algoritmo che}\\[-1pt]
+            \textsc{decide $Q'$}
+        };
+
+        % Frecce orizzontali di flusso
+        \draw[->, thick] (input) -- (alg_f);
+        \draw[->, thick] (alg_f) -- (fx);
+        \draw[->, thick] (fx) -- (alg_q);
+
+        % Ramo SI / NO e conclusioni
+        \coordinate[right=0.6cm of alg_q] (fork);
+        \draw[thick] (alg_q.east) -- (fork);
+
+        \node[right=1.2cm of fork, yshift=0.55cm] (yes) {$Q'(f(x)) = 1 \implies Q(x) = 1$};
+        \node[right=1.2cm of fork, yshift=-0.55cm] (no)  {$Q'(f(x)) = 0 \implies Q(x) = 0$};
+
+        \draw[->, thick] (fork) -- node[above left=-2pt, font=\scriptsize\bfseries] {S\`I} (yes.west);
+        \draw[->, thick] (fork) -- node[below left=-2pt, font=\scriptsize\bfseries] {NO} (no.west);
+    \end{tikzpicture}
+    \caption{Schema della riduzione polinomiale $Q \le_p Q'$.}
+    \label{fig:riduzione-polinomiale}
+\end{figure}
+
+\subsection{Osservazione sull'appartenenza a $P$}
+{\large
+\begin{center}
+    Se $Q \le_{p} Q'$ e $Q' \in P$, allora $Q \in P$.
+\end{center}
+}
+
+\newpage
+\section{NP-Completezza}
+$Q$ è NP-Completo se:
+\begin{itemize}
+    \item $Q \in NP$;
+    \item $\forall Q' \in NP, \quad Q' \le_{p} Q \quad$ ($Q$ è NP-Difficile).
+\end{itemize}
+
+Se esiste $Q \in \underbrace{\text{NPC}}_{\{Q \text{ : } Q \text{ è NP-Completo}\}}$ con $Q \in P$, allora $P = NP$.
+
+\section{Teorema di Cook: $\text{SAT}$ è NP-Completo}
+Per il Teorema di Cook, $\text{SAT}$ è NP-Completo. Di conseguenza, per far vedere che un problema $Q$ è NP-Completo basta mostrare che:
+\begin{itemize}
+    \item $Q \in NP$;
+    \item $\text{SAT} \le_{p} Q$.
+\end{itemize}
+
+In tal modo, per transitività della riduzione polinomiale, avremo che $\forall Q' \in NP, \quad Q' \le_{p} \text{SAT} \le_{p} Q \implies Q' \le_{p} Q$.
+
+\section{Teorema: 3-CNF-SAT è NP-Completo}
+
+\subsection{Introduzione}
+
+Introduciamo il problema \textbf{3-CNF-SAT} e faremo vedere che è NP-Completo mostrando che:
+\begin{itemize}
+    \item $\text{3-CNF-SAT} \in NP$;
+    \item $\text{SAT} \le_{p} \text{3-CNF-SAT}$.
+\end{itemize}
+
+\subsection{Definizione}
+Sia $\Phi$ una formula booleana:
+\begin{itemize}
+    \item \textbf{Letterale:} occorrenza di una variabile o della sua negazione.
+    \item $\Phi$ è in \textbf{forma normale congiuntiva (CNF)} se è espressa come AND di clausole (sottoformule), ciascuna delle quali è l'OR di letterali.
+    \item $\Phi$ è in \textbf{forma normale 3-congiuntiva (3-CNF)} se ciascuna clausola ha esattamente 3 letterali distinti.
+\end{itemize}
+
+\subsubsection{Esempio}
+\[
+\begin{gathered}
+\Phi = \Big( (x_1 \lor \neg x_1 \lor \neg x_2) \land (x_3 \lor x_2 \lor x_4) \land \big( \underbracket{\overbracket{\neg x_1}^{\text{letterale}} \lor \neg x_3 \lor \neg x_4}_{\text{clausola}} \big) \Big) \\[1.5ex]
+\text{è in forma 3-CNF ed è soddisfatta da } x_1 = 1, \quad x_2 = 1, \quad x_3 = 0, \quad x_4 = 1.
+\end{gathered}
+\]
+
+\subsubsection{Problema $Q = \text{3-CNF-SAT}$, $Q : I \to \{0,1\}$}
+\[
+    I = \{\Phi \text{ in forma 3-CNF}\}
+\]
+$\forall \Phi \in I, \; Q(\Phi) = 1$ se e solo se $\Phi$ è soddisfacibile (cioè esiste un'assegnazione di verità che soddisfa $\Phi$).
+
+\newpage
+\subsection{Dimostrazione: $\text{3-CNF-SAT} \in NP$}
+\begin{enumerate}
+    \item Sia $\Phi \in I$ tale che $Q(\Phi)=1$ (cioè $\Phi$ è soddisfacibile).
+    \item Esiste un certificato $y$ costituito dall'assegnazione di verità che soddisfa $\Phi$.
+    \item L'algoritmo verificatore $A$ sostituisce alle variabili di $\Phi$ i corrispondenti valori presenti in $y$ e calcola il valore di verità di $\Phi$.\\
+    Tale compito è svolto in tempo polinomiale nella lunghezza di $\Phi$, inoltre $|y| = O(|\Phi|)$.
+\end{enumerate}
+
+% TODO: Aggiungere qui la dimostrazione SAT <=_p 3-CNF-SAT se prevista dagli appunti.
+
+\subsubsection{Generalizzazione}
+\begin{itemize}
+    \item $\Phi$ in forma normale $k$-congiuntiva ($k$-CNF).
+    \item Problema $k$-CNF-SAT.
+\end{itemize}
+
+\section{Cricca o Clique}
+
+\subsection{Definizione}
+Dato $G=(V,E)$ grafo non orientato, una \textbf{cricca} (o \emph{clique}) è un sottoinsieme di vertici $V' \subseteq V$ tale che ogni coppia di vertici distinti in $V'$ è collegata da un arco in $E$, ossia:
+\[
+\forall v, v' \in V' \text{ con } v \neq v', \quad (v, v') \in E.
+\]
+In altri termini, il sottografo indotto $(V', E_{V'})$ è un sottografo completo di $G$. La cardinalità $|V'|$ è detta \textbf{dimensione} della cricca.
+
+\subsubsection{Esempio}
+\begin{center}
+\begin{tikzpicture}[
+    v/.style={circle, fill=black, inner sep=0pt, minimum size=5.5pt},
+    thick,
+    x=1.1cm, y=1.1cm
+]
+
+    % ESEMPIO
+    \node[anchor=east, font=\bfseries] at (-0.3, 1) {ESEMPIO :};
+
+    % --- GRAFO 1: K_4 ---
+    \node[v] (a1) at (0, 1) {};
+    \node[v] (a2) at (1.2, 1) {};
+    \node[v] (a3) at (1.2, 0) {};
+    \node[v] (a4) at (0, 0) {};
+
+    \draw (a1) -- (a2) -- (a3) -- (a4) -- cycle;
+    \draw (a1) -- (a3);
+    \draw (a2) -- (a4);
+
+    % Separatore 1
+    \draw[dashed, thin] (1.8, 1.1) -- (1.8, -0.2);
+
+    % --- GRAFO 2: K_3 ---
+    \node[v] (b1) at (2.4, 1) {};
+    \node[v] (b2) at (3.6, 1) {};
+    \node[v] (b3) at (3.6, 0) {};
+
+    \draw (b1) -- (b2) -- (b3) -- cycle;
+
+    % Didascalia sotto K_4 e K_3
+    \node[anchor=north] at (1.8, -0.3) {grafi non orientati completi};
+
+    % Separatore 2
+    \draw[dashed, thin] (4.2, 1.1) -- (4.2, -0.8);
+
+    % --- GRAFO 3: Grafo con cricca di dimensione 4 ---
+    \node[v] (c1) at (4.8, 1) {};
+    \node[v] (c2) at (6.0, 1) {};
+    \node[v] (c3) at (6.0, 0) {};
+    \node[v] (c4) at (4.8, 0) {};
+
+    \node[v] (c5) at (7.2, 1.5) {};
+    \node[v] (c6) at (7.2, 1) {};
+    \node[v] (c7) at (7.2, 0) {};
+
+    % Connessioni cricca K_4
+    \draw (c1) -- (c2) -- (c3) -- (c4) -- cycle;
+    \draw (c1) -- (c3);
+    \draw (c2) -- (c4);
+
+    % Nodi aggiuntivi
+    \draw (c2) -- (c5);
+    \draw (c2) -- (c6);
+    \draw (c6) -- (c7);
+
+    % Testo a destra
+    \node[anchor=west, align=left] at (8.0, 0.6) {
+        grafo non orientato \\
+        che contiene una \textbf{CRICCA} di \\
+        dimensione 4 (ma \textbf{NON} \`e una \textbf{CRICCA})
+    };
+
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\subsection{Dimostrazione: $\text{CLIQUE}$ è NP-Completo}
+
+% TODO: Inserire qui la definizione del problema di decisione CLIQUE e il punto "1 - CLIQUE \in NP".
+
+\subsubsection{2 - Dimostriamo che $\text{3-CNF-SAT} \le_p \text{CLIQUE}$}
+
+\begin{center}
+    (Poiché $\text{3-CNF-SAT}$ è NP-Completo e $\text{3-CNF-SAT} \le_p \text{CLIQUE}$, unitamente a $\text{CLIQUE} \in NP$, si conclude che anche $\text{CLIQUE}$ è NP-Completo.)
+\end{center}
+
+Occorre mostrare che $\exists f : I \to I'$ calcolabile in tempo polinomiale (dove $I$ e $I'$ sono rispettivamente gli insiemi delle istanze di $\text{3-CNF-SAT}$ e $\text{CLIQUE}$) tale che:
+\[
+    \forall \Phi \in I, \quad \underbrace{\text{3-CNF-SAT}(\Phi) = 1}_{\substack{\downarrow \\ \Phi \text{ è soddisfacibile}}}
+    \iff
+    \underbrace{\text{CLIQUE}(f(\Phi)) = 1}_{\substack{\downarrow \\ \text{In } G \text{ c'è una cricca} \\ V' \text{ con } |V'| = k}}
+\]
+
+Sia $\Phi = C_1 \land C_2 \land \dots \land C_k$ una formula booleana in 3-CNF con $k$ clausole, dove ogni clausola contiene esattamente 3 letterali distinti: $C_r = (l_1^r \lor l_2^r \lor l_3^r)$ per $r \in \{1, \dots, k\}$. Definiamo $f(\Phi) = (G, k)$ come segue:
+
+\begin{enumerate}
+    \item \textbf{Parametro $k$:} la dimensione della cricca richiesta è esattamente pari al numero di clausole di $\Phi$.
+    
+    \item \textbf{Insieme dei vertici $V$:} per ogni clausola $C_r = (l_1^r \lor l_2^r \lor l_3^r)$, introduciamo nel grafo una tripla di vertici $v_1^r, v_2^r, v_3^r$ corrispondenti ai suoi tre letterali:
+    \[
+        V = \{ v_i^r \mid r \in \{1, \dots, k\}, \; i \in \{1, 2, 3\} \} \quad \text{con } |V| = 3k.
+    \]
+    
+    \item \textbf{Insieme degli archi $E$:} colleghiamo due vertici $v_i^r$ e $v_j^s$ con un arco se e solo se valgono entrambe le seguenti condizioni:
+    \begin{itemize}
+        \item appartengono a triple (clausole) distinte, cioè $r \neq s$;
+        \item i letterali corrispondenti sono tra loro consistenti (non sono l'uno la negazione dell'altro, ossia $l_i^r \neq \neg l_j^s$).
+    \end{itemize}
+\end{enumerate}
+
+In sintesi:
+\[
+    E = \left\{ (v_i^r, v_j^s) \;\middle|\; r \neq s \;\land\; l_i^r \neq \neg l_j^s \right\}.
+\]
+
+Il grafo $G$ può essere calcolato a partire da $\Phi$ in tempo polinomiale nella dimensione di $\Phi$ (occorre riempire una matrice di adiacenza $3k \times 3k$ con $0$ e $1$).
+
+\begin{center}
+\[
+\Phi = (x_1 \lor \neg x_2 \lor \neg x_3) \land (\neg x_1 \lor x_2 \lor x_3) \land (x_1 \lor x_2 \lor x_3)
+\]
+
+\vspace{0.5cm}
+
+\begin{tikzpicture}[
+    vertex/.style={circle, draw=black, thick, minimum size=9mm, inner sep=0pt, font=\small},
+    edge/.style={thick, draw=black}
+]
+
+    % --- Clausola C1 (in alto, orizzontale) ---
+    \node[vertex, fill=yellow!25] (c1_1) at (3.5, 3.5) {$x_1$};
+    \node[vertex, fill=orange!25] (c1_2) at (6, 3.5) {$\neg x_2$};
+    \node[vertex, fill=red!25]    (c1_3) at (8.5, 3.5) {$\neg x_3$};
+    \node[above=0.4cm of c1_2] {$C_1 = x_1 \lor \neg x_2 \lor \neg x_3$};
+
+    % --- Clausola C2 (a sinistra, verticale) ---
+    \node[vertex, fill=magenta!20] (c2_1) at (1.5, 2) {$\neg x_1$};
+    \node[vertex, fill=violet!20]  (c2_2) at (1.5, 0) {$x_2$};
+    \node[vertex, fill=blue!20]    (c2_3) at (1.5, -2) {$x_3$};
+    \node[left=0.6cm of c2_2] {$C_2 = \neg x_1 \lor x_2 \lor x_3$};
+
+    % --- Clausola C3 (a destra, verticale) ---
+    \node[vertex, fill=cyan!25]   (c3_1) at (10.5, 2) {$x_1$};
+    \node[vertex, fill=teal!25]   (c3_2) at (10.5, 0) {$x_2$};
+    \node[vertex, fill=green!25]  (c3_3) at (10.5, -2) {$x_3$};
+    \node[right=0.6cm of c3_2] {$C_3 = x_1 \lor x_2 \lor x_3$};
+
+    % --- ARCHI TRA C1 E C2 ---
+    \draw[edge] (c1_1) -- (c2_2);
+    \draw[edge] (c1_1) -- (c2_3);
+    \draw[edge] (c1_2) -- (c2_1);
+    \draw[edge] (c1_2) -- (c2_3);
+    \draw[edge] (c1_3) -- (c2_1);
+    \draw[edge] (c1_3) -- (c2_2);
+
+    % --- ARCHI TRA C1 E C3 ---
+    \draw[edge] (c1_1) -- (c3_1);
+    \draw[edge] (c1_1) -- (c3_2);
+    \draw[edge] (c1_1) -- (c3_3);
+    \draw[edge] (c1_2) -- (c3_1);
+    \draw[edge] (c1_2) -- (c3_3);
+    \draw[edge] (c1_3) -- (c3_1);
+    \draw[edge] (c1_3) -- (c3_2);
+
+    % --- ARCHI TRA C2 E C3 ---
+    \draw[edge] (c2_1) -- (c3_2);
+    \draw[edge] (c2_1) -- (c3_3);
+    \draw[edge] (c2_2) -- (c3_1);
+    \draw[edge] (c2_2) -- (c3_2);
+    \draw[edge] (c2_2) -- (c3_3);
+    \draw[edge] (c2_3) -- (c3_1);
+    \draw[edge] (c2_3) -- (c3_2);
+    \draw[edge] (c2_3) -- (c3_3);
+
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{3 - Dimostriamo che $\Phi$ è soddisfacibile $\iff G$ ha una cricca di dimensione $k$}
+
+{\LARGE
+\[
+\implies
+\]
+}
+
+Sia $\Phi$ soddisfacibile; allora $\forall r \in \{1, \dots, k\}$ la clausola $C_r$ contiene almeno un letterale $l_i^r$ a cui è assegnato il valore $1$, associato al vertice $v_i^r$.
+
+Per ogni $r = 1, \dots, k$, selezioniamo un vertice $v_i^r$ associato a un letterale di $C_r$ con valore $1$; otteniamo così un insieme $V'$ di $k$ vertici.
+
+Mostriamo che $V'$ è una cricca. Bisogna far vedere che $\forall v, v' \in V'$ con $v \neq v'$ si ha $(v, v') \in E$.
+
+Scelti $v, v' \in V'$ con $v \neq v'$, necessariamente $v = v_i^r$ e $v' = v_j^s$ con $r \neq s$ (avendo scelto un solo vertice per ogni tripla). Inoltre ai corrispondenti letterali $l_i^r$ e $l_j^s$ è assegnato il valore $1$ dall'assegnazione di verità per $\Phi$: pertanto $l_i^r$ non è la negazione di $l_j^s$. Ne segue che $(v_i^r, v_j^s) \in E$, ossia $(v, v') \in E$. Allora $V'$ è una cricca di dimensione $k$, quindi $\text{CLIQUE}(G, k) = 1$.
+
+{\LARGE
+\[
+\impliedby
+\]
+}
+
+Supponiamo ora che $\text{CLIQUE}(G, k) = 1$, ossia che $G$ abbia una cricca $V'$ di dimensione $k$.
+
+\begin{itemize}
+    \item Nessun arco in $G$ collega vertici della stessa tripla; quindi $V'$ contiene esattamente un vertice per ogni tripla (poiché $V'$ ha $k$ vertici e ci sono $k$ triple).
+    \item Possiamo assegnare valore $1$ a ogni letterale $l_i^r$ tale che $v_i^r \in V'$ senza temere di assegnare $1$ sia a un letterale sia alla sua negazione (infatti $G$ non contiene archi che collegano vertici a cui corrispondono un letterale e la sua negazione).
+    \item Pertanto ogni clausola di $\Phi$ è soddisfatta (a ogni variabile che non corrisponde ad alcun vertice nella cricca si può assegnare un valore arbitrario), quindi $\Phi$ è soddisfacibile.
+\end{itemize}
+
+\section{Copertura di vertici di un grafo non orientato}
+
+\subsection{Definizione}
+Sia $G = (V, E)$ un grafo non orientato.
+
+Una \textbf{copertura di vertici} (\emph{vertex cover}) di $G$ è un sottoinsieme $V' \subseteq V$ tale che $\forall (u, v) \in E$ si ha $u \in V'$ oppure $v \in V'$ (o entrambi). Ciascun vertice ``copre'' i suoi archi incidenti e una copertura di $G$ è un insieme di vertici che ``copre'' tutti gli archi.
+
+La cardinalità $|V'|$ è detta \textbf{dimensione} della copertura $V'$.
+
+\subsubsection{Esempio}
+\begin{center}
+\begin{tikzpicture}[
+    vertex/.style={circle, draw=black, very thick, minimum size=7mm, inner sep=0pt, font=\small},
+    edge z/.style={draw=magenta!65, very thick},
+    edge w/.style={draw=blue!55, very thick}
+]
+
+    % --- Nodi del Grafo ---
+    \node[vertex, fill=magenta!25] (z) at (0, 0) {$z$};
+    \node[vertex]                  (u) at (1.5, 1) {$u$};
+    \node[vertex]                  (y) at (1.5, -1) {$y$};
+    \node[vertex]                  (v) at (3.8, 1) {$v$};
+    \node[vertex]                  (x) at (3.8, -1) {$x$};
+    \node[vertex, fill=blue!25]    (w) at (5.3, 0) {$w$};
+
+    % --- Archi coperti da z (rosa) ---
+    \draw[edge z] (z) -- (v);
+    \draw[edge z] (z) -- (y);
+
+    % --- Archi coperti da w (blu) ---
+    \draw[edge w] (w) -- (u);
+    \draw[edge w] (w) -- (v);
+    \draw[edge w] (w) -- (x);
+
+    % --- Legenda a destra ---
+    \node[anchor=west] at (6.3, 0.3) {
+        \tcbox[on line, boxsep=1pt, left=3pt, right=3pt, top=1pt, bottom=1pt,
+               arc=4pt, colback=magenta!20, colframe=magenta!20]{\textbf{$z$ copre}}
+        \quad \textcolor{magenta!75}{$(z, v)$ e $(z, y)$}
+    };
+
+    \node[anchor=west] at (6.3, -0.4) {
+        \tcbox[on line, boxsep=1pt, left=3pt, right=3pt, top=1pt, bottom=1pt,
+               arc=4pt, colback=blue!20, colframe=blue!20]{\textbf{$w$ copre}}
+        \quad \textcolor{blue!65}{$(w, u)$, $(w, v)$ e $(w, x)$}
+    };
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Vertex Cover}
+
+\begin{gather*}
+    I = \{(G, k) \text{ con } G \text{ grafo non orientato e } k \in \mathbb{N} \text{ con } 1 \le k \le |V|\} \\
+    S = \{0, 1\} \\
+    \forall (G, k) \in I, \quad \text{Vertex-Cover}(G, k) = 1 \iff \exists \text{ una copertura di } G \text{ di dimensione } k
+\end{gather*}
+
+Faremo vedere che $\text{Vertex-Cover}$ è NP-Completo.
+
+\subsection{Definizione: Complemento di un grafo non orientato}
+
+Il complemento di $G = (V, E)$ è il grafo $\overline{G} = (V, \overline{E})$, dove:
+\[
+\overline{E} = \{(u, v) : u, v \in V, \; u \neq v \text{ e } (u, v) \notin E\}.
+\]
+
+\subsubsection{Esempio}
+\begin{center}
+\begin{tikzpicture}[
+    vertex/.style={circle, draw=black, thick, minimum size=7mm, inner sep=0pt, font=\small\bfseries},
+    edge/.style={thick, draw=black}
+]
+
+    % ==========================================
+    % PARTE SINISTRA: GRAFO G
+    % ==========================================
+    % Etichette di sinistra
+    \node[anchor=east, font=\small] at (0.9, 1.4) {$G = (V, E)$};
+
+    % Vertici di G
+    \node[vertex] (a) at (1.5, 1.5) {$a$};
+    \node[vertex] (b) at (3.4, 1.5) {$b$};
+    \node[vertex] (c) at (4.8, 0.4) {$c$};
+    \node[vertex] (d) at (1.5, -0.7) {$d$};
+    \node[vertex] (e) at (3.4, -0.7) {$e$};
+
+    % Archi di G
+    \draw[edge] (a) -- (b);
+    \draw[edge] (a) -- (d);
+    \draw[edge] (a) -- (e);
+    \draw[edge] (b) -- (e);
+    \draw[edge] (b) -- (c);
+    \draw[edge] (d) -- (e);
+
+    % Testo esplicativo sotto G
+    \node[anchor=north, align=center, font=\small] at (1.8, -1.2) {
+        $G$ contiene una \textbf{CRICCA} $V' = \{a, b, e\}$ \\
+        di dimensione $k = 3$
+    };
+
+    % ==========================================
+    % LINEA DI SEPARAZIONE TRATTEGGIATA
+    % ==========================================
+    \draw[dashed, thick] (6.0, 1.8) -- (6.0, -2.1);
+
+    % ==========================================
+    % PARTE DESTRA: GRAFO G COMPLEMENTO
+    % ==========================================
+    % Etichetta G complemento
+    \node[anchor=east, font=\small] at (8.0, 1.4) {$\overline{G} = (V, \overline{E})$};
+
+    % Vertici di G complemento (stessa disposizione spaziale)
+    \node[vertex] (a_bar) at (8.5, 1.5) {$a$};
+    \node[vertex] (b_bar) at (10.4, 1.5) {$b$};
+    \node[vertex] (c_bar) at (11.8, 0.4) {$c$};
+    \node[vertex] (d_bar) at (8.5, -0.7) {$d$};
+    \node[vertex] (e_bar) at (10.4, -0.7) {$e$};
+
+    % Funzione di riduzione in alto a destra
+    \node[anchor=west, font=\small] at (12.4, 1.4) {
+        $f(G, 3) = \Big(\overline{G}, \underbrace{5 - 3}_{2}\Big)$
+    };
+
+    % Archi complementari (quelli assenti in G)
+    \draw[edge] (a_bar) -- (c_bar);
+    \draw[edge] (b_bar) -- (d_bar);
+    \draw[edge] (c_bar) -- (d_bar);
+    \draw[edge] (c_bar) -- (e_bar);
+    \draw[edge] (d_bar) -- (e_bar);
+
+    % Testo esplicativo sotto G complemento
+    \node[anchor=north, align=center, font=\small] at (10.0, -1.2) {
+        $\overline{G}$ ha una copertura di vertici di $\overline{G}$ \\
+        che è $V \setminus V' = \{d, c\}$ e che ha dimensione $2$
+    };
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Dimostrazione: Vertex Cover è NP-Completo}
+
+\subsubsection{1 - Mostriamo che Set-Cover$\in$NP}
+Sia $(S,K) \in I$ tale che Set-Cover$(S,K) = 1$ quindi esiste $C \subseteq S$ con $|C| \leq k$ tale che $\bigcup_{S_i \in C} S_i = U$
+
+Il certificato sarò proprio $y = C$
+
+L'algoritmo $A$ verifica controlla che:
+\begin{itemize}
+    \item $|C| \leq k$
+    \item $\bigcup_[S_i \in C] S_i = U$
+\end{itemize}
+
+La verifica avviene in tempo polinomile in $n$ dove $n = |(S,k)|$ inoltre $|y| = |C| = O(n)$
+
+
+\subsubsection{2 - Mostriamo che VERTEX-COVER $\le_p$ SET-COVER}
+
+% ============================================================
+% PARTE 1: DIMOSTRAZIONE VERTEX-COVER(G, k) = 1 <=> SET-COVER(f(G, k)) = 1
+% ============================================================
+
+Sia $(G, k) \in I$ e $f(G, k) = (\mathcal{S}, k)$ definita come sopra.
+
+\medskip
+\noindent
+\tcbox[on line, boxsep=1pt, left=3pt, right=3pt, top=1pt, bottom=1pt,
+       arc=4pt, colback=magenta!20, colframe=magenta!20]{$\implies$}
+Se $\text{VERTEX-COVER}(G, k) = 1$, sia $V' \subseteq V$ una copertura di vertici di $G$ con $|V'| = k$.
+
+Sia $\mathcal{C} = \{S_v : v \in V'\}$. Banalmente $|\mathcal{C}| = k$.
+
+Inoltre:
+\[
+\bigcup_{S_v \in \mathcal{C}} S_v = \bigcup_{v \in V'} S_v = E \quad (= U).
+\]
+Infatti $\forall e = (u, w) \in E$ si ha che $u \in V' \lor w \in V'$, e quindi $e \in S_v$ per almeno un $v \in V'$ ($v = u \lor v = w$), da cui $e \in \bigcup_{v \in V'} S_v$. Pertanto $E \subseteq \bigcup_{v \in V'} S_v$.
+
+Vale ovviamente anche che $\bigcup_{v \in V'} S_v \subseteq E$, quindi $\bigcup_{v \in V'} S_v = E$.
+
+\medskip
+\noindent
+\tcbox[on line, boxsep=1pt, left=3pt, right=3pt, top=1pt, bottom=1pt,
+       arc=4pt, colback=magenta!20, colframe=magenta!20]{$\impliedby$}
+Se $\text{SET-COVER}\!\left(\overbrace{f(G, k)}^{(\mathcal{S}, k)}\right) = 1$, sia $\mathcal{C} \subseteq \mathcal{S}$ con $\mathcal{C} = \{S_{v_1}, \dots, S_{v_t}\}$ e $t \le k$ tale che:
+\[
+\bigcup_{i=1}^{t} S_{v_i} = E.
+\]
+Questo significa che ogni arco appartiene almeno a un $S_{v_i}$ e quindi è incidente in almeno un $v_i$, ossia è coperto da almeno un $v_i$. Pertanto $V' = \{v_1, \dots, v_t\}$ è una copertura di vertici di $G$ con $t \le k$.
+
+Per ottenere una copertura di dimensione $k$ basta estendere $V'$ aggiungendo $k - t$ vertici non ancora presenti in $V'$ e scelti da $V$ arbitrariamente (si otterrà ancora una copertura di vertici di $G$).
+
+\bigskip
+% ============================================================
+% PARTE 2: ESEMPIO DI RIDUZIONE VERTEX-COVER -> SET-COVER
+% ============================================================
+
+\noindent
+$\text{VERTEX-COVER}(G, 2) = 1$ \\
+$V' = \{z, w\}$ è la copertura di vertici.
+
+\begin{center}
+\begin{tikzpicture}[
+    vertex/.style={circle, draw=black, thick, minimum size=6.5mm, inner sep=0pt, font=\small},
+    edge z/.style={draw=magenta!65, thick},
+    edge w/.style={draw=blue!55, thick}
+]
+
+    % --- GRAFO G (a sinistra) ---
+    \node[anchor=east, font=\small] at (-0.7, 0) {$G :$};
+
+    \node[vertex, fill=magenta!25] (z) at (0, 0) {$z$};
+    \node[vertex]                  (u) at (1.2, 0.9) {$u$};
+    \node[vertex]                  (y) at (1.2, -0.9) {$y$};
+    \node[vertex]                  (v) at (3.0, 0.9) {$v$};
+    \node[vertex]                  (x) at (3.0, -0.9) {$x$};
+    \node[vertex, fill=blue!25]    (w) at (4.2, 0) {$w$};
+
+    % Archi coperti da z (viola/magenta)
+    \draw[edge z] (z) -- (v);
+    \draw[edge z] (z) -- (y);
+
+    % Archi coperti da w (blu)
+    \draw[edge w] (w) -- (u);
+    \draw[edge w] (w) -- (v);
+    \draw[edge w] (w) -- (x);
+
+    % --- DEFINIZIONE DI f(G, 2) SOTTO AL GRAFO ---
+    \node[anchor=west, font=\small] (fg) at (-1.1, -2.0) {
+        $f(G, 2) = (\mathcal{S}, 2) \quad \text{dove} \quad \mathcal{S} = \{S_t : t \in V\}$
+    };
+    \node[anchor=west, font=\small] (st) at (1.5, -2.65) {
+        $S_t = \{(t', t) \in E : t' \in V \text{ e } t' \neq t\}$
+    };
+
+    % --- PARENTESI GRAFFA ED ELENCO DEGLI S_t (a destra) ---
+    \draw[thick, decorate, decoration={brace, amplitude=7pt}]
+        (6.5, -1.75) -- (6.5, 1.75)
+        coordinate[midway, xshift=-9pt] (brace_tip);
+
+    \node[anchor=west, font=\small] at (6.7,  1.50) {\makebox[1.25cm][l]{$t = u$} $S_u = \{(u, w)\}$};
+    \node[anchor=west, font=\small, fill=magenta!20, rounded corners=3pt, inner sep=2.5pt]
+                                    at (6.65, 0.90) {\makebox[1.25cm][l]{$t = z$} $S_z = \{(z, v), (z, y)\}$};
+    \node[anchor=west, font=\small] at (6.7,  0.30) {\makebox[1.25cm][l]{$t = v$} $S_v = \{(v, z), (v, w)\}$};
+    \node[anchor=west, font=\small, fill=blue!20, rounded corners=3pt, inner sep=2.5pt]
+                                    at (6.65,-0.30) {\makebox[1.25cm][l]{$t = w$} $S_w = \{(w, u), (w, v), (w, x)\}$};
+    \node[anchor=west, font=\small] at (6.7, -0.90) {\makebox[1.25cm][l]{$t = y$} $S_y = \{(y, z)\}$};
+    \node[anchor=west, font=\small] at (6.7, -1.50) {\makebox[1.25cm][l]{$t = x$} $S_x = \{(x, w)\}$};
+
+    % Freccia curva da S_t verso la parentesi graffa
+    \draw[-{Stealth[length=5pt]}, thick]
+        ([xshift=3pt]st.east)
+        to[out=0, in=180]
+        (brace_tip);
+
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Si ha che $\text{SET-COVER}(\mathcal{S}, 2) = 1$, dove $U = E$.
+
+\noindent
+Infatti con
+\begin{tikzpicture}[baseline=(c.base), inner sep=0pt]
+    \node (c) {$\mathcal{C} = \{S$};
+    \node[anchor=base west, yshift=-2.5pt, font=\scriptsize] (z) at (c.base east) {$z$};
+    \node[anchor=base west] (mid) at ([yshift=2.5pt]z.base east) {$,\, S$};
+    \node[anchor=base west, yshift=-2.5pt, font=\scriptsize] (w) at (mid.base east) {$w$};
+    \node[anchor=base west] (end) at ([yshift=2.5pt]w.base east) {$\} \subseteq \mathcal{S}$};
+    \node[below=9pt of mid, font=\scriptsize] (inv) {$\in V'$};
+    \draw[-{Stealth[length=3.5pt]}, thin] ([yshift=-1pt]z.south) -- (inv.north west);
+    \draw[-{Stealth[length=3.5pt]}, thin] ([yshift=-1pt]w.south) -- (inv.north east);
+\end{tikzpicture}
+si ha che:
+\[
+\bigcup_{S \in \mathcal{C}} S = S_z \cup S_w = E.
+\]
+
+\bigskip
+\noindent\rule{\textwidth}{0.6pt}
+\bigskip
+
+% ============================================================
+% PARTE 3: CONSEGUENZE DELL'NP-COMPLETEZZA E RIDUZIONI NON POLINOMIALI
+% ============================================================
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    box/.style={
+        draw=black,
+        thick,
+        fill=magenta!20,
+        align=center,
+        inner sep=4pt,
+        minimum height=0.85cm,
+        font=\footnotesize
+    }
+]
+    % --- TESTO A SINISTRA ---
+    \node[anchor=north west, align=left] (left_txt) at (0, 0.55) {
+        Se esiste $Q \in \text{NPC}$ con $Q \in P \implies P = NP$ \\[4pt]
+        Sia $Q \in \text{NPC}$, quindi $\forall Q' \in NP, \quad Q' \le_p Q$ \\[4pt]
+        Sia $Q' \in NP$
+    };
+
+    % --- SEPARATORE VERTICALE ---
+    \draw[thick] (6.15, 0.65) -- (6.15, -1.25);
+
+    % --- SCHEMA A BLOCCHI A DESTRA ---
+    \node (in) at (6.8, 0) {$x \in I'$};
+    \node[box, right=0.38cm of in] (fbox) {algo\\[-2pt]per\\[-2pt]$f$};
+    \node[right=0.38cm of fbox] (fx) {$f(x) \in I$};
+    \node[box, right=0.38cm of fx] (qbox) {algo\\[-2pt]decide\\[-2pt]$Q$};
+    \node[right=0.38cm of qbox] (out) {$Q(f(x))$};
+
+    \draw[->, thick] (in) -- (fbox);
+    \draw[->, thick] (fbox) -- (fx);
+    \draw[->, thick] (fx) -- (qbox);
+    \draw[->, thick] (qbox) -- (out);
+
+    % Annotazioni con frecce curve sotto i due blocchi
+    \node[below=0.35cm of fbox, xshift=0.35cm, align=left, font=\scriptsize] (note_f) {
+        è polinomiale\\[-1pt]
+        per definizione\\[-1pt]
+        di riduzione
+    };
+    \draw[->, thick]
+        ([xshift=-4pt]fbox.south)
+        to[out=-135, in=180]
+        ([yshift=4pt]note_f.west);
+
+    \node[below=0.35cm of qbox, xshift=0.35cm, align=left, font=\scriptsize] (note_q) {
+        è polinomiale\\[-1pt]
+        se $Q \in P$
+    };
+    \draw[->, thick]
+        ([xshift=-4pt]qbox.south)
+        to[out=-135, in=180]
+        ([yshift=2pt]note_q.west);
+
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Si ha quindi un algoritmo polinomiale che decide $Q' \longrightarrow \text{pertanto } Q' \in P$.
+
+\bigskip
+\noindent
+\textbf{E se non si richiede che la riduzione sia per forza polinomiale?}
+
+\medskip
+\noindent
+Se $\overline{Q}$ è decidibile (e non banale), allora $\forall Q \in NP, \; Q \le \overline{Q}$, cioè $\overline{Q}$ è NP-Hard.
+
+Infatti, definiamo $f : I \to \overline{I}$ come segue: siano $y_0, y_1 \in \overline{I}$ tali che $\overline{Q}(y_0) = 0$ e $\overline{Q}(y_1) = 1$; allora:
+\[
+\forall x \in I, \qquad
+f(x) =
+\begin{cases}
+    y_1 & \text{se } Q(x) = 1 \\
+    y_0 & \text{se } Q(x) = 0
+\end{cases}
+\]
+Vale che $Q(x) = 1 \iff \overline{Q}(f(x)) = 1$. Pertanto, se $\overline{Q} \in NP \implies \overline{Q} \in \text{NPC}$.
+
+In questo modo:
+\begin{itemize}
+    \item la nozione di \textbf{NP-Hardness} perde valore;
+    \item si avrebbe $NP = \text{NPC}$ e quindi anche un qualunque problema (non banale) in $P$ diventerebbe $\text{NPC}$.
+\end{itemize}

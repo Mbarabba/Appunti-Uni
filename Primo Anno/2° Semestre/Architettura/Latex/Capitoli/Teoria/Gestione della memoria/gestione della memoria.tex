@@ -1,0 +1,901 @@
+\usetikzlibrary{arrows.meta, shapes.callouts, positioning}
+\usetikzlibrary{arrows.meta, shapes.geometric, fit}
+\usetikzlibrary{arrows.meta, shapes.gates.logic.US, shapes.misc, calc, positioning}
+\usetikzlibrary{arrows.meta, shadows}
+\definecolor{memblue}{RGB}{45, 65, 210}
+\definecolor{memred}{RGB}{225, 50, 20}
+\definecolor{memgreen}{RGB}{20, 145, 25}
+\definecolor{memorange}{RGB}{235, 145, 15}
+\definecolor{highlightmagenta}{RGB}{240, 20, 220}
+\definecolor{cacheteal}{RGB}{15, 110, 110}
+\definecolor{cachetealdark}{RGB}{8, 65, 65}
+\definecolor{cacheteallight}{RGB}{65, 160, 160}
+\definecolor{taggray}{RGB}{205, 205, 205}
+\definecolor{taggraydark}{RGB}{130, 130, 130}
+\definecolor{memgreen}{RGB}{10, 115, 10}
+\definecolor{memgreendark}{RGB}{5, 65, 5}
+\definecolor{memgreenlight}{RGB}{70, 175, 70}
+\definecolor{linegray}{RGB}{120, 120, 120}
+\definecolor{activegreen}{RGB}{110, 195, 15}
+\definecolor{linegreen}{RGB}{85, 160, 10}
+\definecolor{lightblue}{RGB}{175, 215, 255}
+\definecolor{cellbg}{HTML}{BCE0E1}
+\definecolor{arrowgreen}{HTML}{00B050}
+
+
+
+\chapter{Memoria Cache}
+
+\section{Gerarchia di memoria}
+
+\subsection{Schema}
+\begin{center}
+    \begin{tikzpicture}[font=\sffamily\small]
+    
+        % Coordinate della piramide
+        \coordinate (Apex) at (0, 4.2);
+        \coordinate (BL)   at (-3.8, 0);
+        \coordinate (BR)   at (3.8, 0);
+    
+        % Contorno esterno della piramide
+        \draw[thick] (Apex) -- (BL) -- (BR) -- cycle;
+    
+        % Linee orizzontali interne (calcolate in proporzione ai lati)
+        \draw[thick] (-0.95, 3.15) -- (0.95, 3.15);
+        \draw[thick] (-1.90, 2.10) -- (1.90, 2.10);
+        \draw[thick] (-2.85, 1.05) -- (2.85, 1.05);
+    
+        % Etichette interne alla piramide
+        \node at (0, 3.55) {Livello 1};
+        \node at (0, 2.62) {Livello 2};
+        \node at (0, 1.57) {$\cdot \quad \cdot \quad \cdot$};
+        \node at (0, 0.52) {Livello $n$};
+    
+        % CPU e freccia bidirezionale superiore
+        \draw[thick, Stealth-Stealth] (0, 4.32) -- (0, 5.0);
+        \node at (0, 5.25) {CPU};
+    
+        % Etichetta a sinistra
+        \node[align=center] at (-3.6, 2.4) {Livelli della gerarchia\\delle memorie};
+    
+        % Freccia ed etichetta inferiore (Capacità)
+        \draw[thick, Stealth-Stealth] (-3.8, -0.35) -- (3.8, -0.35);
+        \node at (0, -0.75) {Capacità della memoria a ciascun livello};
+    
+        % Freccia ed etichetta a destra (Distanza / tempo d'accesso)
+        \draw[thick, -Stealth] (4.2, 4.2) -- (4.2, 0);
+        \node[align=center] at (2.75, 3.35) {Distanza crescente\\dalla CPU in termini\\di tempo d'accesso};
+    
+        % Fumetto in alto a destra
+        \node[
+            draw,
+            thick,
+            rectangle callout,
+            rounded corners=14pt,
+            callout absolute pointer={(1.9, 4.2)},
+            callout pointer width=0.9cm,
+            align=center,
+            inner xsep=14pt,
+            inner ysep=9pt,
+            font=\sffamily\normalsize
+        ] at (4.5, 5.95) {
+            Al crescere della distanza dalla CPU\\
+            diminuisce il costo, ma aumenta la\\
+            capacità di memorizzazione
+        };
+    
+    \end{tikzpicture}
+\end{center}
+
+\subsection{Cos'è una gerarchia di memoria?}
+Una gerarchia di memoria consiste in un insieme di livelli di memoria, ciascuno caratterizzato da una diversa velocità e dimensione, a parità di capacità, le memorie più veloci hanno un costo più elevato per singolo bit di quelle più lente.
+
+A parità di capacità, le memorie più veloci hanno un costo più elevato
+per singolo bit di quelle più lente
+
+\subsection{Livelli della gerarchia}
+\begin{itemize}
+    \item La \textbf{memoria interna} alla CPU è costituita dai registri ed è caratterizzata da alta velocità e limitate dimensioni.
+    \item La \textbf{memoria centrale} è caratterizzata da dimensioni molto maggiori della memoria interna alla CPU, ma con tempi di accesso più elevati.\\
+    È accessibile in modo diretto tramite indirizzi. (Nei sistemi attuali un livello di memroia cache è stato inserito tra CPU e memorie centrali)
+    Le \textbf{memorie secondarie} sono ad alta capacità, bassi costi e non volatili 
+\end{itemize}
+
+\newpage
+\subsection{Principio di località}
+Un programma, in un certo istante di tempo, accade soltanto a una porzione relativamente piccola del suo spazio di indirizzamento.
+
+Un livello di memoria più vicino al processore contiene un sottoinsieme
+di dati memorizzati in ogni livello sottostante e tutti i dati si trovano nel livello più basso.
+
+Abbiamo 2 tipi di località:
+\begin{itemize}
+    \item \textbf{Temporale}: Quando si fa riferimento a un elemento c'è la tendenza a fare riferimento allo stesso elemento dopo poco tempo
+    \item \textbf{Spaziale}: Quando si fa riferimento a un elemento c'è la tendenza a fare riferimento poco dopo ad altri elementi che hanno l'indirizzo vicino ad esso
+\end{itemize}
+
+I programmi \uline{non vedono la gerarchia} ma referenziano i dati come se fossero sempre in memoria centrale
+
+\section{Definizioni}
+\subsection{Blocco / Linea}
+La più piccola quantità di informazione che può essere presente/assente in una gerarchia di memoria
+
+\subsection{Hit (successo nell'accesso)}
+L'informazione richiesta dal processore si trova in uno dei blocchi di memoria
+
+\subsection{Miss (fallimento nell'accesso)}
+Il dato non è presente nel blocco ed occorre accedere al livello sottostante
+
+\subsection{Hit rate (frequenza di hit)}
+Frazione degli accessi alla memoria nei quali l'informazione richiesta è stata trovata nel livello di memoria
+
+\subsection{Miss rate (frequenza di miss)}
+Frazione degli accessi alla memoria 
+
+\subsection{Tempo di hit}
+Tempo di accesso al livello della memoria, comprende anche il tempo necessario a stabilire se il tempo di accesso si risolva in un successo o in un fallimento.
+
+\subsection{Tempo di miss}
+Il tempo necessario a sostituire un blocco del livello superiore con un nuovo blocco del livello inferiore della gerarchia, e trasferire i dati di questo blocco al processore
+
+\newpage
+\section{Cache}
+
+\subsection{Definizione}
+È il livello della memoria gerarchica che si trova tra il processore e la memoria principale. La memoria cache e il suo utilizzo sono generalmente trasparenti al programmatore (quindi nascosta)
+
+\subsection{Algoritmo di caching}
+L'algoritmo di caching si basa sui principi di località spaziale e temporale:
+\begin{itemize}
+    \item Mantiene i dati richiesti recentemente "vicino" alla CPU (località temporale)
+    \item Muove blocchi contigui di memoria che contendono il dato richiesto (località spaziale)
+\end{itemize}
+
+
+\subsection{Tipi di cache}
+
+\subsubsection{Direct Mapped}
+A ciascun blocco della memoria corrisponde una specifica locazione nella cache
+
+\subsubsection{Fully Associative}
+Ogni blocco può essere collocato in qualsiasi locazione della cache, per ricercare un blocco nella cache è necessario cercarlo in tutte le linee della cache.
+
+Essendo che la ricerca sequenziale è troppo lenta si effettua una ricerca in paralello (soluzione molto costosa)
+
+\subsubsection{Set Associative}
+È una soluzione intermedia tra direct mapped e fully associative.
+
+Ciascun blocco della memoria ha a disposizione un numero fisso $(\geq 2)$ di locazioni possibili all'interno della cache
+
+\newpage
+\section{Cache Direct Mapped}
+
+\subsection{Schema}
+
+\begin{minipage}{0.45\textwidth}
+    \begin{tikzpicture}[
+    font=\sffamily\bfseries\itshape,
+    % Stile per il campo Tag (grigio)
+    tagbox/.style={
+        minimum width=1.1cm, minimum height=0.45cm,
+        fill=taggray, draw=taggraydark, line width=0.8pt,
+        outer sep=0pt, inner sep=0pt,
+        append after command={
+            \pgfextra{
+                \draw[white, line width=0.8pt] (\tikzlastnode.south west) ++(1pt,1pt) |- (\tikzlastnode.north east);
+                \draw[taggraydark, line width=0.8pt] (\tikzlastnode.north east) ++(-1pt,-1pt) |- (\tikzlastnode.south west);
+            }
+        }
+    },
+    % Stile per il campo Dati della Cache (verde acqua)
+    databox/.style={
+        minimum width=3.1cm, minimum height=0.45cm,
+        fill=cacheteal, draw=cachetealdark, line width=0.8pt,
+        outer sep=0pt, inner sep=0pt,
+        append after command={
+            \pgfextra{
+                \draw[cacheteallight, line width=0.8pt] (\tikzlastnode.south west) ++(1pt,1pt) |- (\tikzlastnode.north east);
+                \draw[cachetealdark, line width=0.8pt] (\tikzlastnode.north east) ++(-1pt,-1pt) |- (\tikzlastnode.south west);
+            }
+        }
+    },
+    % Stile per i blocchi di Memoria (verde scuro)
+    membox/.style={
+        minimum width=1.85cm, minimum height=0.6cm,
+        fill=memgreen, draw=memgreendark, line width=0.8pt,
+        text=white, font=\sffamily\bfseries\itshape\small,
+        outer sep=0pt, inner sep=0pt,
+        append after command={
+            \pgfextra{
+                \draw[memgreenlight, line width=0.8pt] (\tikzlastnode.south west) ++(1pt,1pt) |- (\tikzlastnode.north east);
+                \draw[memgreendark, line width=0.8pt] (\tikzlastnode.north east) ++(-1pt,-1pt) |- (\tikzlastnode.south west);
+            }
+        }
+    },
+    % Pallini verticali
+    dot/.style={circle, inner sep=1.4pt, outer sep=0pt}
+]
+
+    % --- CACHE ---
+    \node[text=cacheteal, font=\sffamily\bfseries\itshape\large] at (2.1, 0.75) {Cache};
+
+    \foreach \i/\lbl in {0/Line 0, 1/Line 1, 2/Line 2, 3/Line 3} {
+        \pgfmathsetmacro{\y}{-\i*0.48}
+        \node[tagbox] (tag\i) at (0.55, \y) {};
+        \node[databox, right=0pt of tag\i] (data\i) {};
+        \node[left=6pt of tag\i, text=cacheteal, font=\sffamily\bfseries\itshape\small] {\lbl};
+    }
+
+    % Puntini centrali nella Cache
+    \foreach \d in {0, 1, 2} {
+        \pgfmathsetmacro{\dy}{-1.82 - \d*0.24}
+        \node[dot, fill=taggray, draw=taggraydark] at (0.55, \dy) {};
+        \node[dot, fill=cacheteal, draw=cachetealdark] at (2.65, \dy) {};
+    }
+
+    % Line m-1
+    \node[tagbox] (tagm) at (0.55, -2.75) {};
+    \node[databox, right=0pt of tagm] (datam) {};
+    \node[left=6pt of tagm, text=cacheteal, font=\sffamily\bfseries\itshape\small] {Line m-1};
+
+    % --- MEMORY ---
+    \node[text=memgreen, font=\sffamily\bfseries\itshape\large] at (7.3, 2.55) {Memory};
+
+    % Gruppo 0-1
+    \node[membox] (b0) at (7.3, 1.8) {Block 0};
+    \node[membox, below=1.5pt of b0] (b1) {Block 1};
+
+    % Puntini 1
+    \foreach \d in {0, 1, 2} {
+        \node[dot, fill=memgreen, draw=memgreendark] at (7.3, 0.85 - \d*0.24) {};
+    }
+
+    % Gruppo 256-257
+    \node[membox] (b256) at (7.3, -0.1) {Block 256};
+    \node[membox, below=1.5pt of b256] (b257) {Block 257};
+
+    % Puntini 2
+    \foreach \d in {0, 1, 2} {
+        \node[dot, fill=memgreen, draw=memgreendark] at (7.3, -1.05 - \d*0.24) {};
+    }
+
+    % Gruppo 512-513
+    \node[membox] (b512) at (7.3, -2.0) {Block 512};
+    \node[membox, below=1.5pt of b512] (b513) {Block 513};
+
+    % Puntini 3
+    \foreach \d in {0, 1, 2} {
+        \node[dot, fill=memgreen, draw=memgreendark] at (7.3, -2.95 - \d*0.24) {};
+    }
+
+    % Gruppo 768-769
+    \node[membox] (b768) at (7.3, -3.9) {Block 768};
+    \node[membox, below=1.5pt of b768] (b769) {Block 769};
+
+    % --- LINEE DI COLLEGAMENTO ---
+    \foreach \target in {b0, b256, b512, b768} {
+        \draw[linegray, line width=1.6pt, line cap=round] (data0.east) -- (\target.west);
+    }
+
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \begin{tikzpicture}[
+    font=\sffamily\normalsize,
+    cell/.style={
+        draw=black, line width=1.1pt,
+        minimum width=2.3cm, minimum height=0.45cm,
+        outer sep=0pt, inner sep=0pt
+    }
+]
+
+    % Intestazione Memoria
+    \node[align=center] at (-0.8, 0.85) {Memory\\Address};
+
+    % Lista dei 16 indirizzi di memoria (0000 - 1111)
+    \foreach \addr [count=\i from 0] in {
+        0000, 0001, 0010, 0011,
+        0100, 0101, 0110, 0111,
+        1000, 1001, 1010, 1011,
+        1100, 1101, 1110, 1111
+    } {
+        \pgfmathsetmacro{\y}{-\i*0.45}
+        
+        % Colorazione condizionale delle celle e delle etichette
+        \ifnum\i=2
+            \node[cell, fill=activegreen] (mem\i) at (1.15, \y) {};
+            \node[left=8pt, text=activegreen] at (0, \y) {\addr};
+        \else\ifnum\i=3
+            \node[cell, fill=lightblue] (mem\i) at (1.15, \y) {};
+            \node[left=8pt, text=black] at (0, \y) {\addr};
+        \else\ifnum\i=6
+            \node[cell, fill=activegreen] (mem\i) at (1.15, \y) {};
+            \node[left=8pt, text=activegreen] at (0, \y) {\addr};
+        \else
+            \node[cell, fill=white] (mem\i) at (1.15, \y) {};
+            \node[left=8pt, text=black] at (0, \y) {\addr};
+        \fi\fi\fi
+    }
+
+    % Intestazione Index (Cache)
+    \node at (6.8, -2.1) {Index};
+
+    % Tabella Cache Index (00 - 11)
+    \foreach \idx [count=\j from 0] in {00, 01, 10, 11} {
+        \pgfmathsetmacro{\cy}{-2.7 - \j*0.45}
+        
+        \ifnum\j=2
+            \node[cell, fill=activegreen] (cache\j) at (5.3, \cy) {};
+            \node[right=8pt, text=activegreen] at (cache\j.east) {\idx};
+        \else
+            \node[cell, fill=white] (cache\j) at (5.3, \cy) {};
+            \node[right=8pt, text=black] at (cache\j.east) {\idx};
+        \fi
+    }
+
+    % Linee di collegamento verdi verso la riga 10
+    \draw[linegreen, line width=1.3pt] (mem2.east) -- (cache2.west);
+    \draw[linegreen, line width=1.3pt] (mem6.east) -- (cache2.west);
+
+\end{tikzpicture}
+\end{minipage}
+
+Associa una sola locazione della cache a ogni parola della memoria definendo una corrispondenza tra l'indirizzo in memoria della parola e la locazione nella cache.
+
+\newpage
+\subsection{Indirizzo}
+
+\begin{center}
+    \begin{tikzpicture}[
+    font=\sffamily\normalsize,
+    memcell/.style={
+        draw=black, line width=0.9pt,
+        minimum width=1.85cm, minimum height=0.46cm,
+        outer sep=0pt, inner sep=0pt
+    },
+    validcell/.style={
+        draw=black, line width=1pt,
+        minimum width=0.95cm, minimum height=0.52cm,
+        outer sep=0pt, inner sep=0pt
+    },
+    tagcell/.style={
+        draw=black, line width=1pt,
+        minimum width=1.35cm, minimum height=0.52cm,
+        outer sep=0pt, inner sep=0pt
+    },
+    datacell/.style={
+        draw=black, line width=1pt,
+        minimum width=2.65cm, minimum height=0.52cm,
+        outer sep=0pt, inner sep=0pt
+    }
+]
+
+    % --- INTESTAZIONE MEMORY ---
+    \node[font=\sffamily\large] at (0.6, 0.75) {Memory (16 parole)};
+
+    % --- CELLE DELLA MEMORIA (0 - F) ---
+    \foreach \idx/\lbl/\col/\val [count=\i from 0] in {
+        0/{0 (00\textbf{00})}/memblue/{},
+        1/{1 (0001)}/memred/{},
+        2/{2 (0010)}/memgreen/{},
+        3/{3 (0011)}/memorange/{\textit{ccc}},
+        4/{4 (01\textbf{00})}/memblue/{},
+        5/{5 (0101)}/memred/{},
+        6/{6 (0110)}/memgreen/{},
+        7/{7 (0111)}/memorange/{},
+        8/{8 (\tikz[baseline=(t.base)]\node[inner sep=0pt](t){10};\textbf{00})}/memblue/{\textit{xyz}},
+        9/{9 (1001)}/memred/{},
+        10/{A (1010)}/memgreen/{\textit{bbb}},
+        11/{B (1011)}/memorange/{},
+        12/{C (11\textbf{00})}/memblue/{},
+        13/{D (1101)}/memred/{\textit{aaa}},
+        14/{E (1110)}/memgreen/{},
+        15/{F (1111)}/memorange/{}
+    } {
+        \pgfmathsetmacro{\y}{-\i*0.46}
+        \node[memcell] (mem\i) at (0.925, \y) {\large\val};
+        \node[left=3pt, text=\col, font=\rmfamily\normalsize] at (mem\i.west) {\lbl};
+    }
+
+    % Cerchio magenta attorno ai bit di Tag "10" dell'indirizzo 8
+    \node[draw=highlightmagenta, line width=1.6pt, ellipse, fit=(t), inner xsep=1.5pt, inner ysep=2.5pt] {};
+
+    % --- INTESTAZIONE CACHE ---
+    \node[font=\sffamily\large] at (8.3, 0.3) {Direct Mapped Cache (4 parole)};
+
+    % Intestazioni colonne Cache
+    \node[font=\sffamily\normalsize] at (7.875, -0.75) {Valid};
+    \node[font=\sffamily\normalsize] at (9.025, -0.75) {Tag};
+    \node[font=\sffamily\normalsize] at (11.025, -0.75) {Data};
+
+    % --- RIGHE DELLA CACHE (0 - 3) ---
+    \foreach \idx/\col/\tagval/\dataval [count=\j from 0] in {
+        {\textbf{0 (00)}}/memblue/10/{\textit{xyz}},
+        {\textbf{1 (01)}}/memred/11/{\textit{aaa}},
+        {\textbf{2 (10)}}/memgreen/10/{\textit{bbb}},
+        {\textbf{3 (11)}}/memorange/00/{\textit{ccc}}
+    } {
+        \pgfmathsetmacro{\cy}{-1.3 - \j*0.52}
+        \node[validcell] (v\j) at (7.875, \cy) {\large 1};
+        \node[tagcell, text=\col] (tag\j) at (9.025, \cy) {\large\tagval};
+        \node[datacell] (d\j) at (11.025, \cy) {\large\textit{\dataval}};
+        \node[left=5pt, text=\col, font=\rmfamily\normalsize] (cidx\j) at (v\j.west) {\idx};
+    }
+
+    % Ovale magenta attorno al Tag "10" nella riga 0 della Cache
+    \node[draw=highlightmagenta, line width=1.6pt, ellipse, minimum width=1.05cm, minimum height=0.68cm] at (tag0.center) {};
+
+    % --- FRECCE DI MAPPING (Indice 0 -> Indirizzi 0, 4, 8, C) ---
+    \draw[-Triangle, line width=0.8pt] (cidx0.west) ++(2pt, 2pt) -- (mem0.east);
+    \draw[-Triangle, line width=0.8pt] (cidx0.west) ++(2pt, 0pt) -- (mem4.east);
+    \draw[-Triangle, line width=0.8pt] (cidx0.west) ++(2pt, -2pt) -- (mem8.east);
+    \draw[-Triangle, line width=0.8pt] (cidx0.west) ++(2pt, -4pt) -- (mem12.east);
+
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Cosa è}
+Associa una sola locazione della cache a ogni parola della memoria definendo una corrispondenza tra l'indirizzo in memoria della parola e la locazione nella cache.
+
+\subsubsection{Composizione}
+\begin{itemize}
+    \item \textbf{Tag} (etichetta): Contiene informazioni necessarie a verificare se una parola della cache corrisponde o meno alla parola cercata
+    \item \textbf{Indice}: Utilizzato per selezionare il blocco della cache
+    \item \textbf{Offset}: Bit necessari per selezionare il byte richiesto nella parola
+\end{itemize}
+
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{2.2}
+\arrayrulecolor{white}
+\setlength{\arrayrulewidth}{1.5pt}
+\begin{tabular}{!{\vrule}p{4.3cm}!{\vrule}p{4.3cm}!{\vrule}p{4.3cm}!{\vrule}}
+\hline
+\rowcolor{cellbg}
+\textbf{Tag (22 bit)} & \textbf{Indice (8 bit)} & \textbf{Offset (2 bit)} \\
+\hline
+\end{tabular}
+\end{center}
+
+Per indirizzare una cache a mappatura diretta abbiamo bisogno di un indirizzo di memoria a n bit, esempio a 32 bit
+
+\begin{itemize}
+    \item Blocchi da 4 parole (quindi servono \textbf{2 bit di offset:} $2^2=4$)
+    \item 256 righe di cache (quindi servono \textbf{8 bit di indice:} $2^8=256$)
+    \item Il resto ($22$ bit) è il tag
+\end{itemize}
+
+
+\newpage
+\subsection{Mappatura di un indirizzo}
+Consideriamo ora una cache con $64$ blocchi di $16$ byte ciascuno. L'indirizzo $1200$ (in byte) può essere ricavato come:
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tikzpicture}[
+    every node/.style={inner sep=3pt},
+    greenarrow/.style={-{Stealth[length=2.2mm, width=1.6mm]}, color=arrowgreen, thick}
+]
+    % Riga superiore (testo)
+    \node[font=\sffamily] (top) at (0, 0) {
+        (indirizzo del blocco) modulo (numero di blocchi nella cache)
+    };
+
+    % Riga intermedia (valori)
+    \node (mid1) at (-4.1, -1.7) {$\dfrac{1200}{16} = 75$};
+    \node (mid2) at (0, -1.7) {$\mathit{mod}$};
+    \node (mid3) at (4.1, -1.7) {$64$};
+
+    % Riga inferiore (formula esplicita)
+    \node (bot) at (-1.8, -4.3) {
+        $\mathit{indirizzo\ del\ blocco} = \dfrac{\mathit{Indirizzo\ del\ dato\ in\ byte}}{\mathit{Byte\ per\ blocco}} = 75$
+    };
+
+    % Frecce verdi
+    \draw[greenarrow] (-2.6, -0.3) -- (-3.9, -1.15);
+    \draw[greenarrow] (0, -0.3) -- (0, -1.35);
+    \draw[greenarrow] (3.2, -0.3) -- (4.0, -1.35);
+    \draw[greenarrow] (-4.4, -2.35) -- (-3.9, -3.7);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Contenuto di una linea cache}
+In una cache ad indirizzamento diretto ogni linea di cache include:
+\begin{itemize}
+    \item \textbf{Bit di validità}: Indica se i dati nella linea di cache sono validi.\\All'avvio, tutte le linee sono non valide
+    \item \textbf{Tag} (etichetta): Consente di individuare in modo univoco il blocco memoria che è stato mappato nella linea di cache
+    \item \textbf{Blocco dati}: È formato da una o più parole
+\end{itemize}
+
+\subsection{Gestione di cache hit e cache miss}
+\subsubsection{In caso di hit (il processore continua il processamento)}
+\begin{itemize}
+    \item Accesso al dato dalla cache dati
+    \item Accesso all'istruzione dalla cache istruzioni
+\end{itemize}
+
+\subsubsection{In caso di miss}
+\begin{itemize}
+    \item Stallo del processore (come nel pipelining) in attesa di ricevere l'elemento dalla memoria
+    \item Invio dell'indirizzo al controller della memoria
+    \item Reperimento dell'elemento dalla memoria
+    \item Caricamento dell'elemento in cache
+    \item Ripresa dell'esecuzione
+\end{itemize}
+
+\newpage
+\subsection{Dimensione del blocco di cache}
+
+La dimensione del blocco di cache è in stretta relazione con la frequenza di miss
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=11cm,
+        height=6.5cm,
+        axis background/.style={fill=black!20},
+        axis x line*=bottom,
+        axis y line*=left,
+        xlabel={Block size},
+        ylabel={Miss\\rate},
+        ylabel style={rotate=-90, align=center},
+        xmin=0.8, xmax=5.2,
+        ymin=0, ymax=10.2,
+        xtick={1, 2, 3, 4, 5},
+        xticklabels={16, 32, 64, 128, 256},
+        ytick={0, 5, 10},
+        yticklabels={0\%, 5\%, 10\%},
+        yticklabel style={anchor=east},
+        ymajorgrids=true,
+        grid style={dotted, thick, black!70},
+        tick style={black, thick},
+        axis line style={black, thick},
+        font=\sffamily\small,
+        clip=false
+    ]
+
+    % Curva 4K (quadrati bianchi)
+    \addplot[
+        color=black,
+        thick,
+        mark=square*,
+        mark options={fill=white, draw=black, scale=1.1}
+    ] coordinates {
+        (1, 8.6)
+        (2, 7.3)
+        (3, 7.1)
+        (4, 7.9)
+        (5, 9.6)
+    } node[right, xshift=4pt] {4K};
+
+    % Curva 16K (cerchi pieni)
+    \addplot[
+        color=black,
+        thick,
+        mark=*,
+        mark options={fill=black, draw=black, scale=1.1}
+    ] coordinates {
+        (1, 4.1)
+        (2, 2.5)
+        (3, 2.4)
+        (4, 2.5)
+        (5, 3.2)
+    } node[right, xshift=4pt] {16K};
+
+    % Curva 64K (cerchi bianchi)
+    \addplot[
+        color=black,
+        thick,
+        mark=*,
+        mark options={fill=white, draw=black, scale=1.1}
+    ] coordinates {
+        (1, 2.0)
+        (2, 1.3)
+        (3, 1.0)
+        (4, 0.95)
+        (5, 0.95)
+    } node[right, xshift=4pt] {64K};
+
+    % Curva 256K (triangoli pieni)
+    \addplot[
+        color=black,
+        thick,
+        mark=triangle*,
+        mark options={fill=black, draw=black, scale=1.2}
+    ] coordinates {
+        (1, 0.85)
+        (2, 0.5)
+        (3, 0.3)
+        (4, 0.3)
+        (5, 0.35)
+    } node[right, xshift=4pt] {256K};
+
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+Un'ampia dimensione per il blocco permette di sfruttare la località spaziale, ma:
+\begin{itemize}
+    \item Blocchi di grossa dimensione comportano maggiori miss penalty
+    \item Se la dimensione del blocco è troppo grossa rispetto alla dimensione della cache, il miss rate aumenta
+\end{itemize}
+
+\newpage
+\section{Cache Set Associative}
+
+\subsubsection{Struttura}
+I blocchi appartenenti alla cache sono raggruppati in set, in un set ad N vie ogni set raggruppa N blocchi.
+
+Ogni indirizzo di memoria corrisponde ad un unico set della cache (accesso diretto tramite indice) e può essere ospitato in un blocco qualunque appartenente a quel set, stabilito il set, per determinare se un certo indirizzo è presente in un blocco del set è necessario confrontare in parallelo i tag di tutti i blocchi
+
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.82, transform shape,
+    font=\sffamily\scriptsize,
+    >=stealth,
+    wire/.style={line width=0.8pt, black},
+    bus/.style={line width=1.4pt, black},
+    dot/.style={circle, fill=black, inner sep=1.2pt},
+    comp/.style={circle, draw=black, line width=0.8pt, inner sep=1.5pt, minimum size=15pt, font=\sffamily\small},
+    andgate/.style={and gate US, draw=black, line width=0.8pt, rotate=-90, minimum size=15pt},
+    orgate/.style={or gate US, draw=black, line width=0.8pt, rotate=-90, minimum size=18pt, logic gate inputs=nnnn},
+    mux/.style={rounded rectangle, draw=black, line width=0.8pt, minimum width=2.8cm, minimum height=0.75cm, align=center}
+]
+
+% --- 1. INDIRIZZO IN ALTO ---
+\draw[line width=0.9pt] (-1.2, 5.2) rectangle (1.3, 5.65); % Tag (22 bit)
+\draw[line width=0.9pt] (1.3, 5.2) rectangle (2.8, 5.65);  % Indice (8 bit)
+\draw[line width=0.9pt] (2.8, 5.2) rectangle (3.3, 5.65);  % Offset (2 bit)
+
+% Numeri dei bit
+\node[above, font=\sffamily\fontsize{6}{7}\selectfont] at (1.05, 5.65) {31 30 $\cdots$ 12 11 10 \ 9 \ 8 $\cdots$ 3 \ 2 \ 1 \ 0};
+
+% Etichette e frecce rosse
+\node[red, font=\sffamily\large] (lbl_tag) at (-0.1, 6.7) {tag};
+\node[red, font=\sffamily\large] (lbl_idx) at (2.0, 6.7) {indice};
+\node[red, font=\sffamily\large] (lbl_off) at (3.8, 6.7) {offset};
+
+\draw[->, red, line width=1.3pt] (lbl_tag) -- (-0.05, 5.38);
+\draw[->, red, line width=1.3pt] (lbl_idx) -- (2.0, 5.38);
+\draw[->, red, line width=1.3pt] (lbl_off) -- (3.08, 5.38);
+
+% --- 2. I 4 BANCHI (WAYS) DELLA CACHE ---
+% Etichette indice a sinistra
+\node at (-3.7, 3.65) {Index};
+\foreach \idx/\y in {0/3.28, 1/2.96, 2/2.64, 253/1.68, 254/1.36, 255/1.04} {
+    \node at (-3.7, \y) {\idx};
+}
+
+% Ciclo per disegnare i 4 banchi (i = 0, 1, 2, 3)
+\foreach \i/\x in {0/-3.0, 1/0.0, 2/3.0, 3/6.0} {
+    % Intestazioni colonne
+    \node at (\x+0.15, 3.65) {V};
+    \node at (\x+0.75, 3.65) {Tag};
+    \node at (\x+1.75, 3.65) {Data};
+
+    % Riga selezionata (grigia, corrispondente all'indice)
+    \fill[black!22] (\x, 1.84) rectangle (\x+2.4, 2.16);
+
+    % Griglia 7 righe x 3 colonne
+    \draw[line width=0.8pt] (\x, 0.88) rectangle (\x+2.4, 3.44);
+    \draw[line width=0.7pt] (\x+0.3, 0.88) -- (\x+0.3, 3.44);
+    \draw[line width=0.7pt] (\x+1.2, 0.88) -- (\x+1.2, 3.44);
+    \foreach \r in {1.20, 1.52, 1.84, 2.16, 2.48, 2.80, 3.12} {
+        \draw[line width=0.7pt] (\x, \r) -- (\x+2.4, \r);
+    }
+
+    % Puntini di prelievo nella riga evidenziata
+    \node[dot] (v\i) at (\x+0.15, 2.0) {};
+    \node[dot] (t\i) at (\x+0.75, 2.0) {};
+    \node[dot] (d\i) at (\x+1.75, 2.0) {};
+
+    % Comparatore (=) e porta AND
+    \node[comp] (eq\i) at (\x+0.75, -0.4) {=};
+    \node[andgate] (and\i) at (\x+0.35, -1.4) {};
+
+    % Connessioni V -> AND e Tag -> Comparatore -> AND
+    \draw[wire] (v\i) -- (\x+0.15, -1.15);
+    \draw[->, bus] (t\i) -- (eq\i.north);
+    \draw[wire] (eq\i.south) -- (\x+0.75, -0.9) -- (\x+0.50, -0.9) -- (\x+0.50, -1.15);
+}
+
+% --- 3. BUS DI INDIRIZZO E SEGNALI ---
+% Bus Indice (8 bit) verso il primo banco
+\draw[->, bus] (2.05, 5.2) -- (2.05, 4.1) -- (-4.3, 4.1) -- (-4.3, 2.0) -- (-3.05, 2.0);
+\draw[line width=0.8pt] (1.9, 4.9) -- (2.2, 4.7) node[right, pos=0.5, xshift=2pt] {8};
+
+% Bus Tag (22 bit) verso i 4 comparatori
+\draw[bus] (-0.05, 5.2) -- (-0.05, 4.4) -- (-4.8, 4.4) -- (-4.8, -0.4);
+\draw[line width=0.8pt] (-0.2, 4.9) -- (0.1, 4.7) node[right, pos=0.5, xshift=2pt] {22};
+
+% Distribuzione orizzontale del bus Tag
+\draw[bus] (-4.8, 0.25) -- (5.8, 0.25) -- (5.8, -0.4);
+\draw[->, bus] (-4.8, -0.4) -- (eq0.west);
+\draw[->, bus] (-0.5, 0.25) node[dot] {} -- (-0.5, -0.4) -- (eq1.west);
+\draw[->, bus] (2.5, 0.25) node[dot] {} -- (2.5, -0.4) -- (eq2.west);
+\draw[->, bus] (5.8, -0.4) -- (eq3.west);
+
+% Tacche larghezza bus sul quarto banco
+\draw[line width=0.8pt] (6.6, 0.65) -- (6.9, 0.45) node[right, pos=0.5, xshift=2pt] {22};
+\draw[line width=0.8pt] (7.6, 0.65) -- (7.9, 0.45) node[right, pos=0.5, xshift=2pt] {32};
+
+% --- 4. PORTA OR (HIT) E MULTIPLEXER (DATA) ---
+\node[orgate] (or_hit) at (0.5, -3.5) {};
+\node[mux] (mux_data) at (5.1, -3.5) {4-to-1 multiplexor};
+
+% Linee di controllo dalle 4 porte AND sia verso la OR che verso il MUX
+% Way 0
+\draw[wire] (and0.east) -- (0.35, -2.2) -- (0.35, -3.15);
+\node[dot] at (0.35, -2.85) {};
+\draw[wire] (0.35, -2.85) -- (2.6, -2.85) -- (2.6, -3.72) -- (mux_data.west |- 0, -3.72);
+
+% Way 1
+\draw[wire] (and1.east) -- (0.35, -2.4) -- (0.45, -2.4) -- (0.45, -3.15);
+\node[dot] at (0.45, -2.72) {};
+\draw[wire] (0.45, -2.72) -- (2.75, -2.72) -- (2.75, -3.58) -- (mux_data.west |- 0, -3.58);
+
+% Way 2
+\draw[wire] (and2.east) -- (3.35, -2.2) -- (0.55, -2.2) -- (0.55, -3.15);
+\node[dot] at (0.55, -2.59) {};
+\draw[wire] (0.55, -2.59) -- (2.9, -2.59) -- (2.9, -3.44) -- (mux_data.west |- 0, -3.44);
+
+% Way 3
+\draw[wire] (and3.east) -- (6.35, -2.35) -- (0.65, -2.35) -- (0.65, -3.15);
+\node[dot] at (0.65, -2.46) {};
+\draw[wire] (0.65, -2.46) -- (3.05, -2.46) -- (3.05, -3.30) -- (mux_data.west |- 0, -3.30);
+
+% Bus dati (32 bit) dai 4 banchi al Multiplexer
+\draw[bus] (d0) -- (-1.25, -2.05) -- (4.5, -2.05) -- (4.5, -3.12);
+\draw[bus] (d1) -- (1.75, -1.85) -- (4.85, -1.85) -- (4.85, -3.12);
+\draw[bus] (d2) -- (4.75, -2.65) -- (5.15, -2.65) -- (5.15, -3.12);
+\draw[bus] (d3) -- (7.75, -2.75) -- (5.45, -2.75) -- (5.45, -3.12);
+
+% Uscite finali (Hit e Data)
+\draw[->, wire] (or_hit.east) -- (0.5, -4.4) node[below] {Hit};
+\draw[->, bus] (mux_data.south) -- (5.1, -4.4) node[below] {Data};
+
+\end{tikzpicture}
+\end{center}
+
+\subsection{Svantaggi}
+\begin{itemize}
+    \item Cache N-way set associative a confronto con cache ad accesso diretto:
+    \begin{itemize}
+        \item N comparatori invece di 1
+        \item Ulteriore ritardo fornito dal multiplexer
+        \item Il blocco è disponibile dopo la decisione Hit/Miss e la selezione del set
+    \end{itemize}
+
+    \item In una cache ad accesso diretto, il blocco è disponibile prima della decisione Hit/Miss
+\end{itemize}
+
+\section{Confronto tra le tecniche di indirizzamento}
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.82, transform shape,
+    font=\sffamily\footnotesize,
+    >=stealth,
+    block/.style={
+        draw=black,
+        line width=0.7pt,
+        fill=white,
+        minimum width=0.34cm,
+        minimum height=1.25cm,
+        outer sep=0pt
+    },
+    hlblock/.style={
+        block,
+        fill={rgb,255:red,190; green,224; blue,227}
+    }
+]
+
+% --- 1. FULLY ASSOCIATIVE (in alto a sinistra) ---
+\node[align=left, anchor=south west] at (-0.3, 4.35) {
+    \textbf{Fully associative}:\\
+    il blocco 12 può\\
+    essere disposto\\
+    ovunque
+};
+\node[left] at (-0.05, 4.0) {Blocco};
+
+% Ombra e 8 blocchi evidenziati
+\fill[black!45] (0.12, 2.48) rectangle (2.84, 3.73);
+\foreach \i in {0,...,7} {
+    \node[hlblock] (fa\i) at (\i*0.34 + 0.17, 3.225) {};
+    \node[above] at (\i*0.34 + 0.17, 3.85) {\i};
+    \draw[->, line width=0.6pt] (\i*0.34 + 0.17, 1.8) -- (\i*0.34 + 0.17, 2.55);
+}
+\node[below] at (1.36, 1.8) {ricerca};
+
+
+% --- 2. DIRECT MAPPED (in alto al centro) ---
+\node[align=left, anchor=south west] at (4.5, 4.5) {
+    \textbf{Direct mapped}:\\
+    il blocco 12 può essere\\
+    disposto solo sul blocco\\
+    4 (12 mod 8)
+};
+\node[left] at (4.95, 4.25) {Blocco};
+
+% Ombra e 8 blocchi (solo blocco 4 evidenziato)
+\fill[black!45] (5.32, 2.63) rectangle (8.04, 3.88);
+\foreach \i in {0,...,7} {
+    \ifnum\i=4
+        \node[hlblock] (dm\i) at (\i*0.34 + 5.37, 3.375) {};
+    \else
+        \node[block] (dm\i) at (\i*0.34 + 5.37, 3.375) {};
+    \fi
+    \node[above] at (\i*0.34 + 5.37, 4.0) {\i};
+}
+\draw[->, line width=0.6pt] (4*0.34 + 5.37, 1.95) -- (4*0.34 + 5.37, 2.70);
+\node[below] at (4*0.34 + 5.37, 1.95) {ricerca};
+
+
+% --- 3. SET ASSOCIATIVE (in alto a destra) ---
+\node[align=left, anchor=south west] at (10.5, 4.55) {
+    \textbf{Set associative}:\\
+    il blocco 12 può\\
+    essere disposto\\
+    ovunque nel set 0\\
+    (12 mod 4)
+};
+\node[left] at (10.35, 4.1) {Blocco};
+
+% Ombra e 8 blocchi (blocchi 0 e 1 evidenziati)
+\fill[black!45] (10.72, 2.63) rectangle (13.44, 3.88);
+\foreach \i in {0,...,7} {
+    \ifnum\i<2
+        \node[hlblock] (sa\i) at (\i*0.34 + 10.77, 3.375) {};
+    \else
+        \node[block] (sa\i) at (\i*0.34 + 10.77, 3.375) {};
+    \fi
+    \node[above] at (\i*0.34 + 10.77, 4.0) {\i};
+}
+
+% Etichette Set 0..3
+\foreach \s in {0,...,3} {
+    \node[align=center, below] at (\s*0.68 + 10.94, 2.68) {Set\\\s};
+}
+\draw[->, line width=0.6pt] (10.77, 1.25) -- (10.77, 1.90);
+\draw[->, line width=0.6pt] (11.11, 1.25) -- (11.11, 1.90);
+\node[below] at (10.94, 1.25) {ricerca};
+
+
+% --- 4. MEMORIA DI LIVELLO INFERIORE (in basso) ---
+\node[left] at (1.6, -0.55) {Blocco};
+\node[right] at (11.5, -0.1) {Memoria di livello inferiore};
+
+% Ombra e 32 blocchi (00..31, con blocco 12 evidenziato)
+\fill[black!45] (1.92, -0.42) rectangle (11.20, 0.83);
+\foreach \i in {0,...,31} {
+    \ifnum\i=12
+        \node[hlblock, minimum width=0.29cm] (mem\i) at (\i*0.29 + 1.945, 0.325) {};
+    \else
+        \node[block, minimum width=0.29cm] (mem\i) at (\i*0.29 + 1.945, 0.325) {};
+    \fi
+
+    % Numerazione verticale a due cifre (es. 0/0, 1/2, 3/1)
+    \pgfmathtruncatemacro{\tens}{int(\i/10)}
+    \pgfmathtruncatemacro{\ones}{int(mod(\i,10))}
+    \node[align=center, font=\sffamily\fontsize{6.5}{7.2}\selectfont, below] at (\i*0.29 + 1.945, -0.35) {\tens\\\ones};
+}
+
+\end{tikzpicture}
+\end{center}
+
+\section{Incremento dell'associatività}
+
+\subsection{Vantaggi}
+\begin{itemize}
+    \item \textbf{Riduzione dei Conflitti}: Con un'associatività più alta, i blocchi di memoria hanno più posizioni candidate, riducendo la probabilità che due blocchi "competano" per lo stesso slot, diminuendo la probabilità di conflitto
+    \item \textbf{Maggiore flessibilità}: La cache più associative sfruttano meglio lo spazio disponibile
+    \item \textbf{Prestazioni migliori}: Riducendo i miss, si riduce la frequenza di accesso alla memoria principale, diminuendo la latenza media e migliorando il throughtput del processore 
+\end{itemize}
+
+\subsection{Svantaggi}
+\begin{itemize}
+    \item \textbf{Aumento della complessità hardware}
+    \item \textbf{Maggiore consumo di energia}
+\end{itemize}

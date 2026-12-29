@@ -1,6 +1,285 @@
-\chapter{Interrupt}
+\usetikzlibrary{arrows.meta}
+\definecolor{busgray}{RGB}{90,90,90}
+\definecolor{boxgray}{RGB}{192,192,192}
+\definecolor{cpublue}{RGB}{45,45,140}
+\definecolor{regpink}{RGB}{255,204,204}
+\definecolor{iored}{RGB}{190,45,0}
+\definecolor{busred}{RGB}{230,0,0}
 
-\section{Definizione}
-Un Interrupt è un evento \textbf{asincrono} che giunge dall'esterno del processore, solitamente è un unità di I/O utilizzata per comunicare alla CPU il verificarsi di certi eventi
+\chapter{Gestione dell'IO}
+
+\section{Definizione di I/O}
+Insieme di architetture e dispositivi per il trasferimento di informazione da e verso l'elaboratore.
+
+Dispositivi eterogeneri per:
+\begin{itemize}
+    \item Velocità di trasferimento
+    \item Latenze
+    \item Sincronizzazione
+    \item Modalità di interazione
+\end{itemize}
+
+\section{Bus di sistema}
+
+\subsection{Schema}
+\begin{tikzpicture}[
+    >=Stealth,
+    busarrow/.style={<->, line width=2pt, color=busgray},
+    regarrow/.style={->, line width=1pt, color=cpublue},
+    mainbox/.style={draw=black!80, fill=boxgray, line width=0.8pt},
+    iobox/.style={draw=black!80, fill=boxgray, line width=0.8pt, rounded corners=2pt}
+]
+
+% --- BUS ---
+\node[anchor=west, font=\Large\bfseries, text=busred] at (1.0, 8.1)
+    {BUS (dati, indirizzi, segnali di controllo)};
+\draw[line width=4.5pt, color=busgray] (0, 7.5) -- (18, 7.5);
+
+% --- 1. Microprocessor (CPU) ---
+\draw[mainbox] (0, 0) rectangle (5.8, 5.5);
+\node[font=\Large, text=cpublue] at (2.9, 5.0) {Microprocessor (CPU)};
+
+% Registers
+\node[font=\bfseries, text=busred] at (1.5, 3.55) {Registers};
+\foreach \i in {0,1,2,3,4} {
+    \draw[draw=cpublue, fill=regpink, line width=0.6pt]
+        (0.6, 0.6 + \i*0.5) rectangle (2.2, 1.1 + \i*0.5);
+}
+
+% ALU
+\draw[draw=cpublue, fill=regpink, line width=0.6pt]
+    (3.6, 2.5) -- (5.4, 2.5) -- (5.0, 1.5) -- (4.0, 1.5) -- cycle;
+\node[font=\bfseries, text=busred] at (4.5, 2.0) {ALU};
+
+% Connessioni interne Registers <-> ALU
+\draw[regarrow] (2.2, 2.35) -- (2.8, 2.35) -- (2.8, 3.3) -- (5.0, 3.3) -- (5.0, 2.5);
+\draw[regarrow] (2.2, 1.85) -- (3.1, 1.85) -- (3.1, 2.9) -- (4.0, 2.9) -- (4.0, 2.5);
+\draw[regarrow] (4.5, 1.5) -- (4.5, 0.9) -- (3.1, 0.9) -- (3.1, 1.35) -- (2.2, 1.35);
+
+% --- 2. Memory ---
+\draw[mainbox] (6.6, 0) rectangle (9.8, 5.5);
+\foreach \i in {1,...,8} {
+    \draw[draw=black!80, line width=0.6pt] (6.6, \i*5.5/9) -- (9.8, \i*5.5/9);
+}
+\node[font=\Large, text=cpublue] at (8.2, 2.75) {Memory};
+
+% --- 3. I\O driver e Monitor ---
+\draw[iobox] (10.6, 3.7) rectangle (13.9, 5.5);
+\node[font=\Large\bfseries, text=iored] at (12.25, 4.6) {I\textbackslash O driver};
+
+\draw[iobox] (10.6, 0) rectangle (13.9, 1.8);
+\node[font=\Large\bfseries, text=iored] at (12.25, 0.9) {Monitor};
+
+% --- 4. I\O driver e CD ---
+\draw[iobox] (14.7, 3.7) rectangle (18.0, 5.5);
+\node[font=\Large\bfseries, text=iored] at (16.35, 4.6) {I\textbackslash O driver};
+
+\draw[iobox] (14.7, 0) rectangle (18.0, 1.8);
+\node[font=\Large\bfseries, text=iored] at (16.35, 0.9) {CD};
+
+% --- Frecce bidirezionali dal BUS ---
+\draw[busarrow] (2.9, 7.4) -- (2.9, 5.65);
+\draw[busarrow] (8.2, 7.4) -- (8.2, 5.65);
+\draw[busarrow] (12.25, 7.4) -- (12.25, 5.65);
+\draw[busarrow] (16.35, 7.4) -- (16.35, 5.65);
+
+% --- Frecce bidirezionali I\O driver <-> periferiche ---
+\draw[busarrow] (12.25, 3.55) -- (12.25, 1.95);
+\draw[busarrow] (16.35, 3.55) -- (16.35, 1.95);
+
+\end{tikzpicture}
+
+\subsection{Componenti}
+Il bus di sistema è composta da:
+\begin{itemize}
+    \item \textbf{Bus di dati}: Le linee per trasferire dati e istruzioni da/verso dispositivi
+    \item \textbf{Bus di controllo}: Trasporta informazioni per la definizione delle operazioni da compiere e per la sincronizzazione tra i dispositivi
+    \item \textbf{Bus degli indirizzi}: La CPU trasmette gli indirizzi di memoria o di periferica che identificano i dati da leggere/scrivere dalla memoria / periferiche
+\end{itemize}
+
+\vspace{0.5cm}
+
+{
+    \large
+    \begin{center}
+    \uline{Tutte le unità dell'elaboratore sono connesse al bus}
+    \end{center}
+}
 
 
+\subsection{Vantaggi}
+\begin{itemize}
+    \item Elevata flessibilità
+    \item Semplicità
+    \item Basso costo
+\end{itemize}
+
+\subsection{Svantaggi}
+\begin{itemize}
+    \item Gestione complessa del canale condiviso
+\end{itemize}
+
+
+\section{Periferiche}
+
+\subsection{Definizione}
+Sono dispositivi per l'I/O improntati all'informazione, sono colleta alla CPU tramite il bus di sistema e/o interfacce standardizzate per la comunicazione.
+
+\subsection{Interfacce}
+
+\subsubsection{Componenti}
+
+Le interfacce hanno:
+\begin{itemize}
+    \item Una \uline{componente hardware}
+    \item Una \uline{Componente software}
+\end{itemize}
+
+\subsubsection{Struttura}
+\begin{itemize}
+    \item Contiene registri di dati (oppure buffer)
+    \item Ha associato registri di stato
+\end{itemize}
+
+\subsection{Periferiche mappate in memoria}
+Una parte della memora viene riservata al sistema viene usata per la comunicazione con le periferiche, ogni periferica ha uno spazio dedicato nella memmoria per cui viene assegnato un identificatore unico.
+
+I registri (dell'interfaccia della periferica) sono mappati in memoria, tali registri non sono accessibili da un programma utente che devono necessariamente passare dal SO per accedere a questi registri riservati.
+
+\uline{L'accesso alla periferica è simile all'accesso alla memoria dal punto di vista della CPU}
+
+\subsection{Registri di interfaccia della periferica}
+
+\subsubsection{Registri di stato della periferica}
+\begin{itemize}
+    \item Rappresenta lo stato della periferica
+    \item Viene letto dalla CPU
+\end{itemize}
+
+\subsubsection{Registro dei  dati della periferica}
+\begin{itemize}
+    \item Rappresenta i dati di input o di output in base al tipo della periferica
+\end{itemize}
+
+\section{Passaggi per la gestione dell'I/O in modo semplice}
+\begin{enumerate}
+    \item CPU interroga lo stato della periferica
+    \item La periferica restituisce il suo stato
+    \item Se la periferica è pronta a trasmettere/ricevere dati, la CPU richiede il trasferimento dei dati
+    \item La CPU inivia o riceve i dati
+\end{enumerate}
+
+\section{Indicatori di prestazione}
+Sono misure che permettono di valutare l'efficienza della gestione delle operazioni di I/O
+
+\subsection{Banda passante}
+\begin{itemize}
+    \item Rappresenta la quantità dei dati che si può trasferire per unità di tempo
+    \item Rappresenta una misura di flusso
+\end{itemize}
+
+\subsection{Latenza}
+\begin{itemize}
+    \item Rappresenta il tempo che intercorre tra l'istante in cui una periferica è pronta per il trasferimento e l'istante in cui il dato viene trasferito
+    \item È una misura di tempo
+\end{itemize}
+
+\newpage
+\section{I/O gestito da programma}
+
+\subsection{Caratteristiche}
+\begin{itemize}
+    \item I/O gestito dal controllo di programma
+    \item La periferica ha un ruolo passivo
+    \item La CPU si occupa sia del controllo sia del trasferimento dati
+    \item La CPU predispone il controllore della periferica all'esecuzione dell'I/O
+    \item La CPU si ferma e interroga il registro di stato della periferica in attesa che sia pronta
+\end{itemize}
+
+\subsection{Prestazioni}
+
+\subsubsection{Banda passante}
+Alta perchè la CPU trasferisce subito il dato e la gestione della periferica richiede poche istruzioni
+
+\subsubsection{Latenza}
+Minima in quanto la CPU noterà subito lo stato della periferica
+
+\subsection{Vantaggi}
+\begin{itemize}
+    \item Risposta veloce al ready bit
+\end{itemize}
+
+\subsection{Svantaggi}
+\begin{itemize}
+    \item La CPU bloccata in stato di busy waiting
+\end{itemize}
+
+\newpage
+\section{I/O guidato da Interrupt}
+
+\subsection{Caratteristiche}
+\begin{itemize}
+    \item Interrupt - evento asincrono che genera l'interruzione del normale funzionamento del processore
+    \item La periferica segnala alla CPU di aver bisogno di attenzione mediante un segnale sul bus di controllo
+    \item La periferica avvisa la CPU attivando un segnale interrupt request
+    \item Quando il processore se ne accorge (in una fase di fetch) informa la periferica con un segnale interrupt acknowledge
+    \item La CPU interrompe l'esecuzione del programma corrente(salvando il contesto dell'esecuzione del programma per poter riprendere la sua esecuzione) ed esegue la procedura di risposta all'interrupt
+    \item Terminata l'esecuzione della procedura di interrupt, la CPU riprende l'esecuzione del programma interrotto
+    \item Il programma utente continua la sua esecuzione
+\end{itemize}
+
+\subsection{Prestazioni}
+
+\subsubsection{Banda passante}
+Minor banda passante in quanto il trasferimento di ogni dato necessità più tempo
+
+\subsubsection{Latenza}
+Maggior latenza per la maggior quantità di operazioni da eseguire
+
+
+\subsection{Vantaggi}
+\begin{itemize}
+    \item La CPU non fa più busy waiting come per I/O gestito da programma
+\end{itemize}
+
+\subsection{Svantaggi}
+\begin{itemize}
+    \item La CPU deve comunque gestire le operazioni di trasferimento
+\end{itemize}
+
+\newpage
+\section{Gestione attraverso DMA - Direct Memory Access}
+
+\subsection{Caratteristiche}
+
+\subsection{Prestazioni}
+Per evitare l'intervento della CPU nella fase di trasferimento dati è stato introdotto il protocollo di trasferimento DMA
+
+\begin{itemize}
+    \item Usato quando si trasferiscono velocemente grandi quantità di dati
+    \item Con DMA la periferica diventa autonoma nell'accesso alla memoria
+    \item È la periferica che gestisce i trasferimenti, la CPU non interviene nel trasferimento dei dati
+    \item Necessita di 2 registri in più per ogni periferica oltre altre registro di stato e registro dei dati:
+    \begin{itemize}
+        \item Un registro che indici l'indirizzo di memoria da/dove traferire i dati
+        \item Un registro che indichi la quantità dei dati da trasferire
+        \item Anche questi 2 registri aggiuntivi sono mappati in memoria
+    \end{itemize}
+    \item Alla fine del trasferimento la periferica invia un interrupt alla CPU per segnalare il completamento del trasferimento
+\end{itemize}
+
+\subsubsection{Banda passante}
+Massima perchè la CPU non deve eseguire nessuna istruzione
+
+\subsubsection{Latenza}
+Minima dato che nessuna istruzione è eseguita dalla CPU
+
+\subsection{Vantaggi}
+\begin{itemize}
+    \item Alta efficienza sotto tutte le metriche possibili
+\end{itemize}
+
+\subsection{Svantaggi}
+\begin{itemize}
+    \item Costi alti dovuti alla necessità di hardware aggiuntivo
+\end{itemize}

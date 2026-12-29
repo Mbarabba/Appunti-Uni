@@ -1,0 +1,215 @@
+\chapter{Edit Distance e varianti di LIS}
+
+\section{Problema della Edit Distance (Distanza di Levenshtein)}
+
+Il problema della \emph{Edit Distance} (ED), nota anche come \emph{distanza di Levenshtein}, consiste nel determinare la minima sequenza di operazioni elementari di cancellazione (\texttt{delete}), inserimento (\texttt{insert}) e sostituzione (\texttt{subst}) di un singolo elemento da applicare su una sequenza $X$ (da sinistra a destra) per trasformarla in una sequenza $Y$.
+
+\subsection{Definizione del problema}
+\begin{itemize}
+    \item \textbf{Input:} due sequenze $X = \langle x_1, x_2, \dots, x_m \rangle$ e $Y = \langle y_1, y_2, \dots, y_n \rangle$.
+    \item \textbf{Output:} una sequenza $S(X, Y) = \langle o_1, o_2, \dots, o_k \rangle$ di operazioni di cancellazione, inserimento e sostituzione che trasformano $X$ in $Y$ tale che $k$ sia minimo.
+    \item \textbf{Valore ottimo:} $\mathrm{ED}(X, Y) = |S(X, Y)|$.
+\end{itemize}
+
+\begin{itemize}
+    \item Tutte le possibili sequenze di operazioni che trasformano $X$ in $Y$ costituiscono le \textbf{soluzioni ammissibili}.
+    \item La lunghezza è la \textbf{funzione obiettivo} (da minimizzare).
+    \item $S(X, Y)$ è la soluzione ammissibile con la minima lunghezza (il \textbf{valore ottimo}).
+    \item La coppia $(m, n)$ rappresenta la \textbf{dimensione del problema}.
+\end{itemize}
+
+\paragraph{Esempio.}
+Date $X = \langle 2, 4, 10, 3, 1 \rangle$ e $Y = \langle 2, 3, 4, 2, 1 \rangle$, una possibile sequenza minima è:
+\[
+    S(X, Y) = \langle \text{inserisco } 3, \; \text{cancello } 10, \; \text{sostituisco } 3 \text{ con } 2 \rangle,
+\]
+con $\mathrm{ED}(X, Y) = |S(X, Y)| = 3$. Un'altra sequenza ottima equivalente è $\langle \text{inserisco } 3, \; \text{sostituisco } 10 \text{ con } 2, \; \text{cancello } 3 \rangle$.
+
+\subsection{Generico sottoproblema}
+Indichiamo con $X_i = \langle x_1, \dots, x_i \rangle$ il prefisso di lunghezza $i$ di $X$ e con $Y_j = \langle y_1, \dots, y_j \rangle$ il prefisso di lunghezza $j$ di $Y$.
+\begin{itemize}
+    \item \textbf{Generico sottoproblema di dimensione $(i, j)$:} trovare $S(X_i, Y_j)$, con $i \in \{0, 1, \dots, m\}$ e $j \in \{0, 1, \dots, n\}$.
+    \item \textbf{Numero totale di sottoproblemi:} $(m + 1)(n + 1)$.
+    \item \textbf{Coefficiente $c_{ij}$:} lunghezza di $S(X_i, Y_j)$, ossia $\mathrm{ED}(X_i, Y_j)$.
+    \item \textbf{Problema principale:} sottoproblema di dimensione $(m, n)$, il cui valore ottimo è $c_{mn} = \mathrm{ED}(X_m, Y_n)$.
+\end{itemize}
+
+\subsection{Equazioni di ricorrenza}
+\begin{itemize}
+    \item \textbf{Casi base:}
+    \begin{itemize}
+        \item $i = 0 \land j = 0 \implies S(X_0, Y_0) = \langle \rangle, \quad c_{0,0} = 0$;
+        \item $i > 0 \land j = 0 \implies S(X_i, Y_0) = S(X_{i-1}, Y_0) + \langle \text{delete } x_i \rangle, \quad c_{i,0} = i = c_{i-1, 0} + 1$;
+        \item $i = 0 \land j > 0 \implies S(X_0, Y_j) = S(X_0, Y_{j-1}) + \langle \text{insert } y_j \rangle, \quad c_{0,j} = j = c_{0, j-1} + 1$.
+    \end{itemize}
+    \item \textbf{Passo ricorsivo ($i > 0 \land j > 0$):}
+    \begin{itemize}
+        \item se $x_i = y_j$: $S(X_i, Y_j) = S(X_{i-1}, Y_{j-1}) \implies c_{ij} = c_{i-1, j-1}$;
+        \item se $x_i \neq y_j$: si sceglie la sequenza più corta (\emph{shortest}) tra sostituzione, cancellazione e inserimento:
+        \[
+            c_{ij} = \min \begin{cases} c_{i-1, j-1} + 1 \\ c_{i-1, j} + 1 \\ c_{i, j-1} + 1 \end{cases} = 1 + \min(c_{i-1, j-1}, \, c_{i-1, j}, \, c_{i, j-1}).
+        \]
+    \end{itemize}
+\end{itemize}
+
+\subsection{Algoritmo bottom-up e ricostruzione}
+Si inizializza una matrice $C$ di dimensione $(m + 1) \times (n + 1)$ tale che $C[i, j] \equiv c_{ij}$. Al termine, $C[m, n]$ contiene il valore ottimo $c_{mn}$. La complessità è $O(mn)$ sia in tempo che in spazio.
+
+\begin{algorithm}[H]
+\caption{Calcolo della Edit Distance (\textsc{Edit-Distance})}
+\begin{algorithmic}[1]
+\Procedure{Edit-Distance}{$X, Y$}
+    \State $C \gets$ matrice di dimensione $(m+1) \times (n+1)$
+    \State $C[0, 0] = 0$
+    \For{$j = 1 \textbf{ to } n$}
+        \State $C[0, j] = C[0, j-1] + 1$
+    \EndFor
+    \For{$i = 1 \textbf{ to } m$}
+        \State $C[i, 0] = C[i-1, 0] + 1$
+    \EndFor
+    \For{$i = 1 \textbf{ to } m$}
+        \For{$j = 1 \textbf{ to } n$}
+            \If{$x_i == y_j$}
+                \State $C[i, j] = C[i-1, j-1]$
+            \Else
+                \State $C[i, j] = 1 + \min(C[i-1, j-1], \, C[i-1, j], \, C[i, j-1])$
+            \EndIf
+        \EndFor
+    \EndFor
+    \State \Return $C[m, n]$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Stampa delle operazioni ottime (\textsc{Print-Operations})}
+\begin{algorithmic}[1]
+\Procedure{Print-Operations}{$C, X, Y, i, j$}
+    \If{$i > 0 \textbf{ and } j > 0$}
+        \If{$x_i == y_j$}
+            \State \Call{Print-Operations}{$C, X, Y, i-1, j-1$}
+        \ElsIf{$C[i, j] == C[i-1, j-1] + 1$}
+            \State \Call{Print-Operations}{$C, X, Y, i-1, j-1$}
+            \State \textbf{stampa} ``Sostituisci $x_i$ con $y_j$''
+        \ElsIf{$C[i, j] == C[i-1, j] + 1$}
+            \State \Call{Print-Operations}{$C, X, Y, i-1, j$}
+            \State \textbf{stampa} ``Cancella $x_i$''
+        \Else
+            \State \Call{Print-Operations}{$C, X, Y, i, j-1$}
+            \State \textbf{stampa} ``Inserisci $y_j$''
+        \EndIf
+    \ElsIf{$i > 0$}
+        \State \Call{Print-Operations}{$C, X, Y, i-1, j$}
+        \State \textbf{stampa} ``Cancella $x_i$''
+    \ElsIf{$j > 0$}
+        \State \Call{Print-Operations}{$C, X, Y, i, j-1$}
+        \State \textbf{stampa} ``Inserisci $y_j$''
+    \Else
+        \State \Return
+    \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\section{Varianti della Longest Increasing Subsequence (LIS)}
+
+Nel problema classico della \emph{Longest Increasing Subsequence} (LIS), data $X = \langle x_1, x_2, \dots, x_n \rangle$, si cerca una sottosequenza $Z = \langle z_1, z_2, \dots, z_k \rangle$ di lunghezza massima $k$ tale che $z_i < z_{i+1}$ per ogni $1 \le i < k$. Sostituendo la relazione d'ordine si ottengono le varianti:
+\begin{itemize}
+    \item \emph{Longest Decreasing Subsequence} ($z_i > z_{i+1}$);
+    \item \emph{Longest Non-Increasing Subsequence} ($z_i \ge z_{i+1}$);
+    \item \emph{Longest Non-Decreasing Subsequence} ($z_i \le z_{i+1}$).
+\end{itemize}
+
+\subsection{Schema risolutivo generale (sottoproblema ausiliario vincolato)}
+\begin{enumerate}
+    \item Per ogni $i \in \{1, \dots, n\}$, definiamo il sottoproblema ausiliario vincolato $\mathrm{LIS}_V(X_i)$: la più lunga sottosequenza crescente del prefisso $X_i$ vincolata ad avere $x_i$ come ultimo elemento, con coefficiente $c_i = |\mathrm{LIS}_V(X_i)|$.
+    \item Il valore ottimo del problema principale è $\max\{c_i \mid 1 \le i \le n\}$.
+    \item \textbf{Equazioni di ricorrenza} (con la convenzione $\max\{\emptyset\} = 0$):
+    \begin{itemize}
+        \item \emph{Caso base ($i = 1$):} $\mathrm{LIS}_V(X_1) = \langle x_1 \rangle \implies c_1 = 1$.
+        \item \emph{Passo ricorsivo ($i > 1$):}
+        \[
+            \mathrm{LIS}_V(X_i) = \mathrm{longest}\{\mathrm{LIS}_V(X_j) \mid 1 \le j < i, \; x_i > x_j\} + \langle x_i \rangle,
+        \]
+        \[
+            c_i = \max\{c_j \mid 1 \le j < i, \; x_i > x_j\} + 1.
+        \]
+    \end{itemize}
+    \item Riempimento \emph{bottom-up} di un vettore $C$ (e di un vettore di supporto $b$ per la ricostruzione).
+\end{enumerate}
+
+\subsection{Problema $\mathrm{ALT1}(X)$: alternanza pari e dispari}
+\begin{itemize}
+    \item \textbf{Input:} una sequenza di numeri $X = \langle x_1, x_2, \dots, x_n \rangle$.
+    \item \textbf{Output:} una sottosequenza $Z = \langle z_1, z_2, \dots, z_k \rangle$ di lunghezza massima $k$ in cui si alternano elementi pari e dispari. (Una sequenza di un solo elemento soddisfa banalmente il vincolo.)
+    \item \textbf{Sottoproblema ausiliario:} $\mathrm{ALT1}_V(X_i)$, la più lunga sottosequenza di $X_i$ che alterna pari e dispari e termina con $x_i$, con coefficiente $c_i = |\mathrm{ALT1}_V(X_i)|$. Valore ottimo: $\max\{c_i \mid 1 \le i \le n\}$.
+    \item \textbf{Equazioni di ricorrenza} (con $\max\{\emptyset\} = 0$):
+    \begin{itemize}
+        \item \emph{Caso base ($i = 1$):} $\mathrm{ALT1}_V(X_1) = \langle x_1 \rangle \implies c_1 = 1$.
+        \item \emph{Passo ricorsivo ($i > 1$):}
+        \[
+            \mathrm{ALT1}_V(X_i) = \mathrm{longest}\{\mathrm{ALT1}_V(X_j) \mid 1 \le j < i, \; x_i \% 2 \neq x_j \% 2\} + \langle x_i \rangle,
+        \]
+        \[
+            c_i = \max\{c_j \mid 1 \le j < i, \; x_i \% 2 \neq x_j \% 2\} + 1.
+        \]
+    \end{itemize}
+\end{itemize}
+
+\subsection{Problema $\mathrm{ALT2}(X)$: alternanza rossi e neri (con elementi verdi)}
+\begin{itemize}
+    \item \textbf{Input:} $X = \langle x_1, x_2, \dots, x_n \rangle$ e $col : \Sigma \rightarrow \{\text{red}, \text{green}, \text{black}\}$.
+    \item \textbf{Output:} una sottosequenza $Z = \langle z_1, z_2, \dots, z_k \rangle$ di lunghezza massima $k$ in cui si alternano elementi rossi e neri. (Una sequenza di un solo elemento è valida solo se l'elemento non è verde.)
+    \item \textbf{Sottoproblema ausiliario:} $\mathrm{ALT2}_V(X_i)$, la più lunga sottosequenza di $X_i$ che alterna rossi e neri e termina con $x_i$, con coefficiente $c_i = |\mathrm{ALT2}_V(X_i)|$. Valore ottimo: $\max\{c_i \mid 1 \le i \le n\}$.
+    \item \textbf{Equazioni di ricorrenza} (con $\max\{\emptyset\} = 0$):
+    \begin{itemize}
+        \item \emph{Casi base:}
+        \begin{itemize}
+            \item se $i = 1 \land col(x_1) \neq \text{green}$: $\mathrm{ALT2}_V(X_1) = \langle x_1 \rangle \implies c_1 = 1$;
+            \item $\forall i$, se $col(x_i) = \text{green}$: $\mathrm{ALT2}_V(X_i) = \mathrm{NIL} \implies c_i = 0$.
+        \end{itemize}
+        \item \emph{Passo ricorsivo ($i > 1 \land col(x_i) \neq \text{green}$):}
+        \[
+            \mathrm{ALT2}_V(X_i) = \mathrm{longest}\{\mathrm{ALT2}_V(X_j) \neq \mathrm{NIL} \mid 1 \le j < i, \; col(x_i) \neq col(x_j)\} + \langle x_i \rangle,
+        \]
+        \[
+            c_i = \max\{c_j > 0 \mid 1 \le j < i, \; col(x_i) \neq col(x_j)\} + 1.
+        \]
+    \end{itemize}
+\end{itemize}
+
+\subsection{Problema $\mathrm{NC1}(X)$: nessun elemento rosso consecutivo}
+\begin{itemize}
+    \item \textbf{Input:} $X = \langle x_1, x_2, \dots, x_n \rangle$ e $col : \Sigma \rightarrow \{\text{red}, \text{green}, \text{black}\}$.
+    \item \textbf{Output:} una sottosequenza $Z = \langle z_1, z_2, \dots, z_k \rangle$ di lunghezza massima $k$ in cui non vi sono elementi rossi consecutivi. (Una sequenza di un solo elemento soddisfa banalmente il vincolo.)
+    \item \textbf{Sottoproblema ausiliario:} $\mathrm{NC1}_V(X_i)$, la più lunga sottosequenza di $X_i$ senza rossi consecutivi che termina con $x_i$, con $c_i = |\mathrm{NC1}_V(X_i)|$. Valore ottimo: $\max\{c_i \mid 1 \le i \le n\}$.
+    \item \textbf{Equazioni di ricorrenza} (con $\max\{\emptyset\} = 0$):
+    \begin{itemize}
+        \item \emph{Caso base ($i = 1$):} $\mathrm{NC1}_V(X_1) = \langle x_1 \rangle \implies c_1 = 1$.
+        \item \emph{Passo ricorsivo ($i > 1$):}
+        \[
+            \mathrm{NC1}_V(X_i) = \mathrm{longest}\{\mathrm{NC1}_V(X_j) \mid 1 \le j < i, \; col(x_i) \neq \text{red} \lor col(x_i) \neq col(x_j)\} + \langle x_i \rangle,
+        \]
+        \[
+            c_i = \max\{c_j \mid 1 \le j < i, \; col(x_i) \neq \text{red} \lor col(x_i) \neq col(x_j)\} + 1.
+        \]
+    \end{itemize}
+\end{itemize}
+
+\subsection{Problema $\mathrm{NC2}(X)$: nessun elemento consecutivo dello stesso colore}
+\begin{itemize}
+    \item \textbf{Input:} $X = \langle x_1, x_2, \dots, x_n \rangle$ e $col : \Sigma \rightarrow \{\text{red}, \text{green}, \text{black}\}$.
+    \item \textbf{Output:} una sottosequenza $Z = \langle z_1, z_2, \dots, z_k \rangle$ di lunghezza massima $k$ in cui non vi sono elementi consecutivi dello stesso colore. (Una sequenza di un solo elemento soddisfa banalmente il vincolo.)
+    \item \textbf{Sottoproblema ausiliario:} $\mathrm{NC2}_V(X_i)$, la più lunga sottosequenza di $X_i$ senza elementi consecutivi dello stesso colore che termina con $x_i$, con $c_i = |\mathrm{NC2}_V(X_i)|$. Valore ottimo: $\max\{c_i \mid 1 \le i \le n\}$.
+    \item \textbf{Equazioni di ricorrenza} (con $\max\{\emptyset\} = 0$):
+    \begin{itemize}
+        \item \emph{Caso base ($i = 1$):} $\mathrm{NC2}_V(X_1) = \langle x_1 \rangle \implies c_1 = 1$.
+        \item \emph{Passo ricorsivo ($i > 1$):}
+        \[
+            \mathrm{NC2}_V(X_i) = \mathrm{longest}\{\mathrm{NC2}_V(X_j) \mid 1 \le j < i, \; col(x_i) \neq col(x_j)\} + \langle x_i \rangle,
+        \]
+        \[
+            c_i = \max\{c_j \mid 1 \le j < i, \; col(x_i) \neq col(x_j)\} + 1.
+        \]
+    \end{itemize}
+\end{itemize}

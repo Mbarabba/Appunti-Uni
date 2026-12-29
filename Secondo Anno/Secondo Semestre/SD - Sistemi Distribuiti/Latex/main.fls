@@ -1,0 +1,1007 @@
+PWD /home/mbarabba/Desktop/Appunti-Uni/Secondo Anno/Secondo Semestre/SD - Sistemi Distribuiti/Latex
+INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
+INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
+INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
+INPUT /home/mbarabba/Desktop/Appunti-Uni/Secondo Anno/Secondo Semestre/SD - Sistemi Distribuiti/Latex/main.tex
+OUTPUT main.log
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/report.cls
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/report.cls
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/size12.clo
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/size12.clo
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/size12.clo
+INPUT /usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
+INPUT ./paraem.tex
+INPUT ./paraem.tex
+INPUT paraem.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1200.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/locale/it/babel-italian.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/locale/it/babel-italian.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/locale/it/babel-italian.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/locale/it/babel-it.ini
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel-italian/italian.ldf
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel-italian/italian.ldf
+INPUT /usr/share/texlive/texmf-dist/tex/generic/babel-italian/italian.ldf
+INPUT /usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus/libertinus.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus/libertinus.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/xkeyval/keyval.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/libertinus-type1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/libertinus-type1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/iftex/ifxetex.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/iftex/ifxetex.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/iftex/ifluatex.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/iftex/ifluatex.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/fontaxes/fontaxes.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/fontaxes/fontaxes.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/figureversions/figureversions.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/figureversions/figureversions.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/bera/beramono.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/bera/beramono.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/ulem/ulem.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/ulem/ulem.sty
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/latex-fonts/lasy6.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pdfcol/pdfcol.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/pdfcol/pdfcol.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbskins.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzfill.image.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzfill.image.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcblistings.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcblistingscore.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbprocessing.code.tex
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/parskip/parskip.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/parskip/parskip.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+INPUT /usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+INPUT /usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/T1LibertinusSerif-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/T1LibertinusSerif-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/T1LibertinusSerif-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+INPUT ./main.aux
+INPUT ./main.aux
+INPUT main.aux
+INPUT ./chapters/Protocollo_HTTP.aux
+INPUT ./chapters/Protocollo_HTTP.aux
+INPUT chapters/Protocollo_HTTP.aux
+INPUT ./chapters/Rappresentazione dei dati.aux
+INPUT ./chapters/Rappresentazione dei dati.aux
+INPUT chapters/Rappresentazione dei dati.aux
+INPUT ./chapters/Applicazioni Web.aux
+INPUT ./chapters/Applicazioni Web.aux
+INPUT chapters/Applicazioni Web.aux
+INPUT ./chapters/Servizi SOAP.aux
+INPUT ./chapters/Servizi SOAP.aux
+INPUT chapters/Servizi SOAP.aux
+INPUT ./chapters/Servizi REST.aux
+INPUT ./chapters/Servizi REST.aux
+INPUT chapters/Servizi REST.aux
+INPUT ./chapters/RPC - Remote Procedure Call.aux
+INPUT ./chapters/RPC - Remote Procedure Call.aux
+INPUT chapters/RPC - Remote Procedure Call.aux
+INPUT ./chapters/Javascript.aux
+INPUT ./chapters/Javascript.aux
+INPUT chapters/Javascript.aux
+INPUT ./chapters/AJAX-JS.aux
+INPUT ./chapters/AJAX-JS.aux
+INPUT chapters/AJAX-JS.aux
+INPUT ./chapters/Code Migration.aux
+INPUT ./chapters/Code Migration.aux
+INPUT chapters/Code Migration.aux
+INPUT ./chapters/Apache Hadoop.aux
+INPUT ./chapters/Apache Hadoop.aux
+INPUT chapters/Apache Hadoop.aux
+INPUT ./chapters/Virtualizzazione.aux
+INPUT ./chapters/Virtualizzazione.aux
+INPUT chapters/Virtualizzazione.aux
+INPUT ./chapters/Cloud Computing.aux
+INPUT ./chapters/Cloud Computing.aux
+INPUT chapters/Cloud Computing.aux
+OUTPUT main.aux
+INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+INPUT /usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+INPUT /usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+INPUT ./main.out
+INPUT ./main.out
+INPUT main.out
+INPUT main.out
+OUTPUT main.pdf
+INPUT ./main.out
+INPUT ./main.out
+OUTPUT main.out
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1--base.tfm
+INPUT /var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map
+INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbn1_sfissr.enc
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbn1_75t36g.enc
+INPUT ./main.toc
+INPUT ./main.toc
+INPUT main.toc
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/bera/t1fvm.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/bera/t1fvm.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/bera/t1fvm.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmr8t.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8t.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/bera/fvmr8t.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmr8r.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/bera/fvmb8t.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8r.tfm
+OUTPUT main.toc
+INPUT ./chapters/Protocollo_HTTP.tex
+INPUT ./chapters/Protocollo_HTTP.tex
+OUTPUT chapters/Protocollo_HTTP.aux
+INPUT ./chapters/Protocollo_HTTP.tex
+INPUT ./chapters/Protocollo_HTTP.tex
+INPUT chapters/Protocollo_HTTP.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.tfm
+INPUT ./figures/Schermata_20260507_103509.png
+INPUT ./figures/Schermata_20260507_103509.png
+INPUT ./figures/Schermata_20260507_103509.png
+INPUT ./figures/Schermata_20260507_103509.png
+INPUT ./figures/Schermata_20260507_103509.png
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1--base.tfm
+INPUT ./figures/Schermata_20260507_105712.png
+INPUT ./figures/Schermata_20260507_105712.png
+INPUT ./figures/Schermata_20260507_105712.png
+INPUT ./figures/Schermata_20260507_105712.png
+INPUT ./figures/Schermata_20260507_105712.png
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/TS1LibertinusSerif-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/TS1LibertinusSerif-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/TS1LibertinusSerif-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-ts1.tfm
+INPUT ./figures/Schermata_20260507_110928.png
+INPUT ./figures/Schermata_20260507_110928.png
+INPUT ./figures/Schermata_20260507_110928.png
+INPUT ./figures/Schermata_20260507_110928.png
+INPUT ./figures/Schermata_20260507_110928.png
+INPUT ./figures/Schermata_20260507_111047.png
+INPUT ./figures/Schermata_20260507_111047.png
+INPUT ./figures/Schermata_20260507_111047.png
+INPUT ./figures/Schermata_20260507_111047.png
+INPUT ./figures/Schermata_20260507_111047.png
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Regular-tlf-ts1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-ts1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbn1_rlktsf.enc
+INPUT ./figures/Schermata_20260507_160135.png
+INPUT ./figures/Schermata_20260507_160135.png
+INPUT ./figures/Schermata_20260507_160135.png
+INPUT ./figures/Schermata_20260507_160135.png
+INPUT ./figures/Schermata_20260507_160135.png
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8t.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/bera/fvmb8t.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8r.tfm
+INPUT ./chapters/Rappresentazione dei dati.tex
+INPUT ./chapters/Rappresentazione dei dati.tex
+OUTPUT chapters/Rappresentazione dei dati.aux
+INPUT ./chapters/Rappresentazione dei dati.tex
+INPUT ./chapters/Rappresentazione dei dati.tex
+INPUT chapters/Rappresentazione dei dati.tex
+INPUT ./figures/Schermata_20260508_111212.png
+INPUT ./figures/Schermata_20260508_111212.png
+INPUT ./figures/Schermata_20260508_111212.png
+INPUT ./figures/Schermata_20260508_111212.png
+INPUT ./figures/Schermata_20260508_111212.png
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8t.tfm
+INPUT ./figures/Schermata_20260508_115751.png
+INPUT ./figures/Schermata_20260508_115751.png
+INPUT ./figures/Schermata_20260508_115751.png
+INPUT ./figures/Schermata_20260508_115751.png
+INPUT ./figures/Schermata_20260508_115751.png
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/bera/fvmb8t.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8r.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Bold-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmr8t.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8t.tfm
+INPUT ./figures/Schermata_20260508_121814.png
+INPUT ./figures/Schermata_20260508_121814.png
+INPUT ./figures/Schermata_20260508_121814.png
+INPUT ./figures/Schermata_20260508_121814.png
+INPUT ./figures/Schermata_20260508_121814.png
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/bera/fvmr8t.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmr8r.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/bera/fvmb8t.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8r.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8t.tfm
+INPUT ./figures/Albero Dom.png
+INPUT ./figures/Albero Dom.png
+INPUT ./figures/Albero Dom.png
+INPUT ./figures/Albero Dom.png
+INPUT ./figures/Albero Dom.png
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/bera/fvmb8t.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/bera/fvmb8r.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+INPUT ./chapters/Applicazioni Web.tex
+INPUT ./chapters/Applicazioni Web.tex
+OUTPUT chapters/Applicazioni Web.aux
+INPUT ./chapters/Applicazioni Web.tex
+INPUT ./chapters/Applicazioni Web.tex
+INPUT chapters/Applicazioni Web.tex
+INPUT ./figures/Schermata_20260512_124943.png
+INPUT ./figures/Schermata_20260512_124943.png
+INPUT ./figures/Schermata_20260512_124943.png
+INPUT ./figures/Schermata_20260512_124943.png
+INPUT ./figures/Schermata_20260512_124943.png
+INPUT ./figures/Schermata_20260512_150719.png
+INPUT ./figures/Schermata_20260512_150719.png
+INPUT ./figures/Schermata_20260512_150719.png
+INPUT ./figures/Schermata_20260512_150719.png
+INPUT ./figures/Schermata_20260512_150719.png
+INPUT ./figures/Schermata_20260512_151336.png
+INPUT ./figures/Schermata_20260512_151336.png
+INPUT ./figures/Schermata_20260512_151336.png
+INPUT ./figures/Schermata_20260512_151336.png
+INPUT ./figures/Schermata_20260512_151336.png
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Italic-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Italic-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Italic-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbn1_sncvby.enc
+INPUT ./figures/Schermata_20260512_173654.png
+INPUT ./figures/Schermata_20260512_173654.png
+INPUT ./figures/Schermata_20260512_173654.png
+INPUT ./figures/Schermata_20260512_173654.png
+INPUT ./figures/Schermata_20260512_173654.png
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Regular-tlf-t1--base.tfm
+INPUT ./chapters/Servizi SOAP.tex
+OUTPUT chapters/Servizi SOAP.aux
+INPUT ./chapters/Servizi SOAP.tex
+INPUT ./chapters/Servizi SOAP.tex
+INPUT chapters/Servizi SOAP.tex
+INPUT ./figures/Schermata_20260513_102839.png
+INPUT ./figures/Schermata_20260513_102839.png
+INPUT ./figures/Schermata_20260513_102839.png
+INPUT ./figures/Schermata_20260513_102839.png
+INPUT ./figures/Schermata_20260513_102839.png
+INPUT ./figures/Schermata_20260513_121514.png
+INPUT ./figures/Schermata_20260513_121514.png
+INPUT ./figures/Schermata_20260513_121514.png
+INPUT ./figures/Schermata_20260513_121514.png
+INPUT ./figures/Schermata_20260513_121514.png
+INPUT ./figures/Schermata_20260513_121721.png
+INPUT ./figures/Schermata_20260513_121721.png
+INPUT ./figures/Schermata_20260513_121721.png
+INPUT ./figures/Schermata_20260513_121721.png
+INPUT ./figures/Schermata_20260513_121721.png
+INPUT ./figures/Schermata_20260513_122906.png
+INPUT ./figures/Schermata_20260513_122906.png
+INPUT ./figures/Schermata_20260513_122906.png
+INPUT ./figures/Schermata_20260513_122906.png
+INPUT ./figures/Schermata_20260513_122906.png
+INPUT ./figures/Schermata_20260513_134558.png
+INPUT ./figures/Schermata_20260513_134558.png
+INPUT ./figures/Schermata_20260513_134558.png
+INPUT ./figures/Schermata_20260513_134558.png
+INPUT ./figures/Schermata_20260513_134558.png
+INPUT ./figures/Schermata_20260513_112300.png
+INPUT ./figures/Schermata_20260513_112300.png
+INPUT ./figures/Schermata_20260513_112300.png
+INPUT ./figures/Schermata_20260513_112300.png
+INPUT ./figures/Schermata_20260513_112300.png
+INPUT ./figures/Schermata_20260513_113944.png
+INPUT ./figures/Schermata_20260513_113944.png
+INPUT ./figures/Schermata_20260513_113944.png
+INPUT ./figures/Schermata_20260513_113944.png
+INPUT ./figures/Schermata_20260513_113944.png
+INPUT ./figures/Schermata_20260513_120011.png
+INPUT ./figures/Schermata_20260513_120011.png
+INPUT ./figures/Schermata_20260513_120011.png
+INPUT ./figures/Schermata_20260513_120011.png
+INPUT ./figures/Schermata_20260513_120011.png
+INPUT ./figures/Schermata_20260513_135423.png
+INPUT ./figures/Schermata_20260513_135423.png
+INPUT ./figures/Schermata_20260513_135423.png
+INPUT ./figures/Schermata_20260513_135423.png
+INPUT ./figures/Schermata_20260513_135423.png
+INPUT ./figures/Schermata_20260514_092647.png
+INPUT ./figures/Schermata_20260514_092647.png
+INPUT ./figures/Schermata_20260514_092647.png
+INPUT ./figures/Schermata_20260514_092647.png
+INPUT ./figures/Schermata_20260514_092647.png
+INPUT ./chapters/Servizi REST.tex
+OUTPUT chapters/Servizi REST.aux
+INPUT ./chapters/Servizi REST.tex
+INPUT ./chapters/Servizi REST.tex
+INPUT chapters/Servizi REST.tex
+INPUT ./figures/Schermata_20260514_104115.png
+INPUT ./figures/Schermata_20260514_104115.png
+INPUT ./figures/Schermata_20260514_104115.png
+INPUT ./figures/Schermata_20260514_104115.png
+INPUT ./figures/Schermata_20260514_104115.png
+INPUT ./figures/Schermata_20260514_105231.png
+INPUT ./figures/Schermata_20260514_105231.png
+INPUT ./figures/Schermata_20260514_105231.png
+INPUT ./figures/Schermata_20260514_105231.png
+INPUT ./figures/Schermata_20260514_105231.png
+INPUT ./chapters/RPC - Remote Procedure Call.tex
+OUTPUT chapters/RPC - Remote Procedure Call.aux
+INPUT ./chapters/RPC - Remote Procedure Call.tex
+INPUT ./chapters/RPC - Remote Procedure Call.tex
+INPUT chapters/RPC - Remote Procedure Call.tex
+INPUT ./figures/Schermata_20260514_112551.png
+INPUT ./figures/Schermata_20260514_112551.png
+INPUT ./figures/Schermata_20260514_112551.png
+INPUT ./figures/Schermata_20260514_112551.png
+INPUT ./figures/Schermata_20260514_112551.png
+INPUT ./figures/Schermata_20260514_141634.png
+INPUT ./figures/Schermata_20260514_141634.png
+INPUT ./figures/Schermata_20260514_141634.png
+INPUT ./figures/Schermata_20260514_141634.png
+INPUT ./figures/Schermata_20260514_141634.png
+INPUT ./figures/Schermata_20260515_103330.png
+INPUT ./figures/Schermata_20260515_103330.png
+INPUT ./figures/Schermata_20260515_103330.png
+INPUT ./figures/Schermata_20260515_103330.png
+INPUT ./figures/Schermata_20260515_103330.png
+INPUT ./figures/Schermata_20260515_104815.png
+INPUT ./figures/Schermata_20260515_104815.png
+INPUT ./figures/Schermata_20260515_104815.png
+INPUT ./figures/Schermata_20260515_104815.png
+INPUT ./figures/Schermata_20260515_104815.png
+INPUT ./figures/Schermata_20260515_105241.png
+INPUT ./figures/Schermata_20260515_105241.png
+INPUT ./figures/Schermata_20260515_105241.png
+INPUT ./figures/Schermata_20260515_105241.png
+INPUT ./figures/Schermata_20260515_105241.png
+INPUT ./figures/Schermata_20260515_114139.png
+INPUT ./figures/Schermata_20260515_114139.png
+INPUT ./figures/Schermata_20260515_114139.png
+INPUT ./figures/Schermata_20260515_114139.png
+INPUT ./figures/Schermata_20260515_114139.png
+INPUT ./figures/Schermata_20260515_115647.png
+INPUT ./figures/Schermata_20260515_115647.png
+INPUT ./figures/Schermata_20260515_115647.png
+INPUT ./figures/Schermata_20260515_115647.png
+INPUT ./figures/Schermata_20260515_115647.png
+INPUT ./figures/Schermata_20260515_121237.png
+INPUT ./figures/Schermata_20260515_121237.png
+INPUT ./figures/Schermata_20260515_121237.png
+INPUT ./figures/Schermata_20260515_121237.png
+INPUT ./figures/Schermata_20260515_121237.png
+INPUT ./chapters/Javascript.tex
+OUTPUT chapters/Javascript.aux
+INPUT ./chapters/Javascript.tex
+INPUT ./chapters/Javascript.tex
+INPUT chapters/Javascript.tex
+INPUT ./chapters/AJAX-JS.tex
+OUTPUT chapters/AJAX-JS.aux
+INPUT ./chapters/AJAX-JS.tex
+INPUT ./chapters/AJAX-JS.tex
+INPUT chapters/AJAX-JS.tex
+INPUT ./figures/file incollato.png
+INPUT ./figures/file incollato.png
+INPUT ./figures/file incollato.png
+INPUT ./figures/file incollato.png
+INPUT ./figures/file incollato.png
+INPUT ./figures/Schermata_20260601_121706.png
+INPUT ./figures/Schermata_20260601_121706.png
+INPUT ./figures/Schermata_20260601_121706.png
+INPUT ./figures/Schermata_20260601_121706.png
+INPUT ./figures/Schermata_20260601_123931.png
+INPUT ./figures/Schermata_20260601_123931.png
+INPUT ./figures/Schermata_20260601_123931.png
+INPUT ./figures/Schermata_20260601_123931.png
+INPUT ./figures/Schermata_20260601_123931.png
+INPUT ./figures/Schermata_20260601_124615.png
+INPUT ./figures/Schermata_20260601_124615.png
+INPUT ./figures/Schermata_20260601_124615.png
+INPUT ./figures/Schermata_20260601_124615.png
+INPUT ./figures/Schermata_20260601_124615.png
+INPUT ./figures/Schermata_20260603_103043.png
+INPUT ./figures/Schermata_20260603_103043.png
+INPUT ./figures/Schermata_20260603_103043.png
+INPUT ./figures/Schermata_20260603_103043.png
+INPUT ./figures/Schermata_20260603_103043.png
+INPUT ./figures/Schermata_20260603_112617.png
+INPUT ./figures/Schermata_20260603_112617.png
+INPUT ./figures/Schermata_20260603_112617.png
+INPUT ./figures/Schermata_20260603_112617.png
+INPUT ./figures/Schermata_20260603_112617.png
+OUTPUT main.listing
+INPUT ./main.listing
+INPUT ./main.listing
+INPUT main.listing
+OUTPUT main.listing
+INPUT ./main.listing
+INPUT ./main.listing
+INPUT main.listing
+INPUT ./chapters/Code Migration.tex
+OUTPUT chapters/Code Migration.aux
+INPUT ./chapters/Code Migration.tex
+INPUT ./chapters/Code Migration.tex
+INPUT chapters/Code Migration.tex
+INPUT ./figures/Schermata_20260603_122616.png
+INPUT ./figures/Schermata_20260603_122616.png
+INPUT ./figures/Schermata_20260603_122616.png
+INPUT ./figures/Schermata_20260603_122616.png
+INPUT ./figures/Schermata_20260603_122616.png
+INPUT ./figures/Schermata_20260603_123107.png
+INPUT ./figures/Schermata_20260603_123107.png
+INPUT ./figures/Schermata_20260603_123107.png
+INPUT ./figures/Schermata_20260603_123107.png
+INPUT ./figures/Schermata_20260603_123107.png
+INPUT ./figures/Schermata_20260603_123322.png
+INPUT ./figures/Schermata_20260603_123322.png
+INPUT ./figures/Schermata_20260603_123322.png
+INPUT ./figures/Schermata_20260603_123322.png
+INPUT ./figures/Schermata_20260603_123322.png
+INPUT ./figures/Schermata_20260603_123441.png
+INPUT ./figures/Schermata_20260603_123441.png
+INPUT ./figures/Schermata_20260603_123441.png
+INPUT ./figures/Schermata_20260603_123441.png
+INPUT ./figures/Schermata_20260603_123441.png
+INPUT ./figures/Schermata_20260603_125239.png
+INPUT ./figures/Schermata_20260603_125239.png
+INPUT ./figures/Schermata_20260603_125239.png
+INPUT ./figures/Schermata_20260603_125239.png
+INPUT ./figures/Schermata_20260603_125239.png
+INPUT ./figures/Schermata_20260603_125619.png
+INPUT ./figures/Schermata_20260603_125619.png
+INPUT ./figures/Schermata_20260603_125619.png
+INPUT ./figures/Schermata_20260603_125619.png
+INPUT ./figures/Schermata_20260603_125619.png
+INPUT ./figures/Schermata_20260603_130906.png
+INPUT ./figures/Schermata_20260603_130906.png
+INPUT ./figures/Schermata_20260603_130906.png
+INPUT ./figures/Schermata_20260603_130906.png
+INPUT ./figures/Schermata_20260603_130906.png
+INPUT ./figures/Schermata_20260603_131229.png
+INPUT ./figures/Schermata_20260603_131229.png
+INPUT ./figures/Schermata_20260603_131229.png
+INPUT ./figures/Schermata_20260603_131229.png
+INPUT ./figures/Schermata_20260603_131229.png
+INPUT ./figures/Schermata_20260603_131608.png
+INPUT ./figures/Schermata_20260603_131608.png
+INPUT ./figures/Schermata_20260603_131608.png
+INPUT ./figures/Schermata_20260603_131608.png
+INPUT ./figures/Schermata_20260603_131608.png
+INPUT ./figures/Schermata_20260603_152206.png
+INPUT ./figures/Schermata_20260603_152206.png
+INPUT ./figures/Schermata_20260603_152206.png
+INPUT ./figures/Schermata_20260603_152206.png
+INPUT ./figures/Schermata_20260603_152206.png
+INPUT ./chapters/Apache Hadoop.tex
+OUTPUT chapters/Apache Hadoop.aux
+INPUT ./chapters/Apache Hadoop.tex
+INPUT ./chapters/Apache Hadoop.tex
+INPUT chapters/Apache Hadoop.tex
+INPUT ./figures/Schermata_20260603_153438.png
+INPUT ./figures/Schermata_20260603_153438.png
+INPUT ./figures/Schermata_20260603_153438.png
+INPUT ./figures/Schermata_20260603_153438.png
+INPUT ./figures/Schermata_20260603_153438.png
+INPUT ./figures/Schermata_20260603_153933.png
+INPUT ./figures/Schermata_20260603_153933.png
+INPUT ./figures/Schermata_20260603_153933.png
+INPUT ./figures/Schermata_20260603_153933.png
+INPUT ./figures/Schermata_20260603_153933.png
+INPUT ./figures/Schermata_20260603_154424.png
+INPUT ./figures/Schermata_20260603_154424.png
+INPUT ./figures/Schermata_20260603_154424.png
+INPUT ./figures/Schermata_20260603_154424.png
+INPUT ./figures/Schermata_20260603_154424.png
+INPUT ./figures/Schermata_20260604_105537.png
+INPUT ./figures/Schermata_20260604_105537.png
+INPUT ./figures/Schermata_20260604_105537.png
+INPUT ./figures/Schermata_20260604_105537.png
+INPUT ./figures/Schermata_20260604_105537.png
+INPUT ./figures/Schermata_20260604_112322.png
+INPUT ./figures/Schermata_20260604_112322.png
+INPUT ./figures/Schermata_20260604_112322.png
+INPUT ./figures/Schermata_20260604_112322.png
+INPUT ./figures/Schermata_20260604_112322.png
+INPUT ./figures/Schermata_20260604_112646.png
+INPUT ./figures/Schermata_20260604_112646.png
+INPUT ./figures/Schermata_20260604_112646.png
+INPUT ./figures/Schermata_20260604_112646.png
+INPUT ./figures/Schermata_20260604_112646.png
+INPUT ./figures/Schermata_20260604_112838.png
+INPUT ./figures/Schermata_20260604_112838.png
+INPUT ./figures/Schermata_20260604_112838.png
+INPUT ./figures/Schermata_20260604_112838.png
+INPUT ./figures/Schermata_20260604_112838.png
+INPUT ./figures/Schermata_20260604_113040.png
+INPUT ./figures/Schermata_20260604_113040.png
+INPUT ./figures/Schermata_20260604_113040.png
+INPUT ./figures/Schermata_20260604_113040.png
+INPUT ./figures/Schermata_20260604_113040.png
+INPUT ./figures/Schermata_20260604_113332.png
+INPUT ./figures/Schermata_20260604_113332.png
+INPUT ./figures/Schermata_20260604_113332.png
+INPUT ./figures/Schermata_20260604_113332.png
+INPUT ./figures/Schermata_20260604_113332.png
+INPUT ./figures/Schermata_20260604_114513.png
+INPUT ./figures/Schermata_20260604_114513.png
+INPUT ./figures/Schermata_20260604_114513.png
+INPUT ./figures/Schermata_20260604_114513.png
+INPUT ./figures/Schermata_20260604_114513.png
+INPUT ./figures/Schermata_20260604_115352.png
+INPUT ./figures/Schermata_20260604_115352.png
+INPUT ./figures/Schermata_20260604_115352.png
+INPUT ./figures/Schermata_20260604_115352.png
+INPUT ./figures/Schermata_20260604_115352.png
+INPUT ./figures/Schermata_20260604_115452.png
+INPUT ./figures/Schermata_20260604_115452.png
+INPUT ./figures/Schermata_20260604_115452.png
+INPUT ./figures/Schermata_20260604_115452.png
+INPUT ./figures/Schermata_20260604_115452.png
+INPUT ./figures/Schermata_20260604_115627.png
+INPUT ./figures/Schermata_20260604_115627.png
+INPUT ./figures/Schermata_20260604_115627.png
+INPUT ./figures/Schermata_20260604_115627.png
+INPUT ./figures/Schermata_20260604_115627.png
+INPUT ./figures/Schermata_20260604_115810.png
+INPUT ./figures/Schermata_20260604_115810.png
+INPUT ./figures/Schermata_20260604_115810.png
+INPUT ./figures/Schermata_20260604_115810.png
+INPUT ./figures/Schermata_20260604_115810.png
+INPUT ./figures/Schermata_20260604_115919.png
+INPUT ./figures/Schermata_20260604_115919.png
+INPUT ./figures/Schermata_20260604_115919.png
+INPUT ./figures/Schermata_20260604_115919.png
+INPUT ./figures/Schermata_20260604_115919.png
+INPUT ./figures/Schermata_20260604_120117.png
+INPUT ./figures/Schermata_20260604_120117.png
+INPUT ./figures/Schermata_20260604_120117.png
+INPUT ./figures/Schermata_20260604_120117.png
+INPUT ./figures/Schermata_20260604_120117.png
+INPUT ./figures/Schermata_20260604_120253.png
+INPUT ./figures/Schermata_20260604_120253.png
+INPUT ./figures/Schermata_20260604_120253.png
+INPUT ./figures/Schermata_20260604_120253.png
+INPUT ./figures/Schermata_20260604_120253.png
+INPUT ./figures/Schermata_20260604_120455.png
+INPUT ./figures/Schermata_20260604_120455.png
+INPUT ./figures/Schermata_20260604_120455.png
+INPUT ./figures/Schermata_20260604_120455.png
+INPUT ./figures/Schermata_20260604_120455.png
+INPUT ./figures/Schermata_20260604_120613.png
+INPUT ./figures/Schermata_20260604_120613.png
+INPUT ./figures/Schermata_20260604_120613.png
+INPUT ./figures/Schermata_20260604_120613.png
+INPUT ./figures/Schermata_20260604_120613.png
+INPUT ./chapters/Virtualizzazione.tex
+OUTPUT chapters/Virtualizzazione.aux
+INPUT ./chapters/Virtualizzazione.tex
+INPUT ./chapters/Virtualizzazione.tex
+INPUT chapters/Virtualizzazione.tex
+INPUT ./figures/Schermata_20260608_122606.png
+INPUT ./figures/Schermata_20260608_122606.png
+INPUT ./figures/Schermata_20260608_122606.png
+INPUT ./figures/Schermata_20260608_122606.png
+INPUT ./figures/Schermata_20260608_122606.png
+INPUT ./figures/Schermata_20260608_123244.png
+INPUT ./figures/Schermata_20260608_123244.png
+INPUT ./figures/Schermata_20260608_123244.png
+INPUT ./figures/Schermata_20260608_123244.png
+INPUT ./figures/Schermata_20260608_123244.png
+INPUT ./figures/Schermata_20260608_124411.png
+INPUT ./figures/Schermata_20260608_124411.png
+INPUT ./figures/Schermata_20260608_124411.png
+INPUT ./figures/Schermata_20260608_124411.png
+INPUT ./figures/Schermata_20260608_124411.png
+INPUT ./figures/Schermata_20260608_153424.png
+INPUT ./figures/Schermata_20260608_153424.png
+INPUT ./figures/Schermata_20260608_153424.png
+INPUT ./figures/Schermata_20260608_153424.png
+INPUT ./figures/Schermata_20260608_153424.png
+INPUT ./figures/Schermata_20260608_154419.png
+INPUT ./figures/Schermata_20260608_154419.png
+INPUT ./figures/Schermata_20260608_154419.png
+INPUT ./figures/Schermata_20260608_154419.png
+INPUT ./figures/Schermata_20260608_154419.png
+INPUT ./figures/Schermata_20260608_115837.png
+INPUT ./figures/Schermata_20260608_115837.png
+INPUT ./figures/Schermata_20260608_115837.png
+INPUT ./figures/Schermata_20260608_115837.png
+INPUT ./figures/Schermata_20260608_115837.png
+INPUT ./figures/Schermata_20260608_120709.png
+INPUT ./figures/Schermata_20260608_120709.png
+INPUT ./figures/Schermata_20260608_120709.png
+INPUT ./figures/Schermata_20260608_120709.png
+INPUT ./figures/Schermata_20260608_120709.png
+INPUT ./figures/Schermata_20260608_110233.png
+INPUT ./figures/Schermata_20260608_110233.png
+INPUT ./figures/Schermata_20260608_110233.png
+INPUT ./figures/Schermata_20260608_110233.png
+INPUT ./figures/Schermata_20260608_110233.png
+INPUT ./figures/Schermata_20260608_111337.png
+INPUT ./figures/Schermata_20260608_111337.png
+INPUT ./figures/Schermata_20260608_111337.png
+INPUT ./figures/Schermata_20260608_111337.png
+INPUT ./figures/Schermata_20260608_111337.png
+INPUT ./figures/Schermata_20260608_112010.png
+INPUT ./figures/Schermata_20260608_112010.png
+INPUT ./figures/Schermata_20260608_112010.png
+INPUT ./figures/Schermata_20260608_112010.png
+INPUT ./figures/Schermata_20260608_112010.png
+INPUT ./chapters/Cloud Computing.tex
+OUTPUT chapters/Cloud Computing.aux
+INPUT ./chapters/Cloud Computing.tex
+INPUT ./chapters/Cloud Computing.tex
+INPUT chapters/Cloud Computing.tex
+INPUT ./figures/Schermata_20260608_162747.png
+INPUT ./figures/Schermata_20260608_162747.png
+INPUT ./figures/Schermata_20260608_162747.png
+INPUT ./figures/Schermata_20260608_162747.png
+INPUT ./figures/Schermata_20260608_162747.png
+INPUT ./figures/Schermata_20260608_163044.png
+INPUT ./figures/Schermata_20260608_163044.png
+INPUT ./figures/Schermata_20260608_163044.png
+INPUT ./figures/Schermata_20260608_163044.png
+INPUT ./figures/Schermata_20260608_163044.png
+INPUT ./figures/Schermata_20260608_163547.png
+INPUT ./figures/Schermata_20260608_163547.png
+INPUT ./figures/Schermata_20260608_163547.png
+INPUT ./figures/Schermata_20260608_163547.png
+INPUT ./figures/Schermata_20260608_164020.png
+INPUT ./figures/Schermata_20260608_164020.png
+INPUT ./figures/Schermata_20260608_164020.png
+INPUT ./figures/Schermata_20260608_164020.png
+INPUT ./figures/Schermata_20260608_164020.png
+INPUT ./figures/Schermata_20260608_164410.png
+INPUT ./figures/Schermata_20260608_164410.png
+INPUT ./figures/Schermata_20260608_164410.png
+INPUT ./figures/Schermata_20260608_164410.png
+INPUT ./figures/Schermata_20260608_164410.png
+INPUT main.aux
+INPUT ./chapters/Protocollo_HTTP.aux
+INPUT ./chapters/Protocollo_HTTP.aux
+INPUT chapters/Protocollo_HTTP.aux
+INPUT ./chapters/Rappresentazione dei dati.aux
+INPUT ./chapters/Rappresentazione dei dati.aux
+INPUT chapters/Rappresentazione dei dati.aux
+INPUT ./chapters/Applicazioni Web.aux
+INPUT ./chapters/Applicazioni Web.aux
+INPUT chapters/Applicazioni Web.aux
+INPUT ./chapters/Servizi SOAP.aux
+INPUT ./chapters/Servizi SOAP.aux
+INPUT chapters/Servizi SOAP.aux
+INPUT ./chapters/Servizi REST.aux
+INPUT ./chapters/Servizi REST.aux
+INPUT chapters/Servizi REST.aux
+INPUT ./chapters/RPC - Remote Procedure Call.aux
+INPUT ./chapters/RPC - Remote Procedure Call.aux
+INPUT chapters/RPC - Remote Procedure Call.aux
+INPUT ./chapters/Javascript.aux
+INPUT ./chapters/Javascript.aux
+INPUT chapters/Javascript.aux
+INPUT ./chapters/AJAX-JS.aux
+INPUT ./chapters/AJAX-JS.aux
+INPUT chapters/AJAX-JS.aux
+INPUT ./chapters/Code Migration.aux
+INPUT ./chapters/Code Migration.aux
+INPUT chapters/Code Migration.aux
+INPUT ./chapters/Apache Hadoop.aux
+INPUT ./chapters/Apache Hadoop.aux
+INPUT chapters/Apache Hadoop.aux
+INPUT ./chapters/Virtualizzazione.aux
+INPUT ./chapters/Virtualizzazione.aux
+INPUT chapters/Virtualizzazione.aux
+INPUT ./chapters/Cloud Computing.aux
+INPUT ./chapters/Cloud Computing.aux
+INPUT chapters/Cloud Computing.aux
+INPUT ./main.out
+INPUT ./main.out
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/libertinus-type1/LibertinusSerif-Bold.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/libertinus-type1/LibertinusSerif-Italic.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/libertinus-type1/LibertinusSerif-Regular.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/bera/fvmb8a.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/bera/fvmr8a.pfb

@@ -1,0 +1,182 @@
+\chapter{Cammini ed esistenza con alternanza di colori}
+
+\section{Esistenza di cammini in cui si alterna il colore degli archi}
+
+\subsection{Definizione del problema}
+\begin{itemize}
+    \item \textbf{Input:} grafo $G = (V, E)$ (senza cappi) orientato:
+    \begin{itemize}
+        \item $V = \{1, 2, \dots, n\}$, insieme dei vertici;
+        \item $E \subseteq V^2$, insieme degli archi;
+        \item $col : E \rightarrow \{\text{red}, \text{green}\}$, funzione colore sugli archi.
+    \end{itemize}
+    \item \textbf{Output:} per ogni coppia di vertici $i$ e $j$, verificare se esiste un cammino $P_{ij}$ in cui si alternano archi verdi e rossi.
+\end{itemize}
+
+\subsection{Sottoproblema ausiliario}
+Per una generica coppia di vertici $i$ e $j$, definiamo il sottoproblema ausiliario di dimensione $(k, a, b)$, con $0 \le k \le n$ e $a, b \in \{\text{red}, \text{green}\}$:
+\begin{itemize}
+    \item verificare se esiste un cammino $P_{ij}^{(kab)}$ dal vertice $i$ al vertice $j$ tale che:
+    \begin{itemize}
+        \item se $k > 0$, eventuali vertici intermedi appartengono all'insieme $\{1, 2, \dots, k\}$;
+        \item se $k = 0$, non ci sono vertici intermedi;
+        \item il colore del primo arco è $a$, il colore dell'ultimo arco è $b$ e si alternano archi verdi e rossi.
+    \end{itemize}
+    \item \textbf{Coefficiente $c_{ij}^{(kab)}$:} vale $1$ sse $\exists P_{ij}^{(kab)}$ (e $0$ altrimenti).
+    \item \textbf{Numero di coefficienti per $i$ e $j$:} $4(n + 1)$.
+    \item \textbf{Soluzione:} $\bigvee \{ c_{ij}^{(nab)} \mid (a, b) \in \{\text{red}, \text{green}\}^2 \}$.
+\end{itemize}
+
+\subsection{Equazioni di ricorrenza}
+\begin{itemize}
+    \item \textbf{Casi base ($k = 0$):}
+    \begin{itemize}
+        \item $i = j$: $\forall (a, b) \in \{\text{red}, \text{green}\}^2, \quad c_{ij}^{(0ab)} = 0, \quad \nexists P_{ij}^{(0ab)}$;
+        \item $i \neq j \land (i, j) \in E$:
+        \begin{itemize}
+            \item $a = b \land a = col(i, j) \implies c_{ij}^{(0ab)} = 1, \quad P_{ij}^{(0ab)} = \langle i, j \rangle$;
+            \item $a = b \land a \neq col(i, j) \implies c_{ij}^{(0ab)} = 0, \quad \nexists P_{ij}^{(0ab)}$;
+            \item $a \neq b \implies c_{ij}^{(0ab)} = 0, \quad \nexists P_{ij}^{(0ab)}$;
+        \end{itemize}
+        \item $i \neq j \land (i, j) \notin E$: $\forall (a, b) \in \{\text{red}, \text{green}\}^2, \quad c_{ij}^{(0ab)} = 0, \quad \nexists P_{ij}^{(0ab)}$.
+    \end{itemize}
+
+    \item \textbf{Passo ricorsivo ($k > 0$):}
+    \begin{itemize}
+        \item se $k \notin P_{ij}^{(kab)}$:
+        \[
+            \exists P_{ij}^{(kab)} \iff \exists P_{ij}^{(k-1, a, b)} \implies c_{ij}^{(kab)} = c_{ij}^{(k-1, a, b)} \quad (E_1);
+        \]
+        \item se $k \in P_{ij}^{(kab)}$: il cammino si spezza in $k$ facendo combaciare i colori $c$ e $d$ dell'ultimo arco della prima parte e del primo arco della seconda parte con $c \neq d$:
+        \[
+            c_{ij}^{(kab)} = \bigvee \Big\{ c_{ik}^{(k-1, a, c)} \land c_{kj}^{(k-1, d, b)} \;\Big|\; (c, d) \in \{\text{red}, \text{green}\}^2 \land c \neq d \Big\} \quad (E_2).
+        \]
+        Esplicitando i due casi:
+        \[
+            c_{ij}^{(kab)} = \big(c_{ik}^{(k-1, a, \text{red})} \land c_{kj}^{(k-1, \text{green}, b)}\big) \lor \big(c_{ik}^{(k-1, a, \text{green})} \land c_{kj}^{(k-1, \text{red}, b)}\big).
+        \]
+    \end{itemize}
+    In definitiva:
+    \[
+        c_{ij}^{(kab)} = E_1 \lor E_2.
+    \]
+\end{itemize}
+
+\subsection{Possibili estensioni con tre colori}
+Con $col : E \rightarrow \{\text{red}, \text{green}, \text{blue}\}$ le slide propongono due varianti:
+\begin{enumerate}
+    \item verificare se esiste un cammino $P_{ij}$ in cui si alternano archi verdi e rossi;
+    \item verificare se esiste un cammino $P_{ij}$ in cui non si hanno archi consecutivi dello stesso colore.
+\end{enumerate}
+
+\section{Esistenza di cammini in cui si alterna il colore dei vertici}
+
+\subsection{Definizione del problema}
+\begin{itemize}
+    \item \textbf{Input:} grafo $G = (V, E)$ (senza cappi) orientato:
+    \begin{itemize}
+        \item $V = \{1, 2, \dots, n\}$, insieme dei vertici;
+        \item $E \subseteq V^2$, insieme degli archi;
+        \item $col : V \rightarrow \{\text{red}, \text{green}\}$, funzione colore sui vertici.
+    \end{itemize}
+    \item \textbf{Output:} per ogni coppia di vertici $i$ e $j$, verificare se esiste un cammino $P_{ij}$ in cui si alternano vertici verdi e rossi.
+\end{itemize}
+
+\subsection{Sottoproblema}
+Per i vertici $i$ e $j$, definiamo il sottoproblema di dimensione $k$ ($0 \le k \le n$): verificare se esiste un cammino $P_{ij}^{(k)}$ dal vertice $i$ al vertice $j$ tale che, se $k > 0$, eventuali vertici intermedi appartengono all'insieme $\{1, 2, \dots, k\}$ e, se $k = 0$, non ci sono vertici intermedi, e in cui si alternano vertici verdi e rossi.
+\begin{itemize}
+    \item \textbf{Coefficiente $c_{ij}^{(k)}$:} vale $1$ sse $\exists P_{ij}^{(k)}$ (e $0$ altrimenti).
+    \item \textbf{Numero di coefficienti:} $n + 1$.
+    \item \textbf{Soluzione:} coefficiente $c_{ij}^{(n)}$.
+\end{itemize}
+
+\subsection{Equazioni di ricorrenza}
+\begin{itemize}
+    \item \textbf{Casi base ($k = 0$):}
+    \begin{itemize}
+        \item $i = j \implies c_{ij}^{(0)} = 1, \quad P_{ij}^{(0)} = \langle i \rangle$;
+        \item $i \neq j \land (i, j) \in E \land col(i) = col(j) \implies c_{ij}^{(0)} = 0, \quad \nexists P_{ij}^{(0)}$;
+        \item $i \neq j \land (i, j) \in E \land col(i) \neq col(j) \implies c_{ij}^{(0)} = 1, \quad P_{ij}^{(0)} = \langle i, j \rangle$;
+        \item $i \neq j \land (i, j) \notin E \implies c_{ij}^{(0)} = 0, \quad \nexists P_{ij}^{(0)}$.
+    \end{itemize}
+
+    \item \textbf{Passo ricorsivo ($k > 0$):}
+    \begin{itemize}
+        \item se $k \notin P_{ij}^{(k)}$:
+        \[
+            \exists P_{ij}^{(k)} \iff \exists P_{ij}^{(k-1)} \implies c_{ij}^{(k)} = c_{ij}^{(k-1)} \quad (E_1);
+        \]
+        \item se $k \in P_{ij}^{(k)}$:
+        \[
+            \exists P_{ij}^{(k)} \iff \exists P_{ik}^{(k-1)} \land \exists P_{kj}^{(k-1)} \implies c_{ij}^{(k)} = c_{ik}^{(k-1)} \land c_{kj}^{(k-1)} \quad (E_2).
+        \]
+    \end{itemize}
+    In definitiva:
+    \[
+        c_{ij}^{(k)} = E_1 \lor E_2.
+    \]
+\end{itemize}
+
+\subsection{Possibili estensioni con tre colori}
+Con $col : V \rightarrow \{\text{red}, \text{green}, \text{blue}\}$ le slide propongono due varianti:
+\begin{enumerate}
+    \item verificare se esiste un cammino $P_{ij}$ in cui si alternano vertici verdi e rossi;
+    \item verificare se esiste un cammino $P_{ij}$ in cui non si hanno vertici consecutivi dello stesso colore.
+\end{enumerate}
+
+\section{Cammini minimi in cui si alterna il colore degli archi}
+
+\subsection{Definizione del problema}
+\begin{itemize}
+    \item \textbf{Input:} grafo $G = (V, E, w)$ (senza cappi) orientato e con archi pesati con valori positivi:
+    \begin{itemize}
+        \item $V = \{1, 2, \dots, n\}$, insieme dei vertici;
+        \item $E \subseteq V^2$, insieme degli archi;
+        \item $w : E \rightarrow \mathbb{R}^{+}$, funzione peso;
+        \item $col : E \rightarrow \{\text{red}, \text{green}\}$, funzione colore sugli archi.
+    \end{itemize}
+    \item \textbf{Output:} per ogni coppia di vertici $i$ e $j$, trovare il peso $d_{ij}$ del cammino minimo $P_{ij}$ in cui si alternano archi verdi e rossi.
+\end{itemize}
+
+\subsection{Sottoproblema ausiliario}
+Per i vertici $i$ e $j$, definiamo il sottoproblema ausiliario di dimensione $(k, a, b)$, con $0 \le k \le n$ e $a, b \in \{\text{red}, \text{green}\}$: trovare un cammino minimo $P_{ij}^{(kab)}$ dal vertice $i$ al vertice $j$ tale che, se $k > 0$, eventuali vertici intermedi appartengono all'insieme $\{1, 2, \dots, k\}$ e, se $k = 0$, non ci sono vertici intermedi, in cui il colore del primo arco è $a$, il colore dell'ultimo arco è $b$ e si alternano archi verdi e rossi.
+\begin{itemize}
+    \item \textbf{Coefficiente $d_{ij}^{(kab)}$:} peso di $P_{ij}^{(kab)}$.
+    \item \textbf{Numero di coefficienti per $i$ e $j$:} $4(n + 1)$.
+    \item \textbf{Valore ottimo $d_{ij}$:} $\min \{ d_{ij}^{(nab)} \mid (a, b) \in \{\text{red}, \text{green}\}^2 \}$.
+\end{itemize}
+
+\subsection{Equazioni di ricorrenza}
+\begin{itemize}
+    \item \textbf{Casi base ($k = 0$):}
+    \begin{itemize}
+        \item $i = j$: $\forall (a, b) \in \{\text{red}, \text{green}\}^2, \quad d_{ij}^{(0ab)} = +\infty, \quad \nexists P_{ij}^{(0ab)}$;
+        \item $i \neq j \land (i, j) \in E$:
+        \begin{itemize}
+            \item $a = b \land a = col(i, j) \implies d_{ij}^{(0ab)} = w(i, j), \quad P_{ij}^{(0ab)} = \langle i, j \rangle$;
+            \item $a = b \land a \neq col(i, j) \implies d_{ij}^{(0ab)} = +\infty, \quad \nexists P_{ij}^{(0ab)}$;
+            \item $a \neq b \implies d_{ij}^{(0ab)} = +\infty, \quad \nexists P_{ij}^{(0ab)}$;
+        \end{itemize}
+        \item $i \neq j \land (i, j) \notin E$: $\forall (a, b) \in \{\text{red}, \text{green}\}^2, \quad d_{ij}^{(0ab)} = +\infty, \quad \nexists P_{ij}^{(0ab)}$.
+    \end{itemize}
+
+    \item \textbf{Passo ricorsivo ($k > 0$):}
+    \begin{itemize}
+        \item se $k \notin P_{ij}^{(kab)}$:
+        \[
+            d_{ij}^{(kab)} = d_{ij}^{(k-1, a, b)} \quad (E_1), \qquad P_{ij}^{(kab)} = P_{ij}^{(k-1, a, b)};
+        \]
+        \item se $k \in P_{ij}^{(kab)}$:
+        \[
+            d_{ij}^{(kab)} = \min \Big\{ d_{ik}^{(k-1, a, c)} + d_{kj}^{(k-1, d, b)} \;\Big|\; (c, d) \in \{\text{red}, \text{green}\}^2 \land c \neq d \Big\} \quad (E_2).
+        \]
+        Esplicitando i due casi:
+        \[
+            d_{ij}^{(kab)} = \min \Big\{ d_{ik}^{(k-1, a, \text{red})} + d_{kj}^{(k-1, \text{green}, b)}, \; d_{ik}^{(k-1, a, \text{green})} + d_{kj}^{(k-1, \text{red}, b)} \Big\}.
+        \]
+    \end{itemize}
+    In definitiva:
+    \[
+        d_{ij}^{(kab)} = \min\{E_1, \, E_2\}.
+    \]
+\end{itemize}

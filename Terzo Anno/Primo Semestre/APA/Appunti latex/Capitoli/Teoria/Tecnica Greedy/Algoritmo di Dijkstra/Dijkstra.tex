@@ -1,1 +1,1191 @@
+
+\definecolor{nodegreen}{RGB}{146, 208, 80}
+\definecolor{pathcyan}{RGB}{0, 176, 240}
+\definecolor{weightblue}{RGB}{0, 112, 192}
+\definecolor{pathred}{RGB}{255, 0, 0}
+
+\usetikzlibrary{arrows.meta, decorations.pathmorphing, positioning}
+\usetikzlibrary{arrows.meta, positioning, shadows}
+
 \chapter{Algoritmo di Dijkstra}
+
+\section{Definizione del problema}
+
+\subsection{Input}
+\begin{gather*}
+    G = (V,E), \text{ grafo orientato pesato, può avere cicli} \\
+    \text{Un vertice } s \in V \text{ sorgente}
+\end{gather*}
+
+C'è da notare che $G$ non è un matroide grafico, quindi \uline{non si può applicare il teorema di rado}, bisognerà dimostrare la correttezza dell'algoritmo in un altro modo
+
+\subsection{Output}
+Per ogni $v \in V$(compresa la sorgente), trovare un cammino $P_{sv}$ di peso minimo dal vertice $s$ al vertice $v$
+
+\begin{itemize}
+    \item $\delta(s,v)$ è il peso di $P_{sv}$ ($+\infty$ se non esiste un cammino da $s$ a $v$)
+    \item $P_{ss} = \langle s \rangle, \quad \delta(s,s) = 0$, in generale il peso di un cammino da un vertice a se stesso è $0$
+\end{itemize}
+
+\section{Sottostruttura ottima}
+Sia $P_{sv} = \langle s, \dots, p, v \rangle$ un cammino minimo da $s$ a $v$
+
+\begin{center}
+    \begin{tikzpicture}[
+    node_style/.style={
+        circle, 
+        draw=black!85, 
+        very thick, 
+        minimum size=0.8cm, 
+        font=\bfseries\itshape\large
+    },
+    arrow_style/.style={
+        -{Stealth[length=3mm, width=2.5mm]}, 
+        very thick, 
+        black!85
+    }
+]
+
+    % Nodi
+    \node[node_style] (s) at (0, 0) {s};
+    \node[node_style] (p) at (6.5, 0.7) {p};
+    \node[node_style] (v) at (9, 0.2) {v};
+
+    % Cammino minimo ondulato da s a p
+    \draw[arrow_style, decorate, decoration={snake, amplitude=0.7mm, segment length=12mm, post length=3mm}] 
+        (s) -- (p) node[midway, above=8pt, text=teal!80!green, font=\large] {$\delta(s, p)$};
+
+    % Arco diretto da p a v
+    \draw[arrow_style] 
+        (p) -- (v) node[midway, above=5pt, text=teal!80!green, font=\large] {$w(p, v)$};
+
+    % Annotazione sotto il nodo p
+    \node[align=left, text=red!70!black, font=\small\itshape] (note) at (8.4, -1.2) {
+        predecessore di $v$ in un \\ 
+        cammino minimo
+    };
+
+    % Freccia curva dall'annotazione al nodo p
+    \draw[->, red!70!black, semithick] 
+        (note.west) to[out=180, in=-110] ([yshift=-2pt]p.south);
+\end{tikzpicture}
+\end{center}
+
+$\langle s, \dots, p \rangle$ è un cammino minimo da $s$ a $p \implies \delta(s,v) = \delta(s,p) + w(p,v)$  
+
+\newpage
+\section{Tecnica del rilassamento}
+
+\subsection{Attributi}
+
+Per ogni $v \in V$ si mantiene in ogni istante:
+\begin{itemize}
+    \item $v.d,$ peso $(\geq \delta(s,v))$ di un cammino da $s$ a $v$, potenzialmente dobbiamo cercare di batterlo per trovare il cammino minimo
+    \item $v.\pi,$ predecessore di $v$ in un cammino di peso $v.d$
+\end{itemize}
+
+\subsubsection{Stato di Inizializzazione}
+\begin{minipage}{0.45\textwidth}
+    \begin{itemize}
+    \item $\forall v \in V \backslash \{s\}, v.d = +\infty$
+    \item $s.d = 0$
+    \item $\forall v \in V, v.\pi = NIL$
+\end{itemize}
+\end{minipage}
+\hfil
+\begin{minipage}{0.45\textwidth}
+    \begin{algorithmic}
+        \Procedure{Initialize-Single-Source}{$G,s$}
+            \For{$\text{each } v\in V$}
+                \State $v.d = +\infty$
+                \State $v.\pi = NIL$
+            \EndFor
+            \State $s.d=0$
+        \EndProcedure
+    \end{algorithmic}
+\end{minipage}
+
+\subsubsection{Stato di Convergenza (Terminazione)}
+\begin{itemize}
+    \item $\forall v \in V, v.d = \delta(s,v)$
+    \item $\forall v \in V, v.\pi$ è il predecessore di $v$ in $P_{sv}$
+\end{itemize}
+
+\subsection{Come Dijkstra porta a convergenza ogni vertice?}
+\begin{enumerate}
+    \item Ogni $v.d$ viene progressivamente abbassato fino a $\delta(s,v)$ (e $v,\pi$ converge al predecessore di $v$ in $P_{sv}$)
+    \item $|E|$ passi di rilassamento, \uline{nella versoione ottimizzata} al più $|E|$ passi di rilassamento
+    \item Nel momento in cui un vertice raggiunge la convergenza, i suoi 2 attributi non cambiano più.\\(Non per forza i vertici convergono allo stesso tempo)
+\end{enumerate}
+
+Il 1° e 2° step sono generali per la tecnica del rilassamento (li si trovano anche in Floyd Warshall)
+
+\subsection{Passo di rilassamento}
+\noindent\textbf{Rilassamento del generico arco $(u, v)$}
+
+\vspace{0.4cm}
+
+\begin{center}
+\begin{tikzpicture}[
+    node/.style={
+        circle,
+        draw=black!85,
+        very thick,
+        minimum size=8.5mm,
+        inner sep=0pt,
+        font=\large\bfseries
+    },
+    wavy/.style={
+        ->,
+        >=Stealth,
+        ultra thick,
+        decorate,
+        decoration={snake, amplitude=0.8mm, segment length=6mm, post length=2.5mm}
+    }
+]
+
+    % Nodi
+    \node[node, fill=nodegreen] (s) at (0, 0) {$s$};
+    \node[node, fill=white]     (v) at (3.6, 1.1) {$v$};
+    \node[node, fill=white]     (u) at (2.9, -1.1) {$u$};
+
+    % Cammino ondulato azzurro da s a v
+    \draw[wavy, draw=pathcyan] (s.25) -- (v.180);
+
+    % Cammino ondulato rosso da s a u
+    \draw[wavy, draw=pathred] (s.-30) -- (u.180);
+
+    % Arco diretto (u, v)
+    \draw[->, >=Stealth, ultra thick, draw=black!85] (u) -- (v)
+        node[midway, right=4pt, text=weightblue, font=\large] {$w(u,v)$};
+
+    % Annotazioni testuali a destra dei nodi v e u
+    \node[anchor=west, font=\large] at ([xshift=4pt]v.east) {
+        $\boldsymbol{v.d}$ è il peso di un \textcolor{pathcyan}{\textbf{cammino}} da $s$ a $v$
+    };
+
+    \node[anchor=west, font=\large] at ([xshift=4pt]u.east) {
+        $\boldsymbol{u.d}$ è il peso di un \textcolor{pathred}{\textbf{cammino}} da $s$ a $u$
+    };
+
+\end{tikzpicture}
+\end{center}
+
+Quello che facciamo è confrontare $u.d + w(u,v)$ e $v.d$ per trovare il migliore tra i 2
+
+\subsubsection{Pseudocodice}
+
+\begin{center}
+    \begin{algorithmic}
+        \Procedure{Relax}{$u,v,w$}
+            \If{$v.d > u.d + w(u,v)$} \Comment{Viene rilassato se TRUE}
+                \State $v.d = u.d + w(u,v)$ 
+                \State $v.\pi = u$
+            \EndIf
+        \EndProcedure
+    \end{algorithmic}
+\end{center}
+
+\section{Algorimto di Dijkstra}
+
+\subsection{Procedimento}
+\begin{enumerate}
+    \item Si parte da un insieme $S$ vuoto
+    \item Viene estratta da $V - S$ il vertice $u$ con il minimo valore dell'attributo $d$ e viene aggiunto a $S$.\\Si dimostra che:
+    \begin{itemize}
+        \item $u.d = \delta(s,u)$
+        \item $u.\pi$ è predecessore di $u$ in $P_{su}$ 
+    \end{itemize}
+    \item Per ogni arco $(u,v)$, viene invocata Relax($u,v,w$)
+    \item Si ripete dallo step 2 fino a quando $V-S$ è vuoto
+\end{enumerate}
+
+\subsection{Pseudocodice}
+
+\begin{algorithmic}
+    \Procedure{Dijkstra}{$G,w,s$}
+        \State $S =$empty set
+        \State $Q =$empty min\_priority queue \Comment{$V-S$}
+
+        \State \Call{Initialize-Single-Source}{$G,s$}
+
+        \For{each $v \in V$}
+            \State \Call{Insert}{$Q,v$}
+        \EndFor
+
+        \While{$Q = \emptyset$} \Comment{FInchè $V-S$ non risulta vuoto}
+            \State $u =$ \Call{Extract-Min}{$Q$}
+            \State $S = S \cup \{u\}$
+
+            \For{each $v \in adj(u)$}
+                \State \Call{Relax}{$u,v,w$}
+                \If{$v.d$ has been decrease}
+                    \State \Call{Decrease-Key}{($Q,v,v.d$)} \Comment{Update della priority-queue}
+                \EndIf
+            \EndFor
+
+        \EndWhile
+
+    \EndProcedure
+\end{algorithmic}
+
+\newpage
+
+\definecolor{qblue}{RGB}{0, 112, 192}
+\definecolor{sgreen}{RGB}{0, 176, 80}
+\definecolor{annpurple}{RGB}{138, 43, 226}
+
+% Stili TikZ comuni per tutti i passi
+% =========================================================================
+% ESEMPIO COMPLETO DI ESECUZIONE DELL'ALGORITMO DI DIJKSTRA (PASSI 1 - 40)
+% Pacchetti richiesti nel preambolo: amsmath, amssymb, xcolor, tikz
+% Librerie TikZ richieste: \usetikzlibrary{arrows.meta, positioning}
+% =========================================================================
+
+\definecolor{qblue}{RGB}{0, 112, 192}
+\definecolor{sgreen}{RGB}{0, 176, 80}
+\definecolor{annpurple}{RGB}{138, 43, 226}
+
+\tikzset{
+    dnode/.style={circle, draw=black!85, very thick, minimum size=6.5mm, inner sep=0pt, font=\normalsize\bfseries},
+    nwhite/.style={dnode, fill=white, text=black},
+    nblue/.style={dnode, fill=qblue, text=white},
+    nblue_red/.style={dnode, fill=qblue, text=white, draw=red, line width=2pt},
+    ngreen/.style={dnode, fill=sgreen, text=white},
+    ngreen_red/.style={dnode, fill=sgreen, text=white, draw=red, line width=2pt},
+    dedge/.style={-{Stealth[length=2.5mm]}, ultra thick, draw=black!85},
+    dedge_red/.style={-{Stealth[length=2.5mm]}, ultra thick, draw=red},
+    dedge_gray/.style={-{Stealth[length=2.5mm]}, ultra thick, draw=gray!60},
+    dlbl/.style={font=\footnotesize\bfseries, text=red},
+    wlbl/.style={font=\footnotesize, text=black!85}
+}
+
+\newcommand{\dijkhl}[1]{\textcolor{red}{\underline{\textcolor{black}{#1}}}}
+
+\newif\ifdijkshowS
+\newif\ifdijklegend
+\newif\ifdijkpA
+\newif\ifdijkpB
+\newif\ifdijkpC
+\newif\ifdijkpD
+\newif\ifdijkpDb
+\newif\ifdijkpE
+
+\pgfkeys{
+    /dijk/.is family, /dijk,
+    default/.style={
+        S={}, showS=true, legend=false,
+        n2=nblue, n5=nblue, n1=nblue, n3=nblue, n4=nblue,
+        l2={0, NIL}, l5={$+\infty$, NIL}, l1={$+\infty$, NIL}, l3={$+\infty$, NIL}, l4={$+\infty$, NIL},
+        e25=dedge, e23=dedge, e51=dedge, e53=dedge, e35=dedge,
+        e31=dedge, e34=dedge, e42=dedge, e14=dedge, e41=dedge,
+        p1=false, p2=false, p3=false, p4=false, p4b=false, p5=false,
+        ext={}, adj={}
+    },
+    S/.store in=\dijkS,
+    showS/.is if=dijkshowS,
+    legend/.is if=dijklegend,
+    n2/.code={\tikzset{cur n2/.style={#1}}},
+    n5/.code={\tikzset{cur n5/.style={#1}}},
+    n1/.code={\tikzset{cur n1/.style={#1}}},
+    n3/.code={\tikzset{cur n3/.style={#1}}},
+    n4/.code={\tikzset{cur n4/.style={#1}}},
+    l2/.store in=\dijkltwo,
+    l5/.store in=\dijklfive,
+    l1/.store in=\dijklone,
+    l3/.store in=\dijklthree,
+    l4/.store in=\dijklfour,
+    e25/.code={\tikzset{cur e25/.style={#1}}},
+    e23/.code={\tikzset{cur e23/.style={#1}}},
+    e51/.code={\tikzset{cur e51/.style={#1}}},
+    e53/.code={\tikzset{cur e53/.style={#1}}},
+    e35/.code={\tikzset{cur e35/.style={#1}}},
+    e31/.code={\tikzset{cur e31/.style={#1}}},
+    e34/.code={\tikzset{cur e34/.style={#1}}},
+    e42/.code={\tikzset{cur e42/.style={#1}}},
+    e14/.code={\tikzset{cur e14/.style={#1}}},
+    e41/.code={\tikzset{cur e41/.style={#1}}},
+    p1/.is if=dijkpA,
+    p2/.is if=dijkpB,
+    p3/.is if=dijkpC,
+    p4/.is if=dijkpD,
+    p4b/.is if=dijkpDb,
+    p5/.is if=dijkpE,
+    ext/.store in=\dijkext,
+    adj/.store in=\dijkadj
+}
+
+% Macro unica per disegnare il grafo in qualsiasi stato
+\newcommand{\dijkstragraph}[1]{%
+\begin{tikzpicture}[scale=0.75, transform shape]
+    \pgfkeys{/dijk, default, #1}
+    \useasboundingbox (-0.95, -3.1) rectangle (5.95, 2.6);
+
+    % Insieme S in alto a sinistra
+    \ifdijkshowS
+        \node[anchor=west, font=\small] at (-0.85, 2.35) {$S = \dijkS$};
+    \fi
+
+    % Nodi
+    \node[cur n2] (n2) at (0, 0)     {2};
+    \node[cur n5] (n5) at (2.2, 1.3) {5};
+    \node[cur n1] (n1) at (5.0, 1.3) {1};
+    \node[cur n3] (n3) at (2.2,-1.1) {3};
+    \node[cur n4] (n4) at (5.0,-1.1) {4};
+
+    % Etichetta sorgente s
+    \node[left=2pt of n2, font=\normalsize\bfseries] {s};
+
+    % Etichette rosse (d, pi)
+    \node[above=2pt of n2, dlbl] {\dijkltwo};
+    \node[above=2pt of n5, dlbl] {\dijklfive};
+    \node[above=2pt of n1, dlbl] {\dijklone};
+    \node[below=2pt of n3, dlbl] {\dijklthree};
+    \node[below=2pt of n4, dlbl] {\dijklfour};
+
+    % Archi
+    \draw[cur e25] (n2) -- node[wlbl, above left=-1pt] {10} (n5);
+    \draw[cur e23] (n2) -- node[wlbl, below left=-1pt] {5} (n3);
+    \draw[cur e51] (n5) -- node[wlbl, above=1pt] {1} (n1);
+    \draw[cur e53] ([xshift=-3pt]n5.south) -- node[wlbl, left=1pt] {2} ([xshift=-3pt]n3.north);
+    \draw[cur e35] ([xshift=3pt]n3.north)  -- node[wlbl, right=1pt] {3} ([xshift=3pt]n5.south);
+    \draw[cur e31] (n3) -- node[wlbl, above left=-2pt, pos=0.45] {9} (n1);
+    \draw[cur e34] (n3) -- node[wlbl, below=1pt] {2} (n4);
+    \draw[cur e42] (n4.170) -- node[wlbl, above=1pt, pos=0.22] {7} (n2.-5);
+    \draw[cur e14] ([xshift=-3pt]n1.south) -- node[wlbl, left=1pt] {4} ([xshift=-3pt]n4.north);
+    \draw[cur e41] ([xshift=3pt]n4.north)  -- node[wlbl, right=1pt] {6} ([xshift=3pt]n1.south);
+
+    % Frecce viola sugli adiacenti
+    \ifdijkpA  \draw[->, >=Stealth, thick, annpurple] (5.85,  1.60) -- (5.45,  1.35); \fi
+    \ifdijkpB  \draw[->, >=Stealth, thick, annpurple] (-0.85,-0.95) -- (-0.28,-0.35); \fi
+    \ifdijkpC  \draw[->, >=Stealth, thick, annpurple] (1.20, -1.70) -- (1.75, -1.35); \fi
+    \ifdijkpD  \draw[->, >=Stealth, thick, annpurple] (5.85, -0.80) -- (5.45, -1.05); \fi
+    \ifdijkpDb \draw[->, >=Stealth, thick, annpurple] (5.85, -1.85) -- (5.42, -1.38); \fi
+    \ifdijkpE  \draw[->, >=Stealth, thick, annpurple] (3.10,  2.00) -- (2.60,  1.55); \fi
+
+    % Legenda (passo 3) e annotazioni in basso
+    \ifdijklegend
+        \node[nblue, minimum size=5mm] (leg) at (-0.55, -2.35) {};
+        \node[right=3pt of leg, font=\small] {$\boldsymbol{\rightarrow}\ Q$};
+    \fi
+    \node[anchor=west, font=\small] at (-0.85, -2.35) {\dijkext};
+    \node[anchor=west, font=\small] at (2.20,  -2.85) {\dijkadj};
+\end{tikzpicture}%
+}
+
+% Helper per impaginare ogni passo in una colonna da 48%
+\newcommand{\dijkbox}[2]{%
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+{\small\textbf{#1}}\\[0.15cm]
+\dijkstragraph{#2}
+\end{minipage}%
+}
+
+\subsection{Esempio di esecuzione dell'Algoritmo di Dijkstra}
+
+% ==================== PASSO 1 & PASSO 2 ====================
+\noindent
+\dijkbox{1. Grafo iniziale $G = (V, E, w)$}{%
+    showS=false, n2=nwhite, n5=nwhite, n1=nwhite, n3=nwhite, n4=nwhite,
+    l2={}, l5={}, l1={}, l3={}, l4={}
+}\hfill
+\dijkbox{2. \textsc{Initialize-Single-Source}$(G, s)$}{%
+    showS=false, n2=nwhite, n5=nwhite, n1=nwhite, n3=nwhite, n4=nwhite
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 3 & PASSO 4 ====================
+\noindent
+\dijkbox{3. Inserimento in coda $Q$}{%
+    S={\{\}}, legend=true
+}\hfill
+\dijkbox{4. Scelta del minimo in $Q$}{%
+    S={\{\}}, ext={Estrazione da $Q$ del vertice ?}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 5 & PASSO 6 ====================
+\noindent
+\dijkbox{5. Estrazione del vertice $2$}{%
+    S={\{2\}}, n2=ngreen_red, ext={Estrazione da $Q$ del vertice $2$}
+}\hfill
+\dijkbox{6. Ricerca degli adiacenti di $2$}{%
+    S={\{2\}}, n2=ngreen_red,
+    ext={Estrazione da $Q$ del vertice $2$}, adj={Adiacenti $\rightarrow$ ?}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 7 & PASSO 8 ====================
+\noindent
+\dijkbox{7. Adiacenti individuati: $3, 5$}{%
+    S={\{2\}}, n2=ngreen_red, p3=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $2$}, adj={Adiacenti $\rightarrow 3, 5$}
+}\hfill
+\dijkbox{8. Esame dell'arco $(2, 3)$}{%
+    S={\{2\}}, n2=ngreen_red, n3=nblue_red, e23=dedge_red, p3=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $2$}, adj={Adiacenti $\rightarrow$ \dijkhl{3}, $5$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 9 & PASSO 10 ====================
+\noindent
+\dijkbox{9. Rilassamento $(2, 3)$: $3.d = 5$, $3.\pi = 2$}{%
+    S={\{2\}}, n2=ngreen_red, n3=nblue_red, l3={5, 2}, e23=dedge_gray, p3=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $2$}, adj={Adiacenti $\rightarrow$ \dijkhl{3}, $5$}
+}\hfill
+\dijkbox{10. Esame dell'arco $(2, 5)$}{%
+    S={\{2\}}, n2=ngreen_red, n5=nblue_red, l3={5, 2}, e23=dedge_gray, e25=dedge_red, p3=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $2$}, adj={Adiacenti $\rightarrow 3$, \dijkhl{5}}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 11 & PASSO 12 ====================
+\noindent
+\dijkbox{11. Rilassamento $(2, 5)$: $5.d = 10$, $5.\pi = 2$}{%
+    S={\{2\}}, n2=ngreen_red, n5=nblue_red, l3={5, 2}, l5={10, 2}, e23=dedge_gray, e25=dedge_gray, p3=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $2$}, adj={Adiacenti $\rightarrow 3$, \dijkhl{5}}
+}\hfill
+\dijkbox{12. Nuova estrazione del minimo da $Q$}{%
+    S={\{2\}}, n2=ngreen, l3={5, 2}, l5={10, 2}, e23=dedge_gray, e25=dedge_gray,
+    ext={Estrazione da $Q$ del vertice ?}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 13 & PASSO 14 ====================
+\noindent
+\dijkbox{13. Estrazione del vertice $3$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, l3={5, 2}, l5={10, 2}, e23=dedge_gray, e25=dedge_gray,
+    ext={Estrazione da $Q$ del vertice $3$}
+}\hfill
+\dijkbox{14. Ricerca degli adiacenti di $3$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, l3={5, 2}, l5={10, 2}, e23=dedge_gray, e25=dedge_gray,
+    ext={Estrazione da $Q$ del vertice $3$}, adj={Adiacenti $\rightarrow$ ?}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 15 & PASSO 16 ====================
+\noindent
+\dijkbox{15. Adiacenti individuati: $1, 4, 5$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, l3={5, 2}, l5={10, 2}, e23=dedge_gray, e25=dedge_gray,
+    p1=true, p4=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $3$}, adj={Adiacenti $\rightarrow 1, 4, 5$}
+}\hfill
+\dijkbox{16. Esame dell'arco $(3, 1)$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, n1=nblue_red, l3={5, 2}, l5={10, 2},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_red, p1=true, p4=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $3$}, adj={Adiacenti $\rightarrow$ \dijkhl{1}, $4, 5$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 17 & PASSO 18 ====================
+\noindent
+\dijkbox{17. Rilassamento $(3, 1)$: $1.d = 14$, $1.\pi = 3$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, n1=nblue_red, l3={5, 2}, l5={10, 2}, l1={14, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, p1=true, p4=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $3$}, adj={Adiacenti $\rightarrow$ \dijkhl{1}, $4, 5$}
+}\hfill
+\dijkbox{18. Esame dell'arco $(3, 4)$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, n4=nblue_red, l3={5, 2}, l5={10, 2}, l1={14, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_red, p1=true, p4=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $3$}, adj={Adiacenti $\rightarrow 1$, \dijkhl{4}, $5$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 19 & PASSO 20 ====================
+\noindent
+\dijkbox{19. Rilassamento $(3, 4)$: $4.d = 7$, $4.\pi = 3$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, n4=nblue_red, l3={5, 2}, l5={10, 2}, l1={14, 3}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, p1=true, p4=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $3$}, adj={Adiacenti $\rightarrow 1$, \dijkhl{4}, $5$}
+}\hfill
+\dijkbox{20. Esame dell'arco $(3, 5)$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, n5=nblue_red, l3={5, 2}, l5={10, 2}, l1={14, 3}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_red, p1=true, p4=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $3$}, adj={Adiacenti $\rightarrow 1, 4$, \dijkhl{5}}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 21 & PASSO 22 ====================
+\noindent
+\dijkbox{21. Rilassamento $(3, 5)$: $5.d = 8$, $5.\pi = 3$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen_red, n5=nblue_red, l3={5, 2}, l5={8, 3}, l1={14, 3}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, p1=true, p4=true, p5=true,
+    ext={Estrazione da $Q$ del vertice $3$}, adj={Adiacenti $\rightarrow 1, 4$, \dijkhl{5}}
+}\hfill
+\dijkbox{22. Nuova estrazione del minimo da $Q$}{%
+    S={\{2, 3\}}, n2=ngreen, n3=ngreen, l3={5, 2}, l5={8, 3}, l1={14, 3}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray,
+    ext={Estrazione da $Q$ del vertice ?}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 23 & PASSO 24 ====================
+\noindent
+\dijkbox{23. Estrazione del vertice $4$}{%
+    S={\{2, 3, 4\}}, n2=ngreen, n3=ngreen, n4=ngreen_red, l3={5, 2}, l5={8, 3}, l1={14, 3}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray,
+    ext={Estrazione da $Q$ del vertice $4$}
+}\hfill
+\dijkbox{24. Adiacenti individuati: $1, 2$}{%
+    S={\{2, 3, 4\}}, n2=ngreen, n3=ngreen, n4=ngreen_red, l3={5, 2}, l5={8, 3}, l1={14, 3}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray,
+    p1=true, p2=true,
+    ext={Estrazione da $Q$ del vertice $4$}, adj={Adiacenti $\rightarrow 1, 2$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 25 & PASSO 26 ====================
+\noindent
+\dijkbox{25. Esame dell'arco $(4, 1)$}{%
+    S={\{2, 3, 4\}}, n2=ngreen, n3=ngreen, n4=ngreen_red, n1=nblue_red,
+    l3={5, 2}, l5={8, 3}, l1={14, 3}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_red,
+    p1=true, p2=true,
+    ext={Estrazione da $Q$ del vertice $4$}, adj={Adiacenti $\rightarrow$ \dijkhl{1}, $2$}
+}\hfill
+\dijkbox{26. Rilassamento $(4, 1)$: $1.d = 13$, $1.\pi = 4$}{%
+    S={\{2, 3, 4\}}, n2=ngreen, n3=ngreen, n4=ngreen_red, n1=nblue_red,
+    l3={5, 2}, l5={8, 3}, l1={13, 4}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray,
+    p1=true, p2=true,
+    ext={Estrazione da $Q$ del vertice $4$}, adj={Adiacenti $\rightarrow$ \dijkhl{1}, $2$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 27 & PASSO 28 ====================
+\noindent
+\dijkbox{27. Esame dell'arco $(4, 2)$}{%
+    S={\{2, 3, 4\}}, n2=ngreen_red, n3=ngreen, n4=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={13, 4}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e42=dedge_red,
+    p1=true, p2=true,
+    ext={Estrazione da $Q$ del vertice $4$}, adj={Adiacenti $\rightarrow 1$, \dijkhl{2}}
+}\hfill
+\dijkbox{28. Nessun aggiornamento su $(4, 2)$}{%
+    S={\{2, 3, 4\}}, n2=ngreen_red, n3=ngreen, n4=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={13, 4}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray,
+    p1=true, p2=true,
+    ext={Estrazione da $Q$ del vertice $4$}, adj={Adiacenti $\rightarrow 1$, \dijkhl{2}}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 29 & PASSO 30 ====================
+\noindent
+\dijkbox{29. Nuova estrazione del minimo da $Q$}{%
+    S={\{2, 3, 4\}}, n2=ngreen, n3=ngreen, n4=ngreen,
+    l3={5, 2}, l5={8, 3}, l1={13, 4}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray,
+    ext={Estrazione da $Q$ del vertice ?}
+}\hfill
+\dijkbox{30. Estrazione del vertice $5$}{%
+    S={\{2, 3, 4, 5\}}, n2=ngreen, n3=ngreen, n4=ngreen, n5=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={13, 4}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray,
+    ext={Estrazione da $Q$ del vertice $5$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 31 & PASSO 32 ====================
+\noindent
+\dijkbox{31. Ricerca degli adiacenti di $5$}{%
+    S={\{2, 3, 4, 5\}}, n2=ngreen, n3=ngreen, n4=ngreen, n5=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={13, 4}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray,
+    ext={Estrazione da $Q$ del vertice $5$}, adj={Adiacenti $\rightarrow$ ?}
+}\hfill
+\dijkbox{32. Adiacenti individuati: $1, 3$}{%
+    S={\{2, 3, 4, 5\}}, n2=ngreen, n3=ngreen, n4=ngreen, n5=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={13, 4}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray,
+    p1=true, p3=true,
+    ext={Estrazione da $Q$ del vertice $5$}, adj={Adiacenti $\rightarrow 1, 3$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 33 & PASSO 34 ====================
+\noindent
+\dijkbox{33. Esame dell'arco $(5, 1)$}{%
+    S={\{2, 3, 4, 5\}}, n2=ngreen, n3=ngreen, n4=ngreen, n5=ngreen_red, n1=nblue_red,
+    l3={5, 2}, l5={8, 3}, l1={13, 4}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e51=dedge_red,
+    p1=true, p3=true,
+    ext={Estrazione da $Q$ del vertice $5$}, adj={Adiacenti $\rightarrow$ \dijkhl{1}, $3$}
+}\hfill
+\dijkbox{34. Rilassamento $(5, 1)$: $1.d = 9$, $1.\pi = 5$}{%
+    S={\{2, 3, 4, 5\}}, n2=ngreen, n3=ngreen, n4=ngreen, n5=ngreen_red, n1=nblue_red,
+    l3={5, 2}, l5={8, 3}, l1={9, 5}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e51=dedge_gray,
+    p1=true, p3=true,
+    ext={Estrazione da $Q$ del vertice $5$}, adj={Adiacenti $\rightarrow$ \dijkhl{1}, $3$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 35 & PASSO 36 ====================
+\noindent
+\dijkbox{35. Esame dell'arco $(5, 3)$}{%
+    S={\{2, 3, 4, 5\}}, n2=ngreen, n3=ngreen_red, n4=ngreen, n5=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={9, 5}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e51=dedge_gray, e53=dedge_red,
+    p1=true, p3=true,
+    ext={Estrazione da $Q$ del vertice $5$}, adj={Adiacenti $\rightarrow 1$, \dijkhl{3}}
+}\hfill
+\dijkbox{36. Nuova estrazione del minimo da $Q$}{%
+    S={\{2, 3, 4, 5\}}, n2=ngreen, n3=ngreen, n4=ngreen, n5=ngreen,
+    l3={5, 2}, l5={8, 3}, l1={9, 5}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e51=dedge_gray,
+    ext={Estrazione da $Q$ del vertice ?}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 37 & PASSO 38 ====================
+\noindent
+\dijkbox{37. Estrazione del vertice $1$}{%
+    S={\{2, 3, 4, 5, 1\}}, n2=ngreen, n3=ngreen, n4=ngreen, n5=ngreen, n1=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={9, 5}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e51=dedge_gray,
+    ext={Estrazione da $Q$ del vertice $1$}
+}\hfill
+\dijkbox{38. Adiacenti individuati: $4$}{%
+    S={\{2, 3, 4, 5, 1\}}, n2=ngreen, n3=ngreen, n4=ngreen, n5=ngreen, n1=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={9, 5}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e51=dedge_gray,
+    p4b=true,
+    ext={Estrazione da $Q$ del vertice $1$}, adj={Adiacenti $\rightarrow 4$}
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 39 & PASSO 40 ====================
+\noindent
+\dijkbox{39. Esame dell'arco $(1, 4)$}{%
+    S={\{2, 3, 4, 5, 1\}}, n2=ngreen, n3=ngreen, n4=ngreen_red, n5=ngreen, n1=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={9, 5}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e51=dedge_gray, e14=dedge_red,
+    p4b=true,
+    ext={Estrazione da $Q$ del vertice $1$}, adj={Adiacenti $\rightarrow$ \dijkhl{4}}
+}\hfill
+\dijkbox{40. Terminazione ($Q = \emptyset$, nessun agg. su $(1, 4)$)}{%
+    S={\{2, 3, 4, 5, 1\}}, n2=ngreen, n3=ngreen, n4=ngreen_red, n5=ngreen, n1=ngreen_red,
+    l3={5, 2}, l5={8, 3}, l1={9, 5}, l4={7, 3},
+    e23=dedge_gray, e25=dedge_gray, e31=dedge_gray, e34=dedge_gray, e35=dedge_gray, e41=dedge_gray, e51=dedge_gray,
+    p4b=true,
+    ext={Estrazione da $Q$ del vertice $1$}, adj={Adiacenti $\rightarrow$ \dijkhl{4}}
+}
+
+\newpage
+% =========================================================================
+% COSTRUZIONE DELL'ALBERO DEI PREDECESSORI G_\pi = (V_\pi, E_\pi)
+% Pacchetti richiesti nel preambolo: amsmath, amssymb, xcolor, tikz
+% Librerie TikZ richieste: \usetikzlibrary{arrows.meta, positioning}
+% =========================================================================
+
+\definecolor{vcyan}{RGB}{0, 176, 240}
+\definecolor{treeblue}{RGB}{0, 112, 192}
+
+\tikzset{
+    pnode/.style={circle, draw=black!85, very thick, minimum size=6.5mm, inner sep=0pt, font=\normalsize\bfseries},
+    pnwhite/.style={pnode, fill=white, text=black},
+    pncyan/.style={pnode, fill=vcyan, text=white},
+    pedge_faint/.style={-{Stealth[length=2.5mm]}, ultra thick, draw=gray!35},
+    pedge_blue/.style={-{Stealth[length=2.5mm]}, ultra thick, draw=treeblue},
+    pdlbl/.style={font=\footnotesize\bfseries, text=red},
+    pwlbl/.style={font=\footnotesize, text=black!85}
+}
+
+\newif\ifpredshowV
+\newif\ifpredshowE
+
+\pgfkeys{
+    /pred/.is family, /pred,
+    default/.style={
+        nstyle=pncyan,
+        showV=true, showE=true,
+        e25=pedge_faint, e23=pedge_faint, e51=pedge_faint, e53=pedge_faint, e35=pedge_faint,
+        e31=pedge_faint, e34=pedge_faint, e42=pedge_faint, e14=pedge_faint, e41=pedge_faint
+    },
+    nstyle/.code={\tikzset{cur pnode/.style={#1}}},
+    showV/.is if=predshowV,
+    showE/.is if=predshowE,
+    e25/.code={\tikzset{cur pe25/.style={#1}}},
+    e23/.code={\tikzset{cur pe23/.style={#1}}},
+    e51/.code={\tikzset{cur pe51/.style={#1}}},
+    e53/.code={\tikzset{cur pe53/.style={#1}}},
+    e35/.code={\tikzset{cur pe35/.style={#1}}},
+    e31/.code={\tikzset{cur pe31/.style={#1}}},
+    e34/.code={\tikzset{cur pe34/.style={#1}}},
+    e42/.code={\tikzset{cur pe42/.style={#1}}},
+    e14/.code={\tikzset{cur pe14/.style={#1}}},
+    e41/.code={\tikzset{cur pe41/.style={#1}}}
+}
+
+% Macro unica per l'albero dei predecessori
+\newcommand{\predgraph}[1]{%
+\begin{tikzpicture}[scale=0.75, transform shape]
+    \pgfkeys{/pred, default, #1}
+    \useasboundingbox (-0.95, -2.85) rectangle (5.85, 2.25);
+
+    % Nodi
+    \node[cur pnode] (n2) at (0, 0)     {2};
+    \node[cur pnode] (n5) at (2.2, 1.3) {5};
+    \node[cur pnode] (n1) at (5.0, 1.3) {1};
+    \node[cur pnode] (n3) at (2.2,-1.1) {3};
+    \node[cur pnode] (n4) at (5.0,-1.1) {4};
+
+    % Etichetta sorgente s
+    \node[left=2pt of n2, font=\normalsize\bfseries] {s};
+
+    % Etichette finali (d, pi)
+    \node[above=2pt of n2, pdlbl] {0, NIL};
+    \node[above=2pt of n5, pdlbl] {8, 3};
+    \node[above=2pt of n1, pdlbl] {9, 5};
+    \node[below=2pt of n3, pdlbl] {5, 2};
+    \node[below=2pt of n4, pdlbl] {7, 3};
+
+    % Archi
+    \draw[cur pe25] (n2) -- node[pwlbl, above left=-1pt] {10} (n5);
+    \draw[cur pe23] (n2) -- node[pwlbl, below left=-1pt] {5} (n3);
+    \draw[cur pe51] (n5) -- node[pwlbl, above=1pt] {1} (n1);
+    \draw[cur pe53] ([xshift=-3pt]n5.south) -- node[pwlbl, left=1pt] {2} ([xshift=-3pt]n3.north);
+    \draw[cur pe35] ([xshift=3pt]n3.north)  -- node[pwlbl, right=1pt] {3} ([xshift=3pt]n5.south);
+    \draw[cur pe31] (n3) -- node[pwlbl, above left=-2pt, pos=0.45] {9} (n1);
+    \draw[cur pe34] (n3) -- node[pwlbl, below=1pt] {2} (n4);
+    \draw[cur pe42] (n4.170) -- node[pwlbl, above=1pt, pos=0.22] {7} (n2.-5);
+    \draw[cur pe14] ([xshift=-3pt]n1.south) -- node[pwlbl, left=1pt] {4} ([xshift=-3pt]n4.north);
+    \draw[cur pe41] ([xshift=3pt]n4.north)  -- node[pwlbl, right=1pt] {6} ([xshift=3pt]n1.south);
+
+    % Annotazioni V_\pi ed E_\pi in basso (ben distanziate dalle etichette dei nodi 3 e 4)
+    \ifpredshowV
+        \node[anchor=west, font=\small] at (-0.85, -2.45) {$\boldsymbol{V_\pi} = \{1, 2, 3, 4, 5\}$};
+    \fi
+    \ifpredshowE
+        \node[anchor=west, font=\small, inner sep=1pt] (epL) at (2.45, -2.45) {$\boldsymbol{E_\pi} = \{$};
+        \draw[pedge_blue] ([xshift=2pt]epL.east) -- ++(0.85, 0) coordinate (epEnd);
+        \node[anchor=west, font=\small, inner sep=1pt] at ([xshift=2pt]epEnd) {$\}$};
+    \fi
+\end{tikzpicture}%
+}
+
+\newcommand{\predbox}[2]{%
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+{\small\textbf{#1}}\\[0.15cm]
+\predgraph{#2}
+\end{minipage}%
+}
+
+\subsection{Costruzione dell'albero dei predecessori $G_\pi = (V_\pi, E_\pi)$}
+
+% ==================== PASSO 1 & PASSO 2 ====================
+\noindent
+\predbox{1. Attributi finali $(v.d,\ v.\pi)$}{%
+    nstyle=pnwhite, showV=false, showE=false
+}\hfill
+\predbox{2. Individuazione dei vertici $V_\pi$}{%
+    showE=false
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 3 & PASSO 4 ====================
+\noindent
+\predbox{3. Inizializzazione degli archi $E_\pi$}{%
+    % solo leggenda E_\pi, nessun arco blu ancora
+}\hfill
+\predbox{4. Arco $(3.\pi, 3) = (2, 3)$}{%
+    e23=pedge_blue
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 5 & PASSO 6 ====================
+\noindent
+\predbox{5. Arco $(5.\pi, 5) = (3, 5)$}{%
+    e23=pedge_blue, e35=pedge_blue
+}\hfill
+\predbox{6. Arco $(1.\pi, 1) = (5, 1)$}{%
+    e23=pedge_blue, e35=pedge_blue, e51=pedge_blue
+}
+
+\vspace{0.5cm}
+
+% ==================== PASSO 7 (FINALE CENTRATO) ====================
+\begin{center}
+{\small\textbf{7. Arco $(4.\pi, 4) = (3, 4)$: albero dei predecessori $G_\pi$ completo}}\\[0.15cm]
+\predgraph{e23=pedge_blue, e35=pedge_blue, e51=pedge_blue, e34=pedge_blue}
+\end{center}
+
+{
+    \LARGE
+    \begin{gather*}
+        V_\pi = \{v : v \in V \land v.d \not = +\infty\} \\
+        E_\pi = \{(v.\pi, v) : v \in V_\pi \land v \not = s\}
+    \end{gather*}
+}
+
+\newpage
+\subsection{Ricostruzione di un cammino}
+
+{
+    \Large
+    $$
+        P_{sv} = \langle s, \dots, v.\pi,v \rangle = \langle s, \dots, v.\pi \rangle + \langle v \rangle
+    $$
+}
+
+\subsubsection{Procedure ricorsiva per stampare $P_{sv}$}
+\begin{enumerate}
+    \item Ricostruisce un cammino minimo da $s$ a $v.\pi$
+    \item Stampa $v$
+\end{enumerate}
+
+\subsubsection{Pseudocodice}
+\begin{algorithmic}
+    \Procedure{Stampa-cammino}{$v$}
+        \If{$v.\pi \not = NIL \lor v = s$}
+            \If{$v.\pi \not = NIL$}
+                \State \Call{Stampa-Cammino}{$v.\pi$}
+            \EndIf
+        \EndIf
+
+        \State \Call{print}{$v$}
+    \EndProcedure
+\end{algorithmic}
+
+\subsection{Complessità in tempo}
+\definecolor{dijknavy}{RGB}{20, 45, 90}
+\definecolor{dijkgreen}{RGB}{0, 166, 81}
+\definecolor{dijkblue}{RGB}{0, 112, 192}
+\definecolor{dijkred}{RGB}{237, 28, 36}
+
+% Helper per ancorare i punti di arrivo di frecce e parentesi
+\newcommand{\algmark}[1]{\tikz[remember picture, baseline=(#1.base)] \node[inner sep=0pt] (#1) {\strut};}
+
+\begin{algorithm}[H]
+\ttfamily\small
+\algrenewcommand\algorithmicfor{\textbf{foreach}}
+\algrenewcommand\algorithmicdo{}
+\begin{algorithmic}
+    \Procedure{Dijkstra}{$G,w,s$}
+        \State S = empty set
+        \State Q = empty min\_priority queue \quad //V-S
+        \State INITIALIZE-SINGLE-SOURCE(G,s)\algmark{m3}
+        \For{$v \in V$}
+            \State INSERT(Q, v)\algmark{m5}
+        \EndFor
+        \While{$Q \neq \emptyset$}\algmark{m6}
+            \State u = EXTRACT-MIN(Q)\algmark{m7}
+            \State S = S $\cup$ \{u\}
+            \For{$v \in \text{adj}(u)$}\algmark{m9}
+                \State RELAX(u,v,w)
+                \If{v.d has been decreased}
+                    \State DECREASE-KEY(Q, v, v.d)\algmark{m12}
+                \EndIf
+            \EndFor
+        \EndWhile
+    \EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+% Annotazioni asintotiche allineate alle righe dello pseudocodice
+\begin{tikzpicture}[
+    remember picture,
+    overlay,
+    annarrow/.style={-{Stealth[length=2.5mm]}, very thick}
+]
+    % Parentesi quadra per O(|V|) su righe 3-5
+    \coordinate (brTop) at ([xshift=6mm, yshift=1.4ex]m3.east);
+    \coordinate (brBot) at ([xshift=6mm, yshift=-0.8ex]m3.east |- m5.south);
+    \draw[very thick, draw=dijknavy]
+        ([xshift=-3.5mm]brTop) -- (brTop) -- (brBot) -- ([xshift=-3.5mm]brBot);
+    \node[right=4pt, text=black!85, font=\normalsize] at ($(brTop)!0.5!(brBot)$) {$\boldsymbol{O(|V|)}$};
+
+    % Freccia verde: O(|V|) estrazioni da Q
+    \coordinate (c6) at ([xshift=6mm]m6 -| m12);
+    \draw[annarrow, draw=dijkgreen] (c6) -- ([xshift=3mm]m6.east);
+    \node[right=3pt, text=dijkgreen, font=\normalsize\bfseries] at (c6) {$\boldsymbol{O(|V|)}$ estrazioni da $\boldsymbol{Q}$};
+
+    % Freccia blu: O(log |V|) su EXTRACT-MIN
+    \coordinate (c7) at ([xshift=6mm]m7 -| m12);
+    \draw[annarrow, draw=dijkblue] (c7) -- ([xshift=3mm]m7.east);
+    \node[right=3pt, text=dijkblue, font=\normalsize] at (c7) {$\boldsymbol{O(\log |V|)}$};
+
+    % Freccia rossa: O(|E|) archi sottoposti a RELAX
+    \coordinate (c9) at ([xshift=6mm]m9 -| m12);
+    \draw[annarrow, draw=dijkred] (c9) -- ([xshift=3mm]m9.east);
+    \node[right=3pt, text=dijkred, font=\normalsize\bfseries, align=left] at (c9) {$\boldsymbol{O(|E|)}$ archi sottoposti\\a RELAX};
+
+    % Freccia blu: O(log |V|) su DECREASE-KEY
+    \coordinate (c12) at ([xshift=6mm]m12.east);
+    \draw[annarrow, draw=dijkblue] (c12) -- ([xshift=3mm]m12.east);
+    \node[right=3pt, text=dijkblue, font=\normalsize] at (c12) {$\boldsymbol{O(\log |V|)}$};
+\end{tikzpicture}
+
+Ipotesi:
+\begin{itemize}
+    \item Q è implementata con un min-heap binario
+    \item Ogni vertice è raggiungibile da $s$, cioè $|E| \geq |V| - 1$
+\end{itemize}
+
+\noindent
+\begin{center}
+    \begin{tabular}{@{}l@{\hspace{1.5cm}}l@{}}
+        Complessità inizializzazione + inserimento in $Q$ dei vertici: & $O(|V|)$ \\
+        Complessità della singola estrazione da $Q$: & $O(\log |V|)$ \\
+        Numero di estrazioni da $Q$: & $O(|V|)$ \\
+        Complessità totale delle estrazioni: & $O(|V|\log |V|)$ \\
+        Complessità di \texttt{DECREASE-KEY}: & $O(\log |V|)$ \\
+        Numero di archi sottoposti a \texttt{RELAX}: & $O(|E|)$ \\
+        Complessità totale di \texttt{DECREASE-KEY}: & $O(|E|\log |V|)$
+    \end{tabular}
+
+    \vspace{1cm}
+
+    Complessità Totale: $O(|E|\log(|V|))$
+\end{center}
+
+\section{Proprietà per la correttezza}
+
+\subsection{Disuguaglianza Triangolare}
+
+\subsubsection{Teorema}
+\begin{figure}[htbp]
+\centering
+
+% Definizione colori fedeli all'immagine
+\definecolor{nodegreen}{RGB}{140, 198, 63}
+\definecolor{pathblue}{RGB}{0, 174, 239}
+\definecolor{pathred}{RGB}{237, 28, 36}
+\definecolor{darkgray}{RGB}{45, 45, 45}
+
+% --- 1. Formula della disuguaglianza triangolare ---
+\[
+\forall (u,v) \in E, \qquad 
+\textcolor{pathred}{\delta(s,u)} + w(u,v) \ge \textcolor{pathblue}{\delta(s,v)}
+\]
+
+\vspace{0.3cm}
+
+% --- 2. Grafo e cammini ---
+\begin{tikzpicture}[
+    node style/.style={
+        circle,
+        draw=darkgray,
+        line width=1.6pt,
+        minimum size=8.5mm,
+        inner sep=0pt,
+        font=\large\bfseries,
+        drop shadow={shadow xshift=0.4mm, shadow yshift=-0.5mm, opacity=0.25}
+    },
+    path style/.style={
+        line width=1.5pt,
+        -{Stealth[length=2.8mm, width=2.2mm]},
+        smooth,
+        tension=0.7
+    }
+]
+
+    % Nodi
+    \node[node style, fill=nodegreen] (s) at (0, 0) {$s$};
+    \node[node style, fill=white]     (v) at (8.2, 0.8) {$v$};
+    \node[node style, fill=white]     (u) at (7.5, -1.2) {$u$};
+
+    % Cammino blu P_sv (da s a v)
+    \draw[path style, color=pathblue]
+        plot coordinates {
+            (s.15)
+            (1.2, 0.35)
+            (3.0, 0.45)
+            (4.6, 0.85)
+            (6.2, 0.85)
+            (6.9, 1.0)
+            (v.172)
+        };
+    \node[font=\large, above] at (4.1, 0.95) {$P_{sv}$};
+
+    % Cammino rosso P_su (da s a u)
+    \draw[path style, color=pathred]
+        plot coordinates {
+            (s.-20)
+            (1.2, -0.3)
+            (2.2, -0.7)
+            (4.5, -0.8)
+            (5.6, -1.05)
+            (u.175)
+        };
+    \node[font=\large, below] at (3.8, -0.95) {$P_{su}$};
+
+    % Arco diretto (u, v)
+    \draw[line width=2pt, color=darkgray, -{Stealth[length=3mm, width=2.4mm]}]
+        (u) -- node[right=3pt, font=\large, text=black] {$w(u,v)$} (v);
+
+\end{tikzpicture}
+\end{figure}
+
+\subsubsection{Dimostrazione}
+Se per assurdo fosse $\delta(s,u) + w(u,v) < \delta(s,v)$ allora $P_{sv}$ non sarebbe un cammino minimo da $s$ a $v$
+
+\subsection{Limite Superiore}
+
+\begin{enumerate}
+    \item $\forall v \in V, \forall t(\text{istante}) \ge 0 : \quad v.d \ge \delta(s,v)$
+    \item $\exists v \in V, t_1 \ge 0 \quad v.d = \delta(s,v) \implies \forall t_2 > t_1, v.d = \delta(s,v)$
+\end{enumerate}
+
+Per ogni vertice $v$:
+\begin{itemize}
+    \item In ogni istante si ha $v.d \geq \delta(s,v)$
+    \item Dopo che $v.d$ è diventato uguale a $\delta(s,v)$, nessun ulteriore passo di rilassamento lo può fare variare\\(dopo che un vertice converge i suoi attributi non possono variare)
+\end{itemize}
+
+\subsection{Assenza del cammino}
+
+\subsubsection{Teorema}
+{
+    \Large
+    $$
+        \forall v \in V \quad \neg(s \leadsto v) \implies \forall t \geq 0, v.d = \delta(s,v)
+    $$
+}
+
+Per ogni vertice $v$, che non sia la sorgente, non collegato a $s$ da alcun cammino, si ha in ogni istante $v.d = \delta(s,v)$
+
+\subsubsection{Dimostrazione}
+Dopo l'inizializzazione si ha che $v.d = +\infty$.
+
+Siccome non esiste un cammino da $s$ a $v$, si ha che $\delta(s,v) = +\infty$. Ne deriva che $v.d = \delta(s,v)$.
+
+Inoltre, \uline{per la proprietà del limite superiore}, si ha che $v.d = \delta(s,v)$ anche dopo qualsiasi altro passo di rilassamento.
+
+\newpage
+\subsection{Disuguaglianza Triangolare 2}
+
+\subsubsection{Teorema}
+
+{
+    \Large
+    $$
+        \forall(u,v) \in E, \quad \text{Relax}(u,v,w) \implies v.d \leq u.d + w(u,v)
+    $$
+}
+
+Per ogni arco $(u,v)$ del grafo, si ha sempre $v.d \leq u.d + w(u,v)$ dopo la chiamata a Relax$(u,v,w)$
+
+\subsubsection{Dimostrazione}
+Se prima di Relax$(u,v,w)$ si ha $v.d > u.d + w(u,v)$ (condizione di if vera), allora dopo Relax$(u,v,w)$ si avrà $v.d = u.d + w(u,v)$.
+
+Altrimenti, se $v.d \leq u.d + w(u,v)$ (condizione di if falsa), allora dopo Relax$(u,v,w)$ si ha ancora $v.d \leq u.d + w(u,v)$.
+
+Quindi, dopo Relax$(u,v,w)$ si ha in ogni caso $v.d \leq u.d + w(u,v)$
+
+\subsection{Proprietà della Convergenza}
+{
+    \large
+    $$
+        \forall p,v \in V: \quad P_{sv} = P_{sv} \leadsto (p,v) \land p.d = \delta(s,p) \land \text{Relax}(p,v,w) \implies v.d = \delta(s,v) 
+    $$
+}
+
+Sia $P_{sv}$ un cammino minimo da $s$ a $v$ e sia $p$ il predecessore di $v$ in $P_{sv}$.
+
+Se $p.d = \delta(s,p)$ prima di invocare Relax$(p,v,w)$, allora si avrà $v.d = \delta(s,v)$ dopo Relax$(p,v,w)$.
+\begin{center}
+    \begin{figure}[htbp]
+\centering
+
+\definecolor{darkgray}{RGB}{45, 45, 45}
+
+\begin{tikzpicture}[
+    node style/.style={
+        circle,
+        draw=darkgray,
+        fill=white,
+        line width=1.6pt,
+        minimum size=8.5mm,
+        inner sep=0pt,
+        font=\large\bfseries,
+        drop shadow={shadow xshift=0.4mm, shadow yshift=-0.5mm, opacity=0.25}
+    },
+    path style/.style={
+        draw=darkgray,
+        line width=1.5pt,
+        -{Stealth[length=2.8mm, width=2.2mm]},
+        smooth,
+        tension=0.7
+    }
+]
+
+    % Nodi
+    \node[node style] (s) at (0, 0) {$s$};
+    \node[node style] (p) at (6.2, 0.85) {$p$};
+    \node[node style] (v) at (8.6, 0.45) {$v$};
+
+    % Cammino da s a p
+    \draw[path style]
+        plot coordinates {
+            (s.25)
+            (0.8, 0.28)
+            (2.3, 0.35)
+            (3.4, 0.68)
+            (4.6, 0.70)
+            (5.0, 0.82)
+            (p.183)
+        };
+
+    % Arco diretto (p, v)
+    \draw[line width=2pt, draw=darkgray, -{Stealth[length=3mm, width=2.4mm]}]
+        (p) -- (v);
+
+    % Etichetta del cammino complessivo P_sv
+    \node[font=\large] at (4.6, -0.35) {$P_{sv}$};
+
+\end{tikzpicture}
+\end{figure}
+\end{center}
+
+\newpage
+\section{Dimostrazione di corretteza}
+
+\subsection{Teorema}
+Per ogni vertice $v$ del grafo, al termine dell'esecuzione si ha $v.d = \delta(s,v)$\sout{e $v.\pi$ uguale al predecessore di $v$ in un cammino minimo $P_{sv}$} (questa parte non verrà dimostrata ora)
+
+\subsection{Lemma}
+Nel momento in cui un vertice $u$ viene estratto da $Q$, si ha $u.d = \delta(s,u)$
+
+\subsection{Dimostrazione del Lemma}
+Si ha banalmente $u.d = \delta(s,u)$ se $u = s$, che è il primo vertice estratto (caso base).
+
+Basta a questo punto dimostrare che, se $v.d = \delta(s,v)$ per ogni $v \in S$, allora $u.d = \delta(s,u)$ per il prossimo vertice $u$ estretto da $Q$ (passo induttivo).
+
+Sia $u$ il prossimo vertice estratto da $Q$. Questo implica che \uline{$u.d \leq u'.d$ per ogni $u' \in Q$}.
+
+\uline{Per assurdo, $u$ sia il primo vertice estratto da $Q$ tale che $u.d \not = \delta(s,u)$}. Per la proprietà di assenza del cammino, deve esistere un cammina da $s$ a $u$, altrimenti si avrebbe $u.d = \delta(s,u) = +\infty$.
+
+Siano ora $P_{su}$ un cammino minimo da $s$ a $u$, $y$ il primo vertice lungo $P_{su}$ appartenente a $Q$ e $x$ il predecessore di $y$ ($x$ appartiene a $S$).
+
+Poichè si ipotizza che $u$ è il primo vertice estratto da $Q$, tale che $u.d \not = \delta(s,u)$, significa che $x.d$ era uguale a $\delta(s,x)$ quando è stato estratto da $Q$ e poi aggiunto all'insieme $S$. Inoltre, \uline{il sottocammino da $s$ a $y$ coincide con $P_{sy}$ e $x$ il predecessore di $y$ in $P_{sy}$}.
+
+\underline{L'arco $(x,y)$ è stato sottoposto a Relax$(x,y,w)$ subito dopo aver aggiunto $x$ a $S$}.
+
+Quindi per la proprietà della convergenza su $P_{sy}$ si ha $y.d = \delta(s,y)$ dopo tale procedura. Inoltre, siccome i pesi degli archi non sono negativi, si ha $\delta(s,y) \leq \delta(s,u)$ e per la proprietà del limite superiore si ha $\delta(s,u) < u.d$. Si ottiene quindi $y.d < u.d$ in contraddizione con il fatto che $u.d \leq y.d$ dal momento che $u.d \leq u'.d$ per ogni $u \in Q$.
+
+In conclusione, $u.d = \delta(s,u)$ quando $u$ viene estratto da $Q$.
